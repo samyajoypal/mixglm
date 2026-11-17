@@ -1,83 +1,58 @@
 # Reproducibility Guide
 
-This repository contains the Python implementation, experiment drivers,
-compact frozen results, and figure-generation tools for the computational
-study.
+The authoritative code and saved-result snapshot for **Likelihood-based inference
+for regression mixtures with component-specific response families** is
+[`reproducibility/20261117/`](reproducibility/20261117/).
+Its [instructions](reproducibility/20261117/README.txt) document data access,
+computational environments, provenance, and the distinction between regenerating
+saved summaries and repeating estimation.
 
-## Canonical Numerical Record
+## Regenerate Figures and Comparisons
 
-The small tracked files in `experiments/paper_figures/csda_data/` are the
-frozen numerical record for the reported analyses. They include:
-
-- family recovery, top-ten inclusion, criterion agreement, sparsity, and inference summaries;
-- unique-family full-data leaderboards and five-split class winners;
-- matched log-score, RMSE, and MAE class means for both applications;
-- bootstrap tuning, active-count, parameter, and support summaries;
-- final model parameters, run metadata, and Louis diagnostics;
-- all sixteen analytical-derivative validation checks.
-
-This snapshot is deterministic. Rebuild it from the completed raw output
-directories without fitting any model:
+With Python 3.12.3, NumPy 2.4.6, and Matplotlib 3.11.0 installed, run from the
+repository root:
 
 ```bash
-.venv/bin/python experiments/paper_figures/freeze_csda_results.py
+cd reproducibility/20261117
+python verify_snapshot.py
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export MPLCONFIGDIR=/tmp/mixglm-mpl
+python code/analysis/experiments/paper_figures/make_completed_revision_figures.py \
+  --data-root records/production --comparison-root records/followup --out regenerated
+python code/analysis/experiments/revision/make_reference_report.py records/followup
 ```
 
-The raw sources used by the freezing script are the final directories named in
-the script. They include the repaired simulation run dated `20260817`, the
-Parkinson grouped and final runs dated `20260820`, and the RAND lower-penalty
-split and final runs. Older similarly named exploratory directories are not
-part of the final analysis record.
+These commands produce `fig1.pdf` through `fig5.pdf`, a comparison report, and
+an additional comparison plot. They fit no models and submit no cluster jobs.
+All 210 external-reference attempt statuses, including failures, are retained.
+The snapshot includes frozen production source and current regeneration scripts;
+it excludes manuscript files and individual-level data.
 
-Both application searches use `LassoPenalty` for every positive tuning value,
-equivalent to a penalty mixing parameter of one. The same lambda is applied to
-all components, and lambda zero is the unpenalized endpoint. Ridge and elastic
-net are implemented in the package but are not part of the Parkinson or RAND
-candidate counts.
+## Original Data
 
-## Figures
+- [Parkinson's telemonitoring, UCI](https://doi.org/10.24432/C5ZS3N): obtain
+  `parkinsons_updrs.data` from the original dataset.
+- [RAND health insurance data](https://vincentarelbundock.github.io/Rdatasets/doc/camerondata/randhealth.html):
+  the `camerondata` dataset `randhealth`, distributed through Rdatasets.
 
-Generate the five sequential figures from the compact snapshot:
+The snapshot instructions provide download locations and expected raw-file hashes.
+Readers should follow the original data providers' terms. Individual observations,
+prepared input matrices, per-person fitted arrays, and manuscript sources are not
+redistributed in the new snapshot. Fitted coefficients and aggregate numerical
+summaries are included.
 
-```bash
-.venv/bin/python experiments/paper_figures/make_csda_figures.py \
-  --outdir paper_outputs/csda_figures
-```
+## Scope and Historical Records
 
-The command writes only `fig1.pdf` through `fig5.pdf`. It performs no fitting or
-selection.
+The current production has 6300 simulation tasks and 12 application tasks, with
+no application bootstrap. The earlier August directories, including
+`experiments/paper_figures/csda_data/` and their figure/freezing scripts, are
+historical and do **not** regenerate the current analysis. Their bootstrap records
+must not be conflated with the present fixed-model coverage and split analyses.
+The top-level implementation is also historical relative to the frozen source in
+`reproducibility/20261117/code/production/`.
 
-## Analytical Louis Validation
-
-Run the independent central finite-difference checks with:
-
-```bash
-.venv/bin/python experiments/simulations/validate_louis_derivatives.py
-```
-
-The validation covers fourteen analytical family implementations in sixteen
-branches because ZIP and ZINB are each checked at zero and at a positive count.
-The frozen summary is
-`experiments/paper_figures/csda_data/louis_validation_summary.csv`.
-
-## Full Experiments
-
-The principal simulation driver is `experiments/simulations/master_run.py`.
-The application drivers are:
-
-- `experiments/real_data/run_targeted_hpc_screen.py`
-- `experiments/real_data/run_final_inference.py`
-- `experiments/real_data/run_rand_final_inference.py`
-
-Matching cluster wrappers are retained beside those drivers. Every final run
-records its seeds, tuning grid, iteration limits, initialization budget,
-bootstrap size, and selection rule in `run_metadata.json`.
-
-Three reproduction levels should be distinguished:
-
-1. Analytical-derivative validation runs locally from the implementation.
-2. Numerical-summary and figure reproduction uses the compact frozen snapshot and takes minutes.
-3. Full stochastic reproduction reruns thousands of fits and two 500-sample bootstraps on a cluster.
-
-A fresh stochastic run should agree within Monte Carlo error; it need not be
-bit-identical across numerical libraries or parallel schedules.
+Fresh estimation requires the original data, the recorded software environment,
+and local path configuration. The versioned snapshot preserves the statistical
+protocol and scientific source provenance, but not the entire cluster checkpoint
+tree or every continuation optimization. Regenerating saved summaries is not an
+independent replication of the estimation experiments.

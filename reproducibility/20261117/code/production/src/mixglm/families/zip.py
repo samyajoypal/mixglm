@@ -1,0 +1,41 @@
+from __future__ import annotations
+import numpy as np
+from typing import Dict, Any, Tuple, Optional
+from scipy.special import expit
+from mixglm.families._count_numerics import poisson_logpmf, zero_inflated_logpmf
+from mixglm.families.base import UnivariateFamily, FamilySupport, FamilyParams, Array
+
+class ZIPoissonFamily(UnivariateFamily):
+    name: str = "zip"
+    is_discrete: bool = True
+
+    @property
+    def support(self) -> FamilySupport:
+        return FamilySupport(kind="nonnegative_int")
+
+    @property
+    def default_link_name(self) -> str:
+        return "log"
+
+    @property
+    def extra_param_names(self) -> Tuple[str, ...]:
+        return ("logit_theta",)
+
+    def initialize_extra(self, y: Array, tau_k: Array) -> Dict[str, Any]:
+        w = np.asarray(tau_k, dtype=float)
+        ws = float(np.sum(w)) + 1e-8
+        frac = float(np.sum((y == 0) * w) / ws)
+        theta = max(1e-3, min(frac * 0.5, 0.99))
+        return {"logit_theta": float(np.log(theta / (1.0 - theta)))}
+
+    def bounds_extra(self) -> Dict[str, Tuple[Optional[float], Optional[float]]]:
+        return {"logit_theta": (None, None)}
+
+    def logpdf_or_logpmf(self, y: Array, params: FamilyParams) -> Array:
+        lt = float(params.extra.get("logit_theta", -20.0))
+        return zero_inflated_logpmf(y, poisson_logpmf(y, params.mu), lt)
+
+    def mean_from_mu(self, mu: Array, extra: Dict[str, Any]) -> Array:
+        mu = np.asarray(mu, dtype=float)
+        lt = float(extra.get("logit_theta", -20.0))
+        return expit(-lt) * mu
