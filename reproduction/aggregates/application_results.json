@@ -1,0 +1,2735 @@
+{
+  "nhanes": {
+    "comparator": [
+      "loglogistic",
+      "loglogistic"
+    ],
+    "diagnostics": {
+      "inference": "7696b06d208cafc2af48b1d441924dda5caa8500a35823348128874309c8ce89",
+      "likelihood_error": 1.1368683772161603e-13,
+      "max_directional_score_error": 2.9487727395834013e-05,
+      "max_relative_curvature_error": 4.381322566282542e-05,
+      "n_directions": 90,
+      "other_close_solutions": [
+        {
+          "contrasts": {
+            "age_10": {
+              "ci": [
+                -0.055619176730099265,
+                -0.0068485899471219455
+              ],
+              "grouped_se": 0.010500806359005776,
+              "log_difference": -0.031233883338610605,
+              "ratio": 0.9692488554060698,
+              "ratio_ci": [
+                0.9458992877687005,
+                0.993174808199768
+              ],
+              "row_se": 0.01248132981589529,
+              "se": 0.012441704839393348
+            },
+            "female": {
+              "ci": [
+                -0.10506923559172651,
+                0.07550885026197038
+              ],
+              "grouped_se": 0.061721673829406014,
+              "log_difference": -0.014780192664878069,
+              "ratio": 0.9853284982330194,
+              "ratio_ci": [
+                0.9002621902430317,
+                1.0784327720883666
+              ],
+              "row_se": 0.052444118235440214,
+              "se": 0.046066684714125825
+            }
+          },
+          "issues": [],
+          "joint": {
+            "chi2": 6.363277642690933,
+            "covariance": [
+              [
+                0.00015479601931058385,
+                1.6851694569005228e-05
+              ],
+              [
+                1.6851694569005228e-05,
+                0.002122139440550674
+              ]
+            ],
+            "df": 2,
+            "p_reference": 0.04151755947543484
+          },
+          "ll": -874.7060473443246,
+          "weights": [
+            0.8132346634915192,
+            0.18676533650848096
+          ]
+        }
+      ],
+      "source": "e7be791e9322f3690df898b6817b72f73e18e2d2c99b0786e803c0746cd17fe1"
+    },
+    "fixed_inference": {
+      "coefficients": [
+        {
+          "BMXBMI": {
+            "estimate": 0.0008194112931157639,
+            "grouped_se": 0.0010122297571973455,
+            "row_se": 0.0011131491318063624,
+            "se": 0.0008422320355640665
+          },
+          "BMXHT": {
+            "estimate": 8.86462392244615e-05,
+            "grouped_se": 0.00044131820245147616,
+            "row_se": 0.0004097560251811954,
+            "se": 0.00036776053112577077
+          },
+          "BMXWAIST": {
+            "estimate": 9.170442776941355e-05,
+            "grouped_se": 0.00039682707433679344,
+            "row_se": 0.00047652071419317896,
+            "se": 0.0003756033525518192
+          },
+          "BPXDI1": {
+            "estimate": -0.00047085997755842257,
+            "grouped_se": 0.00025332896117209063,
+            "row_se": 0.00021186056345692337,
+            "se": 0.0002071407452245386
+          },
+          "BPXPLS": {
+            "estimate": -4.113919195226695e-05,
+            "grouped_se": 0.00014346539994211028,
+            "row_se": 0.0002497626172435442,
+            "se": 0.0002423319518245119
+          },
+          "BPXSY1": {
+            "estimate": 0.00029376381505020056,
+            "grouped_se": 0.00018861248392658696,
+            "row_se": 0.00020980346854883154,
+            "se": 0.00017615543430324926
+          },
+          "INDFMPIR": {
+            "estimate": 0.0030287383887864644,
+            "grouped_se": 0.0015569242723284318,
+            "row_se": 0.0019100329211074337,
+            "se": 0.0017635448700270985
+          },
+          "Intercept": {
+            "estimate": 1.1657077137727483,
+            "grouped_se": 0.1442408669184407,
+            "row_se": 0.11173363235204149,
+            "se": 0.09973134339949548
+          },
+          "LBXHGB": {
+            "estimate": -0.0021563706092522497,
+            "grouped_se": 0.0021547789239457923,
+            "row_se": 0.002569881740043862,
+            "se": 0.0022779653571155154
+          },
+          "LBXPLTSI": {
+            "estimate": 1.923980228463233e-05,
+            "grouped_se": 2.820210107192463e-05,
+            "row_se": 5.45060815932934e-05,
+            "se": 4.615257255712223e-05
+          },
+          "LBXRDW": {
+            "estimate": 0.01688848189747694,
+            "grouped_se": 0.005351574490696611,
+            "row_se": 0.004215288157284819,
+            "se": 0.0028944427846800754
+          },
+          "LBXSAL": {
+            "estimate": 0.023604632759995154,
+            "grouped_se": 0.009466073738987424,
+            "row_se": 0.010414727746556485,
+            "se": 0.009225026958688981
+          },
+          "LBXSATSI": {
+            "estimate": 0.002500068784467494,
+            "grouped_se": 0.009746756279345122,
+            "row_se": 0.0072649305465865115,
+            "se": 0.006626224027313699
+          },
+          "LBXSCH": {
+            "estimate": -1.084256854939376e-05,
+            "grouped_se": 8.543248964445034e-05,
+            "row_se": 7.948818404983339e-05,
+            "se": 6.994753120671753e-05
+          },
+          "LBXSCR": {
+            "estimate": 0.0007493084536083725,
+            "grouped_se": 0.04219714347902049,
+            "row_se": 0.0302474098849658,
+            "se": 0.021990043692345432
+          },
+          "LBXSGTSI": {
+            "estimate": 0.00871178471740449,
+            "grouped_se": 0.002085093685457259,
+            "row_se": 0.004683309481763701,
+            "se": 0.004490159832241628
+          },
+          "LBXSTR": {
+            "estimate": 0.007301377516715158,
+            "grouped_se": 0.0025552242038163614,
+            "row_se": 0.005781061451664423,
+            "se": 0.005526315023437329
+          },
+          "LBXSUA": {
+            "estimate": 0.003948943493721554,
+            "grouped_se": 0.0019924554787227847,
+            "row_se": 0.002471896097751202,
+            "se": 0.0022106066098313325
+          },
+          "LBXWBCSI": {
+            "estimate": 0.0018940976156334795,
+            "grouped_se": 0.0008333722639299049,
+            "row_se": 0.00132034930500981,
+            "se": 0.0012916365482382828
+          },
+          "RIAGENDR": {
+            "estimate": 0.0033537288267244253,
+            "grouped_se": 0.010456136362204894,
+            "row_se": 0.008790994517097316,
+            "se": 0.008202127783716926
+          },
+          "RIDAGEYR": {
+            "estimate": 0.0016375322362637364,
+            "grouped_se": 0.00024893609548481933,
+            "row_se": 0.00023468527549615903,
+            "se": 0.00019783652606884342
+          }
+        },
+        {
+          "BMXBMI": {
+            "estimate": -0.003552043092354359,
+            "grouped_se": 0.00459487211654977,
+            "row_se": 0.006811522684421404,
+            "se": 0.005524124544224051
+          },
+          "BMXHT": {
+            "estimate": 0.0038404098939449466,
+            "grouped_se": 0.0015529866511830577,
+            "row_se": 0.0019479976662412151,
+            "se": 0.0020304683966755376
+          },
+          "BMXWAIST": {
+            "estimate": 0.0030476350607237844,
+            "grouped_se": 0.0022931235033110038,
+            "row_se": 0.0028184376724076894,
+            "se": 0.002437555545150709
+          },
+          "BPXDI1": {
+            "estimate": 0.001393097216564228,
+            "grouped_se": 0.0029353390807481377,
+            "row_se": 0.0029786571285728,
+            "se": 0.0020575334446810744
+          },
+          "BPXPLS": {
+            "estimate": 0.005441548374120331,
+            "grouped_se": 0.0015093307008870304,
+            "row_se": 0.0013356433271363333,
+            "se": 0.0013255644435769946
+          },
+          "BPXSY1": {
+            "estimate": 0.00093567220070147,
+            "grouped_se": 0.0005290252287981234,
+            "row_se": 0.0012166637949299665,
+            "se": 0.0010905952355564714
+          },
+          "INDFMPIR": {
+            "estimate": -0.021522899201602195,
+            "grouped_se": 0.009332615972108278,
+            "row_se": 0.00994012753575298,
+            "se": 0.009594289061456726
+          },
+          "Intercept": {
+            "estimate": 1.0636414032776216,
+            "grouped_se": 0.5895397969318132,
+            "row_se": 0.7266219913648105,
+            "se": 0.5874634816758563
+          },
+          "LBXHGB": {
+            "estimate": 0.002096569866681402,
+            "grouped_se": 0.012022541926676929,
+            "row_se": 0.01480311893941343,
+            "se": 0.013746452187684872
+          },
+          "LBXPLTSI": {
+            "estimate": -0.0005485456722208245,
+            "grouped_se": 9.6266170350093e-05,
+            "row_se": 0.0002452835138037704,
+            "se": 0.00023855562524756414
+          },
+          "LBXRDW": {
+            "estimate": -0.025795397428149614,
+            "grouped_se": 0.005591129004274888,
+            "row_se": 0.010927280908870424,
+            "se": 0.01196550317176757
+          },
+          "LBXSAL": {
+            "estimate": -0.16965873358133843,
+            "grouped_se": 0.060827744347661396,
+            "row_se": 0.0726098042607606,
+            "se": 0.0550169290240238
+          },
+          "LBXSATSI": {
+            "estimate": 0.030214274149014637,
+            "grouped_se": 0.053811268838971235,
+            "row_se": 0.05580854612871291,
+            "se": 0.044742505084520615
+          },
+          "LBXSCH": {
+            "estimate": -6.348381716648888e-05,
+            "grouped_se": 0.0003264616214972025,
+            "row_se": 0.00026716152459717497,
+            "se": 0.0003227189379848347
+          },
+          "LBXSCR": {
+            "estimate": -0.40024791489634043,
+            "grouped_se": 0.11022606885448685,
+            "row_se": 0.1625499183537871,
+            "se": 0.1391177633066418
+          },
+          "LBXSGTSI": {
+            "estimate": 0.06853398964601191,
+            "grouped_se": 0.020965040291122682,
+            "row_se": 0.024099696986725035,
+            "se": 0.026999298935705865
+          },
+          "LBXSTR": {
+            "estimate": 0.04027419033524003,
+            "grouped_se": 0.013541983463843717,
+            "row_se": 0.03614997941481856,
+            "se": 0.03217790512357153
+          },
+          "LBXSUA": {
+            "estimate": -0.019684471413496923,
+            "grouped_se": 0.021096244857400512,
+            "row_se": 0.015673486076937346,
+            "se": 0.011607338014011629
+          },
+          "LBXWBCSI": {
+            "estimate": 0.01716711493717121,
+            "grouped_se": 0.011713367768365646,
+            "row_se": 0.010214319477511362,
+            "se": 0.008078000252814592
+          },
+          "RIAGENDR": {
+            "estimate": -0.02492866602809856,
+            "grouped_se": 0.03481279035756561,
+            "row_se": 0.04906095113562447,
+            "se": 0.04628417978162259
+          },
+          "RIDAGEYR": {
+            "estimate": 0.005897863236323174,
+            "grouped_se": 0.0011563187752798554,
+            "row_se": 0.001392054605296116,
+            "se": 0.0011777396033206583
+          }
+        }
+      ],
+      "components": [
+        "loglogistic",
+        "inverse_weibull"
+      ],
+      "contrasts": {
+        "age_10": {
+          "ci": [
+            -0.06622045244687903,
+            -0.018986167554309735
+          ],
+          "grouped_se": 0.011822453991572973,
+          "log_difference": -0.042603310000594384,
+          "ratio": 0.958291459315638,
+          "ratio_ci": [
+            0.9359245146979589,
+            0.9811929344469148
+          ],
+          "row_se": 0.01421810164942165,
+          "se": 0.01204978389020087
+        },
+        "female": {
+          "ci": [
+            -0.06416626760399138,
+            0.12073105731363734
+          ],
+          "grouped_se": 0.042451420975378025,
+          "log_difference": 0.028282394854822986,
+          "ratio": 1.0286861390809483,
+          "ratio_ci": [
+            0.9378490526517418,
+            1.1283214177646723
+          ],
+          "row_se": 0.05003905651695958,
+          "se": 0.047168551661172155
+        }
+      },
+      "derivative_sources": {
+        "inverse_weibull:analytic": 1021,
+        "loglogistic:analytic": 1021
+      },
+      "design_columns": 21,
+      "design_condition": 6.80385020949764,
+      "eigenvalue_min": 51.11186505000429,
+      "freeze": "96417bc21e601db9bdfeaa9d7ab26e4bc78b7c4f2cd1be5729ac344e6e97ad82",
+      "information_condition": 12503.000157687064,
+      "issues": [],
+      "joint": {
+        "chi2": 12.66082058949987,
+        "covariance": [
+          [
+            0.00014519729180054438,
+            -3.21304502196125e-05
+          ],
+          [
+            -3.21304502196125e-05,
+            0.0022248722658126667
+          ]
+        ],
+        "df": 2,
+        "p_reference": 0.0017813027599766806
+      },
+      "ll": -874.5327146713769,
+      "n": 1021,
+      "newton_decrement": 6.471194899975011e-06,
+      "npar": 45,
+      "nuisance": [
+        {
+          "log_sigma": -3.2869384649918727
+        },
+        {
+          "log_sigma": -2.131167264019368
+        }
+      ],
+      "predictor_ranges": [
+        [
+          1.5879153259053718,
+          1.859136606343943
+        ],
+        [
+          1.0641992230912891,
+          2.518593173413327
+        ]
+      ],
+      "rank": 21,
+      "source": "45328f9f4cfd789b3a2ef621abbf17ed11c083fe267e9d5c5c47db33f8554fcc",
+      "starts": [
+        -874.7060473443245,
+        -918.0125968044092,
+        -874.7060473444716,
+        -918.0125968045899,
+        -874.7060473440977,
+        -874.7060473440398,
+        -874.7060473442195,
+        -874.7060473438818,
+        -874.7060473438328,
+        -918.0125968040811,
+        -874.5327146716729,
+        -874.7060473446785,
+        -874.7060473441695,
+        -874.7060473438914,
+        -874.7060473438264,
+        -874.7060473440736,
+        -874.706047343949,
+        -874.7060473442252,
+        -874.5327146716459,
+        -874.706047344953,
+        -874.7060473440889,
+        -918.0125968046984,
+        -874.7060473439888,
+        -874.7060473451783,
+        -874.706047343981,
+        -916.077507698127,
+        -874.7060473440439,
+        -874.7060473438939,
+        -874.7060473441516,
+        -874.7060473445584,
+        -874.5327146713768,
+        -874.706047344195
+      ],
+      "stationarity": 4.910108031514454e-07,
+      "units": 6,
+      "validation": "330b43f517f829ffd72de8ce2d5e5e8c6014cb7a2e8055aeb937a3a00cfb2e2f",
+      "weights": [
+        0.8212237901745328,
+        0.17877620982546716
+      ]
+    },
+    "target": [
+      "loglogistic",
+      "inverse_weibull"
+    ],
+    "validation": {
+      "ebic": {
+        "delta_interval_score": -0.001482607462185723,
+        "delta_log_score": -0.0015157838516343643,
+        "models": {
+          "gamma": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB"
+              ]
+            ],
+            "bic": 9869.004771651495,
+            "df": 13,
+            "interval_score": -3.6159392113443016,
+            "issues": [],
+            "log_score": -1.313202573371518,
+            "n": 1021,
+            "rmse": 1.0620313021849077,
+            "weights": [
+              1.0
+            ]
+          },
+          "gamma+gamma": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7117.222607988113,
+            "df": 23,
+            "interval_score": -3.2201040994742827,
+            "issues": [],
+            "log_score": -0.9176019891444446,
+            "n": 1021,
+            "rmse": 1.0618408496893683,
+            "weights": [
+              0.2081743401132946,
+              0.7918256598867056
+            ]
+          },
+          "gamma+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSUA",
+                "LBXRDW",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA"
+              ]
+            ],
+            "bic": 7052.149170413035,
+            "df": 19,
+            "interval_score": -3.218771258060013,
+            "issues": [],
+            "log_score": -0.9165525719699189,
+            "n": 1021,
+            "rmse": 1.0635353278367985,
+            "weights": [
+              0.754157950257722,
+              0.24584204974227797
+            ]
+          },
+          "gamma+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ]
+            ],
+            "bic": 7057.98919291301,
+            "df": 23,
+            "interval_score": -3.2056834355700556,
+            "issues": [],
+            "log_score": -0.9031637250928521,
+            "n": 1021,
+            "rmse": 1.0615562227757138,
+            "weights": [
+              0.7706373022227941,
+              0.22936269777720592
+            ]
+          },
+          "gamma+lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ]
+            ],
+            "bic": 7089.429610259078,
+            "df": 23,
+            "interval_score": -3.2160171901369123,
+            "issues": [],
+            "log_score": -0.9135197835577303,
+            "n": 1021,
+            "rmse": 1.0620003071115165,
+            "weights": [
+              0.7835283342351202,
+              0.21647166576487978
+            ]
+          },
+          "inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXRDW",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 8043.31352491833,
+            "df": 9,
+            "interval_score": -3.355824132754748,
+            "issues": [],
+            "log_score": -1.0555369828653745,
+            "n": 1021,
+            "rmse": 1.0827666281509596,
+            "weights": [
+              1.0
+            ]
+          },
+          "inverse_weibull+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA"
+              ]
+            ],
+            "bic": 7249.293569141894,
+            "df": 21,
+            "interval_score": -3.2358772092931973,
+            "issues": [],
+            "log_score": -0.9340653255013104,
+            "n": 1021,
+            "rmse": 1.0768498307410819,
+            "weights": [
+              0.6805253871376522,
+              0.31947461286234785
+            ]
+          },
+          "loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "BPXPLS",
+                "LBXSGTSI",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXHGB",
+                "LBXRDW"
+              ]
+            ],
+            "bic": 8438.570124936356,
+            "df": 12,
+            "interval_score": -3.4049923741739057,
+            "issues": [],
+            "log_score": -1.1020219073620197,
+            "n": 1021,
+            "rmse": 1.0826782833034054,
+            "weights": [
+              1.0
+            ]
+          },
+          "loglogistic+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA"
+              ]
+            ],
+            "bic": 6987.496265651099,
+            "df": 22,
+            "interval_score": -3.2017796089130655,
+            "issues": [],
+            "log_score": -0.8993017423426938,
+            "n": 1021,
+            "rmse": 1.064160665918318,
+            "weights": [
+              0.7846896385895797,
+              0.21531036141042031
+            ]
+          },
+          "loglogistic+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI"
+              ]
+            ],
+            "bic": 7032.714260908813,
+            "df": 23,
+            "interval_score": -3.20029700145088,
+            "issues": [],
+            "log_score": -0.8977859584910594,
+            "n": 1021,
+            "rmse": 1.0618557585579493,
+            "weights": [
+              0.19831569827724407,
+              0.8016843017227561
+            ]
+          },
+          "lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB"
+              ]
+            ],
+            "bic": 9489.116908844147,
+            "df": 13,
+            "interval_score": -3.5577543914047727,
+            "issues": [],
+            "log_score": -1.2549544853339907,
+            "n": 1021,
+            "rmse": 1.062215090029676,
+            "weights": [
+              1.0
+            ]
+          },
+          "lognormal+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSUA",
+                "LBXRDW",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA"
+              ]
+            ],
+            "bic": 7067.889459652189,
+            "df": 19,
+            "interval_score": -3.2219712933895983,
+            "issues": [],
+            "log_score": -0.9198593375189088,
+            "n": 1021,
+            "rmse": 1.0633889785096398,
+            "weights": [
+              0.7586718424997069,
+              0.24132815750029324
+            ]
+          },
+          "lognormal+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7052.618675615389,
+            "df": 23,
+            "interval_score": -3.2082524368047016,
+            "issues": [],
+            "log_score": -0.9057565755674681,
+            "n": 1021,
+            "rmse": 1.0627066060716344,
+            "weights": [
+              0.188290175760191,
+              0.8117098242398091
+            ]
+          },
+          "lognormal+lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "BMXBMI",
+                "BMXHT",
+                "LBXSATSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI"
+              ],
+              [
+                "RIDAGEYR",
+                "BMXWAIST",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSGTSI",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXRDW"
+              ]
+            ],
+            "bic": 7094.757837323194,
+            "df": 23,
+            "interval_score": -3.2146149301046805,
+            "issues": [],
+            "log_score": -0.9121141883483997,
+            "n": 1021,
+            "rmse": 1.060866605074687,
+            "weights": [
+              0.7852754845480063,
+              0.21472451545199386
+            ]
+          }
+        },
+        "paired_parts": [
+          {
+            "delta": -0.009846360406987241,
+            "n": 190
+          },
+          {
+            "delta": -0.009481925519683883,
+            "n": 206
+          },
+          {
+            "delta": 0.004699327572905939,
+            "n": 114
+          },
+          {
+            "delta": -0.004557585291731633,
+            "n": 181
+          },
+          {
+            "delta": 0.014681679446659816,
+            "n": 172
+          },
+          {
+            "delta": 0.00025582627550903644,
+            "n": 158
+          }
+        ],
+        "unit_spread": 0.003991949648528248,
+        "units": 6
+      },
+      "freeze": "96417bc21e601db9bdfeaa9d7ab26e4bc78b7c4f2cd1be5729ac344e6e97ad82",
+      "full": {
+        "delta_interval_score": -0.0006632128958257725,
+        "delta_log_score": -0.0006985900107747141,
+        "models": {
+          "gamma": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 9917.56003691349,
+            "df": 22,
+            "interval_score": -3.607289483042767,
+            "issues": [],
+            "log_score": -1.3045491220902725,
+            "n": 1021,
+            "rmse": 1.055260382369049,
+            "weights": [
+              1.0
+            ]
+          },
+          "gamma+gamma": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7263.513508080516,
+            "df": 45,
+            "interval_score": -3.223337535605546,
+            "issues": [],
+            "log_score": -0.9208569019744414,
+            "n": 1021,
+            "rmse": 1.0592927659602922,
+            "weights": [
+              0.20710104187451037,
+              0.7928989581254896
+            ]
+          },
+          "gamma+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7197.25832707066,
+            "df": 45,
+            "interval_score": -3.220190783301031,
+            "issues": [],
+            "log_score": -0.9180241275868782,
+            "n": 1021,
+            "rmse": 1.0615877369212756,
+            "weights": [
+              0.7687789514471569,
+              0.23122104855284306
+            ]
+          },
+          "gamma+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7193.539017234201,
+            "df": 45,
+            "interval_score": -3.208459578123025,
+            "issues": [],
+            "log_score": -0.9059768337053288,
+            "n": 1021,
+            "rmse": 1.059400802075494,
+            "weights": [
+              0.763269423302208,
+              0.23673057669779224
+            ]
+          },
+          "gamma+lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7236.860112794413,
+            "df": 45,
+            "interval_score": -3.2194664388591687,
+            "issues": [],
+            "log_score": -0.9170020252640548,
+            "n": 1021,
+            "rmse": 1.0589518211309583,
+            "weights": [
+              0.7834143908845811,
+              0.2165856091154191
+            ]
+          },
+          "inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 8132.922893384999,
+            "df": 22,
+            "interval_score": -3.357375734721789,
+            "issues": [],
+            "log_score": -1.0573662121334946,
+            "n": 1021,
+            "rmse": 1.0775781763686734,
+            "weights": [
+              1.0
+            ]
+          },
+          "inverse_weibull+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7408.237869489587,
+            "df": 45,
+            "interval_score": -3.2286482294302177,
+            "issues": [],
+            "log_score": -0.926894214978757,
+            "n": 1021,
+            "rmse": 1.0716291194862981,
+            "weights": [
+              0.6553894740578668,
+              0.3446105259421333
+            ]
+          },
+          "loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 8501.111497198166,
+            "df": 22,
+            "interval_score": -3.4044693028908255,
+            "issues": [],
+            "log_score": -1.1015134570199652,
+            "n": 1021,
+            "rmse": 1.0778010928113115,
+            "weights": [
+              1.0
+            ]
+          },
+          "loglogistic+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7121.386128258026,
+            "df": 45,
+            "interval_score": -3.2022502673135493,
+            "issues": [],
+            "log_score": -0.8997974386149774,
+            "n": 1021,
+            "rmse": 1.0618412835910411,
+            "weights": [
+              0.780335982051857,
+              0.21966401794814297
+            ]
+          },
+          "loglogistic+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7170.451835134336,
+            "df": 45,
+            "interval_score": -3.201587054417724,
+            "issues": [],
+            "log_score": -0.8990988486042026,
+            "n": 1021,
+            "rmse": 1.0592726784258701,
+            "weights": [
+              0.20409433238219604,
+              0.7959056676178041
+            ]
+          },
+          "lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 9541.31066326531,
+            "df": 22,
+            "interval_score": -3.5508034677851836,
+            "issues": [],
+            "log_score": -1.2480000438383374,
+            "n": 1021,
+            "rmse": 1.0563136809623166,
+            "weights": [
+              1.0
+            ]
+          },
+          "lognormal+inverse_weibull": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7216.207408652934,
+            "df": 45,
+            "interval_score": -3.2237620289083915,
+            "issues": [],
+            "log_score": -0.9217167439002548,
+            "n": 1021,
+            "rmse": 1.0602412039224718,
+            "weights": [
+              0.7676577257165601,
+              0.23234227428343998
+            ]
+          },
+          "lognormal+loglogistic": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7199.656360094945,
+            "df": 45,
+            "interval_score": -3.210316092073901,
+            "issues": [],
+            "log_score": -0.9078258018261549,
+            "n": 1021,
+            "rmse": 1.0604441911476046,
+            "weights": [
+              0.1876367964592066,
+              0.8123632035407935
+            ]
+          },
+          "lognormal+lognormal": {
+            "active": [
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ],
+              [
+                "RIDAGEYR",
+                "RIAGENDR",
+                "INDFMPIR",
+                "BMXBMI",
+                "BMXWAIST",
+                "BMXHT",
+                "BPXSY1",
+                "BPXDI1",
+                "BPXPLS",
+                "LBXSAL",
+                "LBXSATSI",
+                "LBXSGTSI",
+                "LBXSCR",
+                "LBXSCH",
+                "LBXSTR",
+                "LBXSUA",
+                "LBXHGB",
+                "LBXRDW",
+                "LBXWBCSI",
+                "LBXPLTSI"
+              ]
+            ],
+            "bic": 7235.851714031018,
+            "df": 45,
+            "interval_score": -3.2183005069920507,
+            "issues": [],
+            "log_score": -0.9158505364584082,
+            "n": 1021,
+            "rmse": 1.0581779813563346,
+            "weights": [
+              0.7835309492030658,
+              0.21646905079693438
+            ]
+          }
+        },
+        "paired_parts": [
+          {
+            "delta": -0.01553574544262454,
+            "n": 190
+          },
+          {
+            "delta": -0.008105335181582872,
+            "n": 206
+          },
+          {
+            "delta": 0.012140924995912435,
+            "n": 114
+          },
+          {
+            "delta": 0.0029108272442419916,
+            "n": 181
+          },
+          {
+            "delta": 0.013400334131828846,
+            "n": 172
+          },
+          {
+            "delta": -0.0019465339931179057,
+            "n": 158
+          }
+        ],
+        "unit_spread": 0.004647580770785077,
+        "units": 6
+      },
+      "source": "065cd2bd44ad7779c924b72e206f04fae1d2c8b16286309097af3055a39c5849"
+    }
+  },
+  "protocol": "96417bc21e601db9bdfeaa9d7ab26e4bc78b7c4f2cd1be5729ac344e6e97ad82",
+  "rand": {
+    "comparator": [
+      "nb2",
+      "nb2"
+    ],
+    "diagnostics": {
+      "inference": "8cc2ad0797cd8c7d111d37458c398964f93b8751f1c4e220ec059091f9c21115",
+      "likelihood_error": 4.547473508864641e-13,
+      "max_directional_score_error": 6.52434443343226e-06,
+      "max_relative_curvature_error": 1.2821203571933282e-05,
+      "n_directions": 104,
+      "other_close_solutions": [],
+      "source": "e7be791e9322f3690df898b6817b72f73e18e2d2c99b0786e803c0746cd17fe1"
+    },
+    "fixed_inference": {
+      "coefficients": [
+        {
+          "Intercept": {
+            "estimate": -1.6807043186334458,
+            "grouped_se": 0.46055624879755563,
+            "row_se": 0.42018932671365317,
+            "se": 0.4390536893772388
+          },
+          "black": {
+            "estimate": -0.2774243411329867,
+            "grouped_se": 0.20321082852577546,
+            "row_se": 0.1464255892411372,
+            "se": 0.1506000361965033
+          },
+          "child": {
+            "estimate": -0.24757245008946424,
+            "grouped_se": 0.16247999621351034,
+            "row_se": 0.15890771930217687,
+            "se": 0.1534711809487001
+          },
+          "coins": {
+            "estimate": -0.00407103119655922,
+            "grouped_se": 0.002219286254116635,
+            "row_se": 0.0017123986279213553,
+            "se": 0.0017309674953876247
+          },
+          "disea": {
+            "estimate": 0.0035460270170120343,
+            "grouped_se": 0.006029867702319686,
+            "row_se": 0.006038401244441951,
+            "se": 0.006086892349940931
+          },
+          "educdec": {
+            "estimate": 0.019598576442619763,
+            "grouped_se": 0.020466295748461278,
+            "row_se": 0.01747283524362549,
+            "se": 0.01666300130165119
+          },
+          "female": {
+            "estimate": 0.293998211012846,
+            "grouped_se": 0.08255987059868222,
+            "row_se": 0.08647835615338705,
+            "se": 0.08645015179817427
+          },
+          "ghindx": {
+            "estimate": -0.0030789491006269353,
+            "grouped_se": 0.003876159612335441,
+            "row_se": 0.0034687693066753865,
+            "se": 0.0035236746111357623
+          },
+          "hlthf": {
+            "estimate": 0.22729457993519686,
+            "grouped_se": 0.19180353786558477,
+            "row_se": 0.16462071120073785,
+            "se": 0.16101879609244646
+          },
+          "hlthg": {
+            "estimate": -0.024320043562813736,
+            "grouped_se": 0.10696026985402698,
+            "row_se": 0.09253743256046587,
+            "se": 0.09489849773211269
+          },
+          "hlthp": {
+            "estimate": 0.5435622260786238,
+            "grouped_se": 0.2681239172073932,
+            "row_se": 0.25654037654146156,
+            "se": 0.24804498675874057
+          },
+          "idp": {
+            "estimate": -0.243451100997257,
+            "grouped_se": 0.13059748258564963,
+            "row_se": 0.1042313306672101,
+            "se": 0.10231128610080284
+          },
+          "income": {
+            "estimate": -3.6821657133984618e-06,
+            "grouped_se": 1.9578170004977057e-05,
+            "row_se": 1.4020574736342634e-05,
+            "se": 1.2736477878148199e-05
+          },
+          "lfam": {
+            "estimate": 0.05758332673087988,
+            "grouped_se": 0.10373100692363629,
+            "row_se": 0.08413442692546812,
+            "se": 0.08481728538406555
+          },
+          "lpi": {
+            "estimate": 0.012043210032636635,
+            "grouped_se": 0.024938345209901607,
+            "row_se": 0.018121029442596224,
+            "se": 0.018101985209738443
+          },
+          "mdeoff": {
+            "estimate": -0.0004463920744185262,
+            "grouped_se": 0.00020065185372824165,
+            "row_se": 0.00015625972714293084,
+            "se": 0.0001622255150439372
+          },
+          "mhi": {
+            "estimate": -0.0011673218233269101,
+            "grouped_se": 0.0037893735622616925,
+            "row_se": 0.0034598864852246184,
+            "se": 0.0034279084426423836
+          },
+          "physlm": {
+            "estimate": 0.03967715427658623,
+            "grouped_se": 0.13367896425371767,
+            "row_se": 0.1304210173843298,
+            "se": 0.12951385999833545
+          },
+          "site=2": {
+            "estimate": -0.5186860326138005,
+            "grouped_se": 0.15341012181196384,
+            "row_se": 0.12007675450287272,
+            "se": 0.12146931970348322
+          },
+          "site=3": {
+            "estimate": 0.0054247170648935375,
+            "grouped_se": 0.15491061770761946,
+            "row_se": 0.1192577346429475,
+            "se": 0.12480463236563652
+          },
+          "site=4": {
+            "estimate": -1.0252383073118503,
+            "grouped_se": 0.20608270701321538,
+            "row_se": 0.16404995521655077,
+            "se": 0.164137578401813
+          },
+          "site=5": {
+            "estimate": -0.5850306451120512,
+            "grouped_se": 0.19385573993557872,
+            "row_se": 0.14043837145930108,
+            "se": 0.1499233285352838
+          },
+          "site=6": {
+            "estimate": -1.2320779439105691,
+            "grouped_se": 0.21832594223769144,
+            "row_se": 0.16847072642639482,
+            "se": 0.1767551275652327
+          },
+          "tookphys": {
+            "estimate": 0.06470415925448722,
+            "grouped_se": 0.1067714560246568,
+            "row_se": 0.08328360870595354,
+            "se": 0.08453491763585383
+          },
+          "xage": {
+            "estimate": 0.014968508994071926,
+            "grouped_se": 0.004643212045610557,
+            "row_se": 0.004263658836274754,
+            "se": 0.004164268829522812
+          }
+        },
+        {
+          "Intercept": {
+            "estimate": 0.15841286913601282,
+            "grouped_se": 1.0078711242308576,
+            "row_se": 0.9507123285418376,
+            "se": 1.0977099277137161
+          },
+          "black": {
+            "estimate": -1.1620626243662824,
+            "grouped_se": 0.3932592204402138,
+            "row_se": 0.3816051587159822,
+            "se": 0.33190376278083156
+          },
+          "child": {
+            "estimate": -1.0723699354409861,
+            "grouped_se": 0.2949464614573603,
+            "row_se": 0.2970514532311677,
+            "se": 0.38176674722847376
+          },
+          "coins": {
+            "estimate": -0.0046938415497580635,
+            "grouped_se": 0.0033683680335072036,
+            "row_se": 0.003138068742740061,
+            "se": 0.0035438501631780174
+          },
+          "disea": {
+            "estimate": 0.021946824323141663,
+            "grouped_se": 0.010140390876783895,
+            "row_se": 0.010934265245170193,
+            "se": 0.015283105775083876
+          },
+          "educdec": {
+            "estimate": 0.08911700056851367,
+            "grouped_se": 0.045674034342036464,
+            "row_se": 0.03850676657953449,
+            "se": 0.042798960047392344
+          },
+          "female": {
+            "estimate": -0.11166656801035572,
+            "grouped_se": 0.1731271333728062,
+            "row_se": 0.18590906957449133,
+            "se": 0.20129276993471243
+          },
+          "ghindx": {
+            "estimate": -0.003957968265661729,
+            "grouped_se": 0.006510040660544662,
+            "row_se": 0.006333440493255385,
+            "se": 0.00728668980220382
+          },
+          "hlthf": {
+            "estimate": 0.6548049281997764,
+            "grouped_se": 0.43110802525394853,
+            "row_se": 0.4177137227495416,
+            "se": 0.4325496145996707
+          },
+          "hlthg": {
+            "estimate": 0.32812812358326143,
+            "grouped_se": 0.19807104975378603,
+            "row_se": 0.1953113367501613,
+            "se": 0.2208233058808422
+          },
+          "hlthp": {
+            "estimate": 0.23440615611018023,
+            "grouped_se": 0.6760135434816029,
+            "row_se": 0.6688362250969703,
+            "se": 0.7497835276953714
+          },
+          "idp": {
+            "estimate": -0.08440839930112355,
+            "grouped_se": 0.19953796995973358,
+            "row_se": 0.1879667418046305,
+            "se": 0.22484154897256697
+          },
+          "income": {
+            "estimate": 5.339617129514828e-05,
+            "grouped_se": 2.3725929715533334e-05,
+            "row_se": 2.074921407692491e-05,
+            "se": 3.0204607887399147e-05
+          },
+          "lfam": {
+            "estimate": -0.387945653297715,
+            "grouped_se": 0.19823321358696247,
+            "row_se": 0.1996007766264227,
+            "se": 0.22958972431888944
+          },
+          "lpi": {
+            "estimate": -0.0027395946246851675,
+            "grouped_se": 0.04605496920720541,
+            "row_se": 0.04030698836857074,
+            "se": 0.04242824150884526
+          },
+          "mdeoff": {
+            "estimate": -0.00046011441334125317,
+            "grouped_se": 0.0003462059298300976,
+            "row_se": 0.000337142359326093,
+            "se": 0.00037911910316369544
+          },
+          "mhi": {
+            "estimate": -0.004386357492201918,
+            "grouped_se": 0.007147746053059194,
+            "row_se": 0.0071812706764284315,
+            "se": 0.008255253343191316
+          },
+          "physlm": {
+            "estimate": 0.5256403122242463,
+            "grouped_se": 0.21894440697061157,
+            "row_se": 0.2146137603335038,
+            "se": 0.26192180938950393
+          },
+          "site=2": {
+            "estimate": 0.23563527656809127,
+            "grouped_se": 0.31107694862130986,
+            "row_se": 0.29790300859730656,
+            "se": 0.3217059855821696
+          },
+          "site=3": {
+            "estimate": 0.46870233304657777,
+            "grouped_se": 0.3667717567217419,
+            "row_se": 0.3373131261060878,
+            "se": 0.3826628928190888
+          },
+          "site=4": {
+            "estimate": -0.3995259999168961,
+            "grouped_se": 0.32619464071489196,
+            "row_se": 0.3191280917369178,
+            "se": 0.35830163235700346
+          },
+          "site=5": {
+            "estimate": -0.3571235891675792,
+            "grouped_se": 0.4822875594431148,
+            "row_se": 0.4518827348692402,
+            "se": 0.4153092724224088
+          },
+          "site=6": {
+            "estimate": 1.5535892359158108,
+            "grouped_se": 0.3821829566238409,
+            "row_se": 0.3448208662915537,
+            "se": 0.3202964361129482
+          },
+          "tookphys": {
+            "estimate": 0.26555046914942804,
+            "grouped_se": 0.18502995211258647,
+            "row_se": 0.18388944803558085,
+            "se": 0.1849996482102802
+          },
+          "xage": {
+            "estimate": -0.0005211298648191601,
+            "grouped_se": 0.00817003293750472,
+            "row_se": 0.008199715740205808,
+            "se": 0.010441427080986757
+          }
+        }
+      ],
+      "components": [
+        "poisson",
+        "nb2"
+      ],
+      "contrasts": {
+        "age_10": {
+          "ci": [
+            -0.0673401230168641,
+            0.3771329001946858
+          ],
+          "grouped_se": 0.09543330374131191,
+          "log_difference": 0.15489638858891086,
+          "ratio": 1.1675369846834827,
+          "ratio_ci": [
+            0.9348771740108137,
+            1.4580980780134345
+          ],
+          "row_se": 0.09256103104579483,
+          "se": 0.11338805884125842
+        },
+        "female": {
+          "ci": [
+            -0.032393193809418075,
+            0.8437227518558216
+          ],
+          "grouped_se": 0.19196769298557598,
+          "log_difference": 0.40566477902320175,
+          "ratio": 1.500299536275902,
+          "ratio_ci": [
+            0.9681258461431551,
+            2.3250063073069223
+          ],
+          "row_se": 0.2092857387259178,
+          "se": 0.2235030726523371
+        }
+      },
+      "derivative_sources": {
+        "nb2:analytic": 5912,
+        "poisson:analytic": 5912
+      },
+      "design_columns": 25,
+      "design_condition": 4.313760083934866,
+      "eigenvalue_min": 3.1550581067046886,
+      "freeze": "96417bc21e601db9bdfeaa9d7ab26e4bc78b7c4f2cd1be5729ac344e6e97ad82",
+      "information_condition": 859.4889891196136,
+      "issues": [],
+      "joint": {
+        "chi2": 4.990548626286019,
+        "covariance": [
+          [
+            0.012856851887788682,
+            0.0009006997768094925
+          ],
+          [
+            0.0009006997768094925,
+            0.049953623485035875
+          ]
+        ],
+        "df": 2,
+        "p_reference": 0.08247382463442693
+      },
+      "ll": -3795.7372364024304,
+      "n": 5912,
+      "newton_decrement": 3.131091774212981e-05,
+      "npar": 52,
+      "nuisance": [
+        {},
+        {
+          "log_alpha": 1.4800025792869833
+        }
+      ],
+      "predictor_ranges": [
+        [
+          -4.182049623514914,
+          0.37107981011066543
+        ],
+        [
+          -3.3629234457587835,
+          4.60967346647424
+        ]
+      ],
+      "rank": 25,
+      "source": "45328f9f4cfd789b3a2ef621abbf17ed11c083fe267e9d5c5c47db33f8554fcc",
+      "starts": [
+        -3795.7372364825965,
+        -3795.737236402431,
+        -3795.7372364760863,
+        -3795.7372364033845,
+        -3795.73723648508,
+        -3795.7372364864286,
+        -3795.737236489397,
+        -3795.7372364733446,
+        -3795.7372364351163,
+        -3795.737236495828,
+        -3795.7372364371195,
+        -3795.7372364347357,
+        -3795.737236432039,
+        -3795.7372364652856,
+        -3795.7372364825032,
+        -3795.737236470878,
+        -3795.7372364523053,
+        -3795.737236484897,
+        -3795.7372365123515,
+        -3795.737236470205,
+        -3795.7372364474627,
+        -3795.737236444675,
+        -3795.737236457901,
+        -3795.7372364622793,
+        -3795.7372365786478,
+        -3795.737236493292,
+        -3795.7372364725525,
+        -3795.7372364756147,
+        -3795.737236462119,
+        -3795.73723648422,
+        -3795.7372364786843,
+        -3795.7372364545618
+      ],
+      "stationarity": 6.002604326929791e-08,
+      "units": 1806,
+      "validation": "0990fc71202da5821b8d0bd9e5e74a9058ed5019bd3b0829c7402216096d8eec",
+      "weights": [
+        0.859171791676748,
+        0.1408282083232521
+      ]
+    },
+    "target": [
+      "poisson",
+      "nb2"
+    ],
+    "validation": {
+      "ebic": {
+        "delta_log_score": 1.4348995821831543e-11,
+        "models": {
+          "nb2": {
+            "active": [
+              [
+                "black",
+                "child",
+                "disea",
+                "physlm",
+                "mdeoff",
+                "site=4",
+                "site=6"
+              ]
+            ],
+            "bic": 8374.143812952894,
+            "df": 9,
+            "issues": {},
+            "log_score": -0.7176686370660648,
+            "n": 5912,
+            "rmse": 3.125098255630891,
+            "weights": [
+              1.0
+            ]
+          },
+          "nb2+nb2": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "mdeoff",
+                "site=2",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "black",
+                "child",
+                "site=6"
+              ]
+            ],
+            "bic": 7807.773341201416,
+            "df": 15,
+            "issues": {
+              "0": [
+                "component 0: log_alpha near boundary"
+              ],
+              "1": [
+                "component 0: log_alpha near boundary"
+              ],
+              "2": [
+                "component 1: log_alpha near boundary"
+              ],
+              "3": [
+                "component 1: log_alpha near boundary"
+              ],
+              "4": [
+                "component 1: log_alpha near boundary"
+              ],
+              "5": [
+                "component 0: log_alpha near boundary"
+              ]
+            },
+            "log_score": -0.6598473278189411,
+            "n": 5912,
+            "rmse": 3.130554842335214,
+            "weights": [
+              0.8722596031247372,
+              0.12774039687526292
+            ]
+          },
+          "poisson": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "child",
+                "lfam",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 17057.10341181454,
+            "df": 21,
+            "issues": {},
+            "log_score": -1.5617579156510288,
+            "n": 5912,
+            "rmse": 3.13651738524341,
+            "weights": [
+              1.0
+            ]
+          },
+          "poisson+nb2": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "mdeoff",
+                "site=2",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "black",
+                "child",
+                "site=6"
+              ]
+            ],
+            "bic": 7799.088601220473,
+            "df": 14,
+            "issues": {},
+            "log_score": -0.659847327804592,
+            "n": 5912,
+            "rmse": 3.1305548423739875,
+            "weights": [
+              0.8722596015936425,
+              0.1277403984063575
+            ]
+          },
+          "poisson+poisson": {
+            "active": [
+              [
+                "female",
+                "black",
+                "income",
+                "child",
+                "mdeoff",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "xage",
+                "female",
+                "educdec",
+                "child",
+                "mhi",
+                "disea",
+                "ghindx",
+                "mdeoff",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=6"
+              ]
+            ],
+            "bic": 8277.599531891843,
+            "df": 28,
+            "issues": {},
+            "log_score": -0.7621045227434068,
+            "n": 5912,
+            "rmse": 3.148074278320283,
+            "weights": [
+              0.9743694356921484,
+              0.02563056430785158
+            ]
+          }
+        },
+        "paired_parts": [
+          {
+            "delta": -6.509980158935236e-12,
+            "n": 1202
+          },
+          {
+            "delta": 9.14630645331008e-13,
+            "n": 1242
+          },
+          {
+            "delta": 4.911792414213107e-12,
+            "n": 1174
+          },
+          {
+            "delta": 6.2080485515788826e-12,
+            "n": 1123
+          },
+          {
+            "delta": 6.727771594406306e-11,
+            "n": 1171
+          }
+        ],
+        "unit_spread": 8.00326790156382e-12,
+        "units": 1806
+      },
+      "freeze": "96417bc21e601db9bdfeaa9d7ab26e4bc78b7c4f2cd1be5729ac344e6e97ad82",
+      "full": {
+        "delta_log_score": -1.4920140614280126e-07,
+        "models": {
+          "nb2": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 8465.910180835543,
+            "df": 26,
+            "issues": {},
+            "log_score": -0.7128306355411206,
+            "n": 5912,
+            "rmse": 3.132127116288074,
+            "weights": [
+              1.0
+            ]
+          },
+          "nb2+nb2": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 8051.765665089783,
+            "df": 53,
+            "issues": {
+              "0": [
+                "component 0: log_alpha near boundary"
+              ],
+              "1": [
+                "component 0: log_alpha near boundary"
+              ],
+              "2": [
+                "component 1: log_alpha near boundary"
+              ],
+              "3": [
+                "component 1: log_alpha near boundary"
+              ],
+              "4": [
+                "component 1: log_alpha near boundary"
+              ],
+              "5": [
+                "component 0: log_alpha near boundary"
+              ]
+            },
+            "log_score": -0.6631575549941428,
+            "n": 5912,
+            "rmse": 3.152806471653806,
+            "weights": [
+              0.8591620325621169,
+              0.14083796743788324
+            ]
+          },
+          "poisson": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 17083.515526296316,
+            "df": 25,
+            "issues": {},
+            "log_score": -1.5621438079403664,
+            "n": 5912,
+            "rmse": 3.137047248196098,
+            "weights": [
+              1.0
+            ]
+          },
+          "poisson+nb2": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 8043.08092486152,
+            "df": 52,
+            "issues": {},
+            "log_score": -0.6631577041955488,
+            "n": 5912,
+            "rmse": 3.152805084503108,
+            "weights": [
+              0.859171791676748,
+              0.1408282083232521
+            ]
+          },
+          "poisson+poisson": {
+            "active": [
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ],
+              [
+                "xage",
+                "female",
+                "coins",
+                "educdec",
+                "black",
+                "income",
+                "child",
+                "lfam",
+                "mhi",
+                "disea",
+                "physlm",
+                "ghindx",
+                "tookphys",
+                "lpi",
+                "mdeoff",
+                "idp",
+                "hlthg",
+                "hlthf",
+                "hlthp",
+                "site=2",
+                "site=3",
+                "site=4",
+                "site=5",
+                "site=6"
+              ]
+            ],
+            "bic": 8432.080319653183,
+            "df": 51,
+            "issues": {},
+            "log_score": -0.7539525099562069,
+            "n": 5912,
+            "rmse": 3.13333583681413,
+            "weights": [
+              0.9735322901510164,
+              0.026467709848983795
+            ]
+          }
+        },
+        "paired_parts": [
+          {
+            "delta": 2.714294397358895e-07,
+            "n": 1202
+          },
+          {
+            "delta": -1.0321277924732854e-06,
+            "n": 1242
+          },
+          {
+            "delta": -1.604976639288607e-07,
+            "n": 1174
+          },
+          {
+            "delta": 4.307226102457199e-07,
+            "n": 1123
+          },
+          {
+            "delta": -1.893351112556965e-07,
+            "n": 1171
+          }
+        ],
+        "unit_spread": 2.502072658770912e-07,
+        "units": 1806
+      },
+      "source": "065cd2bd44ad7779c924b72e206f04fae1d2c8b16286309097af3055a39c5849"
+    }
+  },
+  "rand_fold_inclusion_counts": [
+    {
+      "coins": 2,
+      "female": 3,
+      "mdeoff": 3,
+      "site=2": 5,
+      "site=4": 5,
+      "site=5": 5,
+      "site=6": 5,
+      "xage": 5
+    },
+    {
+      "black": 4,
+      "child": 5,
+      "educdec": 1,
+      "mdeoff": 1,
+      "physlm": 2,
+      "site=6": 5
+    }
+  ]
+}

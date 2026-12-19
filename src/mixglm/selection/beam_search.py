@@ -216,6 +216,8 @@ from dataclasses import dataclass
 from typing import List, Optional, Sequence, Dict, Any, Tuple
 
 import time
+import hashlib
+import json
 import numpy as np
 
 from mixglm.model.mixture_glm import MixtureGLM, ComponentSpec, MixtureGLMResult
@@ -275,8 +277,9 @@ def _stable_model_seed(seed: Optional[int], key: Tuple[Any, ...]) -> Optional[in
     """
     if seed is None:
         return None
-    # stable hash -> 32-bit
-    h = hash(key) & 0xFFFFFFFF
+    # Python hash() changes between processes and cannot identify a run.
+    payload = json.dumps(key, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    h = int.from_bytes(hashlib.sha256(payload.encode("utf-8")).digest()[:4], "big")
     return int((int(seed) + h) & 0xFFFFFFFF)
 
 
@@ -372,7 +375,7 @@ def beam_search_models(
             # per-model seed for reproducibility without identical restarts across parallel jobs
             model_seed = _stable_model_seed(
                 seed,
-                key=(fnames, tuple(link_names), tuple(penalty_names), tuple(pkws), init, n_starts, max_iter, tol),
+                key=(fnames, tuple(link_names), tuple(penalty_names), tuple(pkws), init),
             )
 
             mdl = MixtureGLM(comps).fit(

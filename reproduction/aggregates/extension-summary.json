@@ -1,0 +1,3748 @@
+{
+  "cells": [
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 4.206412995699793e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.04050657924134043,
+      "conditional_coverage": {
+        "count": 428,
+        "mcse": 0.015701210144444283,
+        "missing_bounds": [
+          0.856,
+          0.856
+        ],
+        "n": 500,
+        "rate": 0.856,
+        "wilson95": [
+          0.8225095437017246,
+          0.8840619258896502
+        ]
+      },
+      "coverage_over_planned": 0.856,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.2160703724020189,
+      "estimated_se": 0.15076479622369596,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {},
+      "n": 200,
+      "paired_lr": {
+        "count": 223,
+        "mcse": 0.022229889788300795,
+        "missing_bounds": [
+          0.446,
+          0.446
+        ],
+        "n": 500,
+        "rate": 0.446,
+        "wilson95": [
+          0.40300639158533014,
+          0.4898170371845175
+        ]
+      },
+      "paired_wald": {
+        "count": 231,
+        "mcse": 0.022296008611408458,
+        "missing_bounds": [
+          0.462,
+          0.462
+        ],
+        "n": 500,
+        "rate": 0.462,
+        "wilson95": [
+          0.418756295158793,
+          0.505823154716285
+        ]
+      },
+      "planned": 500,
+      "reversed": 43,
+      "reversed_eligible": 43,
+      "tests": {
+        "joint_truth": {
+          "count": 80,
+          "mcse": 0.016395121225535356,
+          "missing_bounds": [
+            0.16,
+            0.16
+          ],
+          "n": 500,
+          "rate": 0.16,
+          "wilson95": [
+            0.13047637235016404,
+            0.19470817916369146
+          ]
+        },
+        "lr": {
+          "count": 223,
+          "mcse": 0.022229889788300795,
+          "missing_bounds": [
+            0.446,
+            0.446
+          ],
+          "n": 500,
+          "rate": 0.446,
+          "wilson95": [
+            0.40300639158533014,
+            0.4898170371845175
+          ]
+        },
+        "wald": {
+          "count": 231,
+          "mcse": 0.022296008611408458,
+          "missing_bounds": [
+            0.462,
+            0.462
+          ],
+          "n": 500,
+          "rate": 0.462,
+          "wilson95": [
+            0.418756295158793,
+            0.505823154716285
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0056170367814719555,
+        "mean": 0.016,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.3021584638627246e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.025459968166929726,
+      "conditional_coverage": {
+        "count": 450,
+        "mcse": 0.013416407864998736,
+        "missing_bounds": [
+          0.9,
+          0.9
+        ],
+        "n": 500,
+        "rate": 0.9,
+        "wilson95": [
+          0.8705780903680599,
+          0.9233224372626984
+        ]
+      },
+      "coverage_over_planned": 0.9,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.1809620136095252,
+      "estimated_se": 0.15304243648741908,
+      "fitted": 500,
+      "h": -2,
+      "lr_additional_issues": {},
+      "n": 200,
+      "paired_lr": {
+        "count": 73,
+        "mcse": 0.015791390059142988,
+        "missing_bounds": [
+          0.146,
+          0.146
+        ],
+        "n": 500,
+        "rate": 0.146,
+        "wilson95": [
+          0.11774876682646929,
+          0.1796492662203097
+        ]
+      },
+      "paired_wald": {
+        "count": 84,
+        "mcse": 0.016719808611344807,
+        "missing_bounds": [
+          0.168,
+          0.168
+        ],
+        "n": 500,
+        "rate": 0.168,
+        "wilson95": [
+          0.13778823297684414,
+          0.20327432908962653
+        ]
+      },
+      "planned": 500,
+      "reversed": 48,
+      "reversed_eligible": 48,
+      "tests": {
+        "joint_truth": {
+          "count": 82,
+          "mcse": 0.0165592270351004,
+          "missing_bounds": [
+            0.164,
+            0.164
+          ],
+          "n": 500,
+          "rate": 0.164,
+          "wilson95": [
+            0.13412892031587173,
+            0.19899463647429136
+          ]
+        },
+        "lr": {
+          "count": 73,
+          "mcse": 0.015791390059142988,
+          "missing_bounds": [
+            0.146,
+            0.146
+          ],
+          "n": 500,
+          "rate": 0.146,
+          "wilson95": [
+            0.11774876682646929,
+            0.1796492662203097
+          ]
+        },
+        "wald": {
+          "count": 84,
+          "mcse": 0.016719808611344807,
+          "missing_bounds": [
+            0.168,
+            0.168
+          ],
+          "n": 500,
+          "rate": 0.168,
+          "wilson95": [
+            0.13778823297684414,
+            0.20327432908962653
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.006566447781940087,
+        "mean": 0.022,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.4726887204451486e-12,
+        "planned": 50,
+        "wald": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.006523206068082695,
+      "conditional_coverage": {
+        "count": 928,
+        "mcse": 0.00817410545564467,
+        "missing_bounds": [
+          0.928,
+          0.928
+        ],
+        "n": 1000,
+        "rate": 0.928,
+        "wilson95": [
+          0.9102882164172792,
+          0.9424360783190855
+        ]
+      },
+      "coverage_over_planned": 0.928,
+      "dgm": "gamma_lognormal",
+      "eligible": 1000,
+      "empirical_sd": 0.16046159248968478,
+      "estimated_se": 0.1513477201533867,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {},
+      "n": 200,
+      "paired_lr": {
+        "count": 69,
+        "mcse": 0.008014923580421713,
+        "missing_bounds": [
+          0.069,
+          0.069
+        ],
+        "n": 1000,
+        "rate": 0.069,
+        "wilson95": [
+          0.05488394558591126,
+          0.08641472022863728
+        ]
+      },
+      "paired_wald": {
+        "count": 72,
+        "mcse": 0.008174105455644672,
+        "missing_bounds": [
+          0.072,
+          0.072
+        ],
+        "n": 1000,
+        "rate": 0.072,
+        "wilson95": [
+          0.05756392168091441,
+          0.08971178358272076
+        ]
+      },
+      "planned": 1000,
+      "reversed": 99,
+      "reversed_eligible": 99,
+      "tests": {
+        "joint_truth": {
+          "count": 152,
+          "mcse": 0.011353237423748346,
+          "missing_bounds": [
+            0.152,
+            0.152
+          ],
+          "n": 1000,
+          "rate": 0.152,
+          "wilson95": [
+            0.13108250256297901,
+            0.17558092134296735
+          ]
+        },
+        "lr": {
+          "count": 69,
+          "mcse": 0.008014923580421713,
+          "missing_bounds": [
+            0.069,
+            0.069
+          ],
+          "n": 1000,
+          "rate": 0.069,
+          "wilson95": [
+            0.05488394558591126,
+            0.08641472022863728
+          ]
+        },
+        "wald": {
+          "count": 72,
+          "mcse": 0.008174105455644672,
+          "missing_bounds": [
+            0.072,
+            0.072
+          ],
+          "n": 1000,
+          "rate": 0.072,
+          "wilson95": [
+            0.05756392168091441,
+            0.08971178358272076
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0022351724756707247,
+        "mean": 0.003,
+        "n": 1000
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.9525714378687553e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.03129318376350882,
+      "conditional_coverage": {
+        "count": 441,
+        "mcse": 0.014427473791346842,
+        "missing_bounds": [
+          0.882,
+          0.882
+        ],
+        "n": 500,
+        "rate": 0.882,
+        "wilson95": [
+          0.8507680121388805,
+          0.9074069917484935
+        ]
+      },
+      "coverage_over_planned": 0.882,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.18738577735637868,
+      "estimated_se": 0.15219870981090866,
+      "fitted": 500,
+      "h": 2,
+      "lr_additional_issues": {},
+      "n": 200,
+      "paired_lr": {
+        "count": 77,
+        "mcse": 0.01614211882003103,
+        "missing_bounds": [
+          0.154,
+          0.154
+        ],
+        "n": 500,
+        "rate": 0.154,
+        "wilson95": [
+          0.1250106802783401,
+          0.18826536332105404
+        ]
+      },
+      "paired_wald": {
+        "count": 86,
+        "mcse": 0.0168769665520792,
+        "missing_bounds": [
+          0.172,
+          0.172
+        ],
+        "n": 500,
+        "rate": 0.172,
+        "wilson95": [
+          0.1414541198436514,
+          0.20754744749912687
+        ]
+      },
+      "planned": 500,
+      "reversed": 53,
+      "reversed_eligible": 53,
+      "tests": {
+        "joint_truth": {
+          "count": 89,
+          "mcse": 0.017106489996489636,
+          "missing_bounds": [
+            0.178,
+            0.178
+          ],
+          "n": 500,
+          "rate": 0.178,
+          "wilson95": [
+            0.14696488670733526,
+            0.2139451885499044
+          ]
+        },
+        "lr": {
+          "count": 77,
+          "mcse": 0.01614211882003103,
+          "missing_bounds": [
+            0.154,
+            0.154
+          ],
+          "n": 500,
+          "rate": 0.154,
+          "wilson95": [
+            0.1250106802783401,
+            0.18826536332105404
+          ]
+        },
+        "wald": {
+          "count": 86,
+          "mcse": 0.0168769665520792,
+          "missing_bounds": [
+            0.172,
+            0.172
+          ],
+          "n": 500,
+          "rate": 0.172,
+          "wilson95": [
+            0.1414541198436514,
+            0.20754744749912687
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.005951709476392708,
+        "mean": 0.018,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.4158453015843406e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.05000100777161067,
+      "conditional_coverage": {
+        "count": 417,
+        "mcse": 0.016639951923007473,
+        "missing_bounds": [
+          0.834,
+          0.834
+        ],
+        "n": 500,
+        "rate": 0.834,
+        "wilson95": [
+          0.7988646838026933,
+          0.8640422567689899
+        ]
+      },
+      "coverage_over_planned": 0.834,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.2308812755091337,
+      "estimated_se": 0.15118405100087923,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {},
+      "n": 200,
+      "paired_lr": {
+        "count": 218,
+        "mcse": 0.02217674457624473,
+        "missing_bounds": [
+          0.436,
+          0.436
+        ],
+        "n": 500,
+        "rate": 0.436,
+        "wilson95": [
+          0.393185603123056,
+          0.4797903124560227
+        ]
+      },
+      "paired_wald": {
+        "count": 232,
+        "mcse": 0.022302645582979615,
+        "missing_bounds": [
+          0.464,
+          0.464
+        ],
+        "n": 500,
+        "rate": 0.464,
+        "wilson95": [
+          0.4207281870075268,
+          0.507820765505705
+        ]
+      },
+      "planned": 500,
+      "reversed": 46,
+      "reversed_eligible": 46,
+      "tests": {
+        "joint_truth": {
+          "count": 87,
+          "mcse": 0.016954291492126704,
+          "missing_bounds": [
+            0.174,
+            0.174
+          ],
+          "n": 500,
+          "rate": 0.174,
+          "wilson95": [
+            0.14328947208106418,
+            0.2096815978998679
+          ]
+        },
+        "lr": {
+          "count": 218,
+          "mcse": 0.02217674457624473,
+          "missing_bounds": [
+            0.436,
+            0.436
+          ],
+          "n": 500,
+          "rate": 0.436,
+          "wilson95": [
+            0.393185603123056,
+            0.4797903124560227
+          ]
+        },
+        "wald": {
+          "count": 232,
+          "mcse": 0.022302645582979615,
+          "missing_bounds": [
+            0.464,
+            0.464
+          ],
+          "n": 500,
+          "rate": 0.464,
+          "wilson95": [
+            0.4207281870075268,
+            0.507820765505705
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0073851934412260765,
+        "mean": 0.028,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 7.16227077646181e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.005050503615493739,
+      "conditional_coverage": {
+        "count": 462,
+        "mcse": 0.01185107590052481,
+        "missing_bounds": [
+          0.924,
+          0.924
+        ],
+        "n": 500,
+        "rate": 0.924,
+        "wilson95": [
+          0.8974035863260315,
+          0.9441309729625722
+        ]
+      },
+      "coverage_over_planned": 0.924,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.10729228183296287,
+      "estimated_se": 0.09715045914357018,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {},
+      "n": 500,
+      "paired_lr": {
+        "count": 241,
+        "mcse": 0.022346185356789647,
+        "missing_bounds": [
+          0.482,
+          0.482
+        ],
+        "n": 500,
+        "rate": 0.482,
+        "wilson95": [
+          0.43850658762453504,
+          0.5257678886320809
+        ]
+      },
+      "paired_wald": {
+        "count": 240,
+        "mcse": 0.022342784070030305,
+        "missing_bounds": [
+          0.48,
+          0.48
+        ],
+        "n": 500,
+        "rate": 0.48,
+        "wilson95": [
+          0.43652842657373225,
+          0.5237765470447299
+        ]
+      },
+      "planned": 500,
+      "reversed": 6,
+      "reversed_eligible": 6,
+      "tests": {
+        "joint_truth": {
+          "count": 37,
+          "mcse": 0.011706750189527408,
+          "missing_bounds": [
+            0.074,
+            0.074
+          ],
+          "n": 500,
+          "rate": 0.074,
+          "wilson95": [
+            0.05416118475101197,
+            0.10033475332223055
+          ]
+        },
+        "lr": {
+          "count": 241,
+          "mcse": 0.022346185356789647,
+          "missing_bounds": [
+            0.482,
+            0.482
+          ],
+          "n": 500,
+          "rate": 0.482,
+          "wilson95": [
+            0.43850658762453504,
+            0.5257678886320809
+          ]
+        },
+        "wald": {
+          "count": 240,
+          "mcse": 0.022342784070030305,
+          "missing_bounds": [
+            0.48,
+            0.48
+          ],
+          "n": 500,
+          "rate": 0.48,
+          "wilson95": [
+            0.43652842657373225,
+            0.5237765470447299
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.002,
+        "mean": -0.002,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 5.9117155615240335e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.010181089910234984,
+      "conditional_coverage": {
+        "count": 469,
+        "mcse": 0.010784804124322337,
+        "missing_bounds": [
+          0.938,
+          0.938
+        ],
+        "n": 500,
+        "rate": 0.938,
+        "wilson95": [
+          0.9133402868983618,
+          0.9559807908573184
+        ]
+      },
+      "coverage_over_planned": 0.938,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.10035821602387407,
+      "estimated_se": 0.09618922339066353,
+      "fitted": 500,
+      "h": -2,
+      "lr_additional_issues": {},
+      "n": 500,
+      "paired_lr": {
+        "count": 72,
+        "mcse": 0.01570121014444428,
+        "missing_bounds": [
+          0.144,
+          0.144
+        ],
+        "n": 500,
+        "rate": 0.144,
+        "wilson95": [
+          0.11593807411034976,
+          0.17749045629827545
+        ]
+      },
+      "paired_wald": {
+        "count": 73,
+        "mcse": 0.015791390059142988,
+        "missing_bounds": [
+          0.146,
+          0.146
+        ],
+        "n": 500,
+        "rate": 0.146,
+        "wilson95": [
+          0.11774876682646929,
+          0.1796492662203097
+        ]
+      },
+      "planned": 500,
+      "reversed": 5,
+      "reversed_eligible": 5,
+      "tests": {
+        "joint_truth": {
+          "count": 28,
+          "mcse": 0.010282412168358162,
+          "missing_bounds": [
+            0.056,
+            0.056
+          ],
+          "n": 500,
+          "rate": 0.056,
+          "wilson95": [
+            0.03902562068315149,
+            0.0797447936467069
+          ]
+        },
+        "lr": {
+          "count": 72,
+          "mcse": 0.01570121014444428,
+          "missing_bounds": [
+            0.144,
+            0.144
+          ],
+          "n": 500,
+          "rate": 0.144,
+          "wilson95": [
+            0.11593807411034976,
+            0.17749045629827545
+          ]
+        },
+        "wald": {
+          "count": 73,
+          "mcse": 0.015791390059142988,
+          "missing_bounds": [
+            0.146,
+            0.146
+          ],
+          "n": 500,
+          "rate": 0.146,
+          "wilson95": [
+            0.11774876682646929,
+            0.1796492662203097
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.002,
+        "mean": 0.002,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.6257217794191092e-11,
+        "planned": 50,
+        "wald": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.00042589952043923997,
+      "conditional_coverage": {
+        "count": 934,
+        "mcse": 0.007851369307324675,
+        "missing_bounds": [
+          0.934,
+          0.934
+        ],
+        "n": 1000,
+        "rate": 0.934,
+        "wilson95": [
+          0.916890724094024,
+          0.9477876495405141
+        ]
+      },
+      "coverage_over_planned": 0.934,
+      "dgm": "gamma_lognormal",
+      "eligible": 1000,
+      "empirical_sd": 0.10173012859964137,
+      "estimated_se": 0.09733206173831724,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {},
+      "n": 500,
+      "paired_lr": {
+        "count": 63,
+        "mcse": 0.007683163410991596,
+        "missing_bounds": [
+          0.063,
+          0.063
+        ],
+        "n": 1000,
+        "rate": 0.063,
+        "wilson95": [
+          0.049549663211729086,
+          0.0797949237046461
+        ]
+      },
+      "paired_wald": {
+        "count": 66,
+        "mcse": 0.007851369307324678,
+        "missing_bounds": [
+          0.066,
+          0.066
+        ],
+        "n": 1000,
+        "rate": 0.066,
+        "wilson95": [
+          0.05221235045948584,
+          0.08310927590597601
+        ]
+      },
+      "planned": 1000,
+      "reversed": 6,
+      "reversed_eligible": 6,
+      "tests": {
+        "joint_truth": {
+          "count": 63,
+          "mcse": 0.007683163410991596,
+          "missing_bounds": [
+            0.063,
+            0.063
+          ],
+          "n": 1000,
+          "rate": 0.063,
+          "wilson95": [
+            0.049549663211729086,
+            0.0797949237046461
+          ]
+        },
+        "lr": {
+          "count": 63,
+          "mcse": 0.007683163410991596,
+          "missing_bounds": [
+            0.063,
+            0.063
+          ],
+          "n": 1000,
+          "rate": 0.063,
+          "wilson95": [
+            0.049549663211729086,
+            0.0797949237046461
+          ]
+        },
+        "wald": {
+          "count": 66,
+          "mcse": 0.007851369307324678,
+          "missing_bounds": [
+            0.066,
+            0.066
+          ],
+          "n": 1000,
+          "rate": 0.066,
+          "wilson95": [
+            0.05221235045948584,
+            0.08310927590597601
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0017303161543469434,
+        "mean": 0.003,
+        "n": 1000
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.1823431123048067e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.010031219338823841,
+      "conditional_coverage": {
+        "count": 460,
+        "mcse": 0.012132600710482479,
+        "missing_bounds": [
+          0.92,
+          0.92
+        ],
+        "n": 500,
+        "rate": 0.92,
+        "wilson95": [
+          0.8928936834221487,
+          0.9407018705901474
+        ]
+      },
+      "coverage_over_planned": 0.92,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.10486197452228602,
+      "estimated_se": 0.09684942037543912,
+      "fitted": 500,
+      "h": 2,
+      "lr_additional_issues": {},
+      "n": 500,
+      "paired_lr": {
+        "count": 98,
+        "mcse": 0.01775297158224504,
+        "missing_bounds": [
+          0.196,
+          0.196
+        ],
+        "n": 500,
+        "rate": 0.196,
+        "wilson95": [
+          0.16357810661426447,
+          0.2330574923863593
+        ]
+      },
+      "paired_wald": {
+        "count": 102,
+        "mcse": 0.018021320706318948,
+        "missing_bounds": [
+          0.204,
+          0.204
+        ],
+        "n": 500,
+        "rate": 0.204,
+        "wilson95": [
+          0.17099827291114794,
+          0.24151533664209102
+        ]
+      },
+      "planned": 500,
+      "reversed": 4,
+      "reversed_eligible": 4,
+      "tests": {
+        "joint_truth": {
+          "count": 32,
+          "mcse": 0.010945684080951725,
+          "missing_bounds": [
+            0.064,
+            0.064
+          ],
+          "n": 500,
+          "rate": 0.064,
+          "wilson95": [
+            0.045696016044789414,
+            0.08895240883768414
+          ]
+        },
+        "lr": {
+          "count": 98,
+          "mcse": 0.01775297158224504,
+          "missing_bounds": [
+            0.196,
+            0.196
+          ],
+          "n": 500,
+          "rate": 0.196,
+          "wilson95": [
+            0.16357810661426447,
+            0.2330574923863593
+          ]
+        },
+        "wald": {
+          "count": 102,
+          "mcse": 0.018021320706318948,
+          "missing_bounds": [
+            0.204,
+            0.204
+          ],
+          "n": 500,
+          "rate": 0.204,
+          "wilson95": [
+            0.17099827291114794,
+            0.24151533664209102
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.003987957825156938,
+        "mean": 0.008,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 7.503331289626658e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.005884590799413522,
+      "conditional_coverage": {
+        "count": 470,
+        "mcse": 0.010620734437881408,
+        "missing_bounds": [
+          0.94,
+          0.94
+        ],
+        "n": 500,
+        "rate": 0.94,
+        "wilson95": [
+          0.9156389368747802,
+          0.9576516435190539
+        ]
+      },
+      "coverage_over_planned": 0.94,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.1089837127333538,
+      "estimated_se": 0.09719353213710212,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {},
+      "n": 500,
+      "paired_lr": {
+        "count": 218,
+        "mcse": 0.02217674457624473,
+        "missing_bounds": [
+          0.436,
+          0.436
+        ],
+        "n": 500,
+        "rate": 0.436,
+        "wilson95": [
+          0.393185603123056,
+          0.4797903124560227
+        ]
+      },
+      "paired_wald": {
+        "count": 221,
+        "mcse": 0.022209727598509622,
+        "missing_bounds": [
+          0.442,
+          0.442
+        ],
+        "n": 500,
+        "rate": 0.442,
+        "wilson95": [
+          0.39907595314282335,
+          0.48580847035071667
+        ]
+      },
+      "planned": 500,
+      "reversed": 6,
+      "reversed_eligible": 6,
+      "tests": {
+        "joint_truth": {
+          "count": 29,
+          "mcse": 0.010453324829928513,
+          "missing_bounds": [
+            0.058,
+            0.058
+          ],
+          "n": 500,
+          "rate": 0.058,
+          "wilson95": [
+            0.0406837291117572,
+            0.08205618785625499
+          ]
+        },
+        "lr": {
+          "count": 218,
+          "mcse": 0.02217674457624473,
+          "missing_bounds": [
+            0.436,
+            0.436
+          ],
+          "n": 500,
+          "rate": 0.436,
+          "wilson95": [
+            0.393185603123056,
+            0.4797903124560227
+          ]
+        },
+        "wald": {
+          "count": 221,
+          "mcse": 0.022209727598509622,
+          "missing_bounds": [
+            0.442,
+            0.442
+          ],
+          "n": 500,
+          "rate": 0.442,
+          "wilson95": [
+            0.39907595314282335,
+            0.48580847035071667
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.003457152557758369,
+        "mean": 0.006,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.7962520360015333e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.004617468022595409,
+      "conditional_coverage": {
+        "count": 467,
+        "mcse": 0.01110351295761841,
+        "missing_bounds": [
+          0.934,
+          0.934
+        ],
+        "n": 500,
+        "rate": 0.934,
+        "wilson95": [
+          0.9087605988391465,
+          0.9526214736402261
+        ]
+      },
+      "coverage_over_planned": 0.934,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.07139138127036566,
+      "estimated_se": 0.06863820179234513,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 219,
+        "mcse": 0.02218810492133116,
+        "missing_bounds": [
+          0.438,
+          0.438
+        ],
+        "n": 500,
+        "rate": 0.438,
+        "wilson95": [
+          0.39514834408666555,
+          0.48179707413056694
+        ]
+      },
+      "paired_wald": {
+        "count": 220,
+        "mcse": 0.022199099080818574,
+        "missing_bounds": [
+          0.44,
+          0.44
+        ],
+        "n": 500,
+        "rate": 0.44,
+        "wilson95": [
+          0.3971117944416989,
+          0.48380312641368733
+        ]
+      },
+      "planned": 500,
+      "reversed": 1,
+      "reversed_eligible": 1,
+      "tests": {
+        "joint_truth": {
+          "count": 38,
+          "mcse": 0.011851075900524812,
+          "missing_bounds": [
+            0.076,
+            0.076
+          ],
+          "n": 500,
+          "rate": 0.076,
+          "wilson95": [
+            0.055869027037427826,
+            0.10259641367396849
+          ]
+        },
+        "lr": {
+          "count": 219,
+          "mcse": 0.02218810492133116,
+          "missing_bounds": [
+            0.438,
+            0.438
+          ],
+          "n": 500,
+          "rate": 0.438,
+          "wilson95": [
+            0.39514834408666555,
+            0.48179707413056694
+          ]
+        },
+        "wald": {
+          "count": 220,
+          "mcse": 0.022199099080818574,
+          "missing_bounds": [
+            0.44,
+            0.44
+          ],
+          "n": 500,
+          "rate": 0.44,
+          "wilson95": [
+            0.3971117944416989,
+            0.48380312641368733
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.002,
+        "mean": 0.002,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.1596057447604835e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.0030414847958426814,
+      "conditional_coverage": {
+        "count": 472,
+        "mcse": 0.010282412168358165,
+        "missing_bounds": [
+          0.944,
+          0.944
+        ],
+        "n": 500,
+        "rate": 0.944,
+        "wilson95": [
+          0.920255206353293,
+          0.9609743793168485
+        ]
+      },
+      "coverage_over_planned": 0.944,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.06883896280757876,
+      "estimated_se": 0.06836134226822164,
+      "fitted": 500,
+      "h": -2,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 70,
+        "mcse": 0.01551773179301666,
+        "missing_bounds": [
+          0.14,
+          0.14
+        ],
+        "n": 500,
+        "rate": 0.14,
+        "wilson95": [
+          0.11232266018786358,
+          0.17316686494445405
+        ]
+      },
+      "paired_wald": {
+        "count": 72,
+        "mcse": 0.01570121014444428,
+        "missing_bounds": [
+          0.144,
+          0.144
+        ],
+        "n": 500,
+        "rate": 0.144,
+        "wilson95": [
+          0.11593807411034976,
+          0.17749045629827545
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 24,
+          "mcse": 0.009559916317625379,
+          "missing_bounds": [
+            0.048,
+            0.048
+          ],
+          "n": 500,
+          "rate": 0.048,
+          "wilson95": [
+            0.03246520694135317,
+            0.07042719683589006
+          ]
+        },
+        "lr": {
+          "count": 70,
+          "mcse": 0.01551773179301666,
+          "missing_bounds": [
+            0.14,
+            0.14
+          ],
+          "n": 500,
+          "rate": 0.14,
+          "wilson95": [
+            0.11232266018786358,
+            0.17316686494445405
+          ]
+        },
+        "wald": {
+          "count": 72,
+          "mcse": 0.01570121014444428,
+          "missing_bounds": [
+            0.144,
+            0.144
+          ],
+          "n": 500,
+          "rate": 0.144,
+          "wilson95": [
+            0.11593807411034976,
+            0.17749045629827545
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.002825591608118863,
+        "mean": 0.004,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.659827830735594e-11,
+        "planned": 50,
+        "wald": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.0009386573729096432,
+      "conditional_coverage": {
+        "count": 950,
+        "mcse": 0.006892024376045114,
+        "missing_bounds": [
+          0.95,
+          0.95
+        ],
+        "n": 1000,
+        "rate": 0.95,
+        "wilson95": [
+          0.9346861797557491,
+          0.9618697376072511
+        ]
+      },
+      "coverage_over_planned": 0.95,
+      "dgm": "gamma_lognormal",
+      "eligible": 1000,
+      "empirical_sd": 0.06919930895405672,
+      "estimated_se": 0.0685109153957452,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 51,
+        "mcse": 0.00695693898205238,
+        "missing_bounds": [
+          0.051,
+          0.051
+        ],
+        "n": 1000,
+        "rate": 0.051,
+        "wilson95": [
+          0.03900094277526684,
+          0.06643548634476167
+        ]
+      },
+      "paired_wald": {
+        "count": 50,
+        "mcse": 0.006892024376045111,
+        "missing_bounds": [
+          0.05,
+          0.05
+        ],
+        "n": 1000,
+        "rate": 0.05,
+        "wilson95": [
+          0.03813026239274881,
+          0.06531382024425081
+        ]
+      },
+      "planned": 1000,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 52,
+          "mcse": 0.007021111023192838,
+          "missing_bounds": [
+            0.052,
+            0.052
+          ],
+          "n": 1000,
+          "rate": 0.052,
+          "wilson95": [
+            0.03987303628377742,
+            0.06755573931927998
+          ]
+        },
+        "lr": {
+          "count": 51,
+          "mcse": 0.00695693898205238,
+          "missing_bounds": [
+            0.051,
+            0.051
+          ],
+          "n": 1000,
+          "rate": 0.051,
+          "wilson95": [
+            0.03900094277526684,
+            0.06643548634476167
+          ]
+        },
+        "wald": {
+          "count": 50,
+          "mcse": 0.006892024376045111,
+          "missing_bounds": [
+            0.05,
+            0.05
+          ],
+          "n": 1000,
+          "rate": 0.05,
+          "wilson95": [
+            0.03813026239274881,
+            0.06531382024425081
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.001,
+        "mean": -0.001,
+        "n": 1000
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.432454155292362e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.0014772324771766604,
+      "conditional_coverage": {
+        "count": 475,
+        "mcse": 0.00974679434480897,
+        "missing_bounds": [
+          0.95,
+          0.95
+        ],
+        "n": 500,
+        "rate": 0.95,
+        "wilson95": [
+          0.9272318388284524,
+          0.9659062547561506
+        ]
+      },
+      "coverage_over_planned": 0.95,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.06882078706105645,
+      "estimated_se": 0.06834786944648286,
+      "fitted": 500,
+      "h": 2,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 74,
+        "mcse": 0.015880554146502572,
+        "missing_bounds": [
+          0.148,
+          0.148
+        ],
+        "n": 500,
+        "rate": 0.148,
+        "wilson95": [
+          0.11956140538920543,
+          0.18180613029572737
+        ]
+      },
+      "paired_wald": {
+        "count": 73,
+        "mcse": 0.015791390059142988,
+        "missing_bounds": [
+          0.146,
+          0.146
+        ],
+        "n": 500,
+        "rate": 0.146,
+        "wilson95": [
+          0.11774876682646929,
+          0.1796492662203097
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 38,
+          "mcse": 0.011851075900524812,
+          "missing_bounds": [
+            0.076,
+            0.076
+          ],
+          "n": 500,
+          "rate": 0.076,
+          "wilson95": [
+            0.055869027037427826,
+            0.10259641367396849
+          ]
+        },
+        "lr": {
+          "count": 74,
+          "mcse": 0.015880554146502572,
+          "missing_bounds": [
+            0.148,
+            0.148
+          ],
+          "n": 500,
+          "rate": 0.148,
+          "wilson95": [
+            0.11956140538920543,
+            0.18180613029572737
+          ]
+        },
+        "wald": {
+          "count": 73,
+          "mcse": 0.015791390059142988,
+          "missing_bounds": [
+            0.146,
+            0.146
+          ],
+          "n": 500,
+          "rate": 0.146,
+          "wilson95": [
+            0.11774876682646929,
+            0.1796492662203097
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.002,
+        "mean": -0.002,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.3415046851150692e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.004742964391593929,
+      "conditional_coverage": {
+        "count": 474,
+        "mcse": 0.009929350431926557,
+        "missing_bounds": [
+          0.948,
+          0.948
+        ],
+        "n": 500,
+        "rate": 0.948,
+        "wilson95": [
+          0.9248988560621545,
+          0.9642697348842948
+        ]
+      },
+      "coverage_over_planned": 0.948,
+      "dgm": "gamma_lognormal",
+      "eligible": 500,
+      "empirical_sd": 0.06945230907985765,
+      "estimated_se": 0.06852626058278272,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 243,
+        "mcse": 0.022351912669836556,
+        "missing_bounds": [
+          0.486,
+          0.486
+        ],
+        "n": 500,
+        "rate": 0.486,
+        "wilson95": [
+          0.44246499311299553,
+          0.5297484884199279
+        ]
+      },
+      "paired_wald": {
+        "count": 246,
+        "mcse": 0.022357817424784557,
+        "missing_bounds": [
+          0.492,
+          0.492
+        ],
+        "n": 500,
+        "rate": 0.492,
+        "wilson95": [
+          0.4484078060892428,
+          0.535714183358142
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 27,
+          "mcse": 0.010107818755794942,
+          "missing_bounds": [
+            0.054,
+            0.054
+          ],
+          "n": 500,
+          "rate": 0.054,
+          "wilson95": [
+            0.03737435018105752,
+            0.07742656151064709
+          ]
+        },
+        "lr": {
+          "count": 243,
+          "mcse": 0.022351912669836556,
+          "missing_bounds": [
+            0.486,
+            0.486
+          ],
+          "n": 500,
+          "rate": 0.486,
+          "wilson95": [
+            0.44246499311299553,
+            0.5297484884199279
+          ]
+        },
+        "wald": {
+          "count": 246,
+          "mcse": 0.022357817424784557,
+          "missing_bounds": [
+            0.492,
+            0.492
+          ],
+          "n": 500,
+          "rate": 0.492,
+          "wilson95": [
+            0.4484078060892428,
+            0.535714183358142
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.003457152557758369,
+        "mean": 0.006,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 24,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 5.684341886080801e-13,
+        "planned": 25,
+        "wald": {
+          "both": 24,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.04401317587100462,
+      "conditional_coverage": {
+        "count": 448,
+        "mcse": 0.012865234038048106,
+        "missing_bounds": [
+          0.896,
+          0.912
+        ],
+        "n": 492,
+        "rate": 0.9105691056910569,
+        "wilson95": [
+          0.8820701478519147,
+          0.9327064159329507
+        ]
+      },
+      "coverage_over_planned": 0.896,
+      "dgm": "poisson_nb2",
+      "eligible": 492,
+      "empirical_sd": 0.40253890275609794,
+      "estimated_se": 0.34908994091599593,
+      "fitted": 500,
+      "h": -8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 4,
+        "restricted likelihood higher": 3
+      },
+      "n": 200,
+      "paired_lr": {
+        "count": 164,
+        "mcse": 0.02148136291513434,
+        "missing_bounds": [
+          0.328,
+          0.358
+        ],
+        "n": 485,
+        "rate": 0.33814432989690724,
+        "wilson95": [
+          0.297460011761722,
+          0.3813724661979937
+        ]
+      },
+      "paired_wald": {
+        "count": 187,
+        "mcse": 0.022101224058579016,
+        "missing_bounds": [
+          0.374,
+          0.404
+        ],
+        "n": 485,
+        "rate": 0.38556701030927837,
+        "wilson95": [
+          0.34330982203766375,
+          0.4296226942268487
+        ]
+      },
+      "planned": 500,
+      "reversed": 14,
+      "reversed_eligible": 11,
+      "tests": {
+        "joint_truth": {
+          "count": 48,
+          "mcse": 0.013377176264543274,
+          "missing_bounds": [
+            0.096,
+            0.112
+          ],
+          "n": 492,
+          "rate": 0.0975609756097561,
+          "wilson95": [
+            0.07437634512140619,
+            0.12698128047560692
+          ]
+        },
+        "lr": {
+          "count": 164,
+          "mcse": 0.02148136291513434,
+          "missing_bounds": [
+            0.328,
+            0.358
+          ],
+          "n": 485,
+          "rate": 0.33814432989690724,
+          "wilson95": [
+            0.297460011761722,
+            0.3813724661979937
+          ]
+        },
+        "wald": {
+          "count": 187,
+          "mcse": 0.021883816717301916,
+          "missing_bounds": [
+            0.374,
+            0.39
+          ],
+          "n": 492,
+          "rate": 0.3800813008130081,
+          "wilson95": [
+            0.33827523162397005,
+            0.42374547499332177
+          ]
+        }
+      },
+      "wald_issues": {
+        "component 1: log_alpha near boundary": 8,
+        "non-positive or ill-conditioned information": 7
+      },
+      "wald_vs_lr": {
+        "mcse": 0.010903872219118267,
+        "mean": 0.04742268041237113,
+        "n": 485
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.2737367544323206e-13,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.018187116388634093,
+      "conditional_coverage": {
+        "count": 460,
+        "mcse": 0.01164950981154645,
+        "missing_bounds": [
+          0.92,
+          0.928
+        ],
+        "n": 496,
+        "rate": 0.9274193548387096,
+        "wilson95": [
+          0.9011537916536172,
+          0.9471151794724846
+        ]
+      },
+      "coverage_over_planned": 0.92,
+      "dgm": "poisson_nb2",
+      "eligible": 496,
+      "empirical_sd": 0.3820925757120852,
+      "estimated_se": 0.3409618927438998,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 3,
+        "restricted likelihood higher": 3
+      },
+      "n": 200,
+      "paired_lr": {
+        "count": 69,
+        "mcse": 0.015713447296661923,
+        "missing_bounds": [
+          0.138,
+          0.158
+        ],
+        "n": 490,
+        "rate": 0.14081632653061224,
+        "wilson95": [
+          0.11280557652947001,
+          0.17441506136394444
+        ]
+      },
+      "paired_wald": {
+        "count": 85,
+        "mcse": 0.017105778905779547,
+        "missing_bounds": [
+          0.17,
+          0.19
+        ],
+        "n": 490,
+        "rate": 0.17346938775510204,
+        "wilson95": [
+          0.14251687001783137,
+          0.2095018917034545
+        ]
+      },
+      "planned": 500,
+      "reversed": 20,
+      "reversed_eligible": 18,
+      "tests": {
+        "joint_truth": {
+          "count": 49,
+          "mcse": 0.013397670321758131,
+          "missing_bounds": [
+            0.098,
+            0.106
+          ],
+          "n": 496,
+          "rate": 0.09879032258064516,
+          "wilson95": [
+            0.07553480116179309,
+            0.12821272122455474
+          ]
+        },
+        "lr": {
+          "count": 69,
+          "mcse": 0.015713447296661923,
+          "missing_bounds": [
+            0.138,
+            0.158
+          ],
+          "n": 490,
+          "rate": 0.14081632653061224,
+          "wilson95": [
+            0.11280557652947001,
+            0.17441506136394444
+          ]
+        },
+        "wald": {
+          "count": 85,
+          "mcse": 0.01692029221447555,
+          "missing_bounds": [
+            0.17,
+            0.178
+          ],
+          "n": 496,
+          "rate": 0.17137096774193547,
+          "wilson95": [
+            0.14076471197489426,
+            0.2070284847536218
+          ]
+        }
+      },
+      "wald_issues": {
+        "component 1: log_alpha near boundary": 4,
+        "non-positive or ill-conditioned information": 3
+      },
+      "wald_vs_lr": {
+        "mcse": 0.008037086686559948,
+        "mean": 0.0326530612244898,
+        "n": 490
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 48,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 3.410605131648481e-12,
+        "planned": 50,
+        "wald": {
+          "both": 49,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.02304075443589665,
+      "conditional_coverage": {
+        "count": 894,
+        "mcse": 0.009114710176280566,
+        "missing_bounds": [
+          0.894,
+          0.912
+        ],
+        "n": 982,
+        "rate": 0.9103869653767821,
+        "wilson95": [
+          0.8908866070140578,
+          0.9266890719030896
+        ]
+      },
+      "coverage_over_planned": 0.894,
+      "dgm": "poisson_nb2",
+      "eligible": 982,
+      "empirical_sd": 0.39177051736681345,
+      "estimated_se": 0.3416916581930839,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 5,
+        "restricted likelihood higher": 4
+      },
+      "n": 200,
+      "paired_lr": {
+        "count": 74,
+        "mcse": 0.008498190169083522,
+        "missing_bounds": [
+          0.074,
+          0.101
+        ],
+        "n": 973,
+        "rate": 0.07605344295991778,
+        "wilson95": [
+          0.061013868732751844,
+          0.09442738271045258
+        ]
+      },
+      "paired_wald": {
+        "count": 86,
+        "mcse": 0.00910000802130654,
+        "missing_bounds": [
+          0.086,
+          0.113
+        ],
+        "n": 973,
+        "rate": 0.08838643371017471,
+        "wilson95": [
+          0.07213108752112785,
+          0.10787914569827425
+        ]
+      },
+      "planned": 1000,
+      "reversed": 48,
+      "reversed_eligible": 35,
+      "tests": {
+        "joint_truth": {
+          "count": 127,
+          "mcse": 0.01070822988705866,
+          "missing_bounds": [
+            0.127,
+            0.145
+          ],
+          "n": 982,
+          "rate": 0.12932790224032586,
+          "wilson95": [
+            0.10977572103282537,
+            0.15176882704200925
+          ]
+        },
+        "lr": {
+          "count": 74,
+          "mcse": 0.008498190169083522,
+          "missing_bounds": [
+            0.074,
+            0.101
+          ],
+          "n": 973,
+          "rate": 0.07605344295991778,
+          "wilson95": [
+            0.061013868732751844,
+            0.09442738271045258
+          ]
+        },
+        "wald": {
+          "count": 88,
+          "mcse": 0.009114710176280568,
+          "missing_bounds": [
+            0.088,
+            0.106
+          ],
+          "n": 982,
+          "rate": 0.08961303462321792,
+          "wilson95": [
+            0.07331092809691042,
+            0.10911339298594219
+          ]
+        }
+      },
+      "wald_issues": {
+        "component 1: log_alpha near boundary": 18,
+        "non-positive or ill-conditioned information": 12
+      },
+      "wald_vs_lr": {
+        "mcse": 0.005021955790178377,
+        "mean": 0.012332990750256937,
+        "n": 973
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 24,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.7284841053187847e-12,
+        "planned": 25,
+        "wald": {
+          "both": 24,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.0009677189728663401,
+      "conditional_coverage": {
+        "count": 452,
+        "mcse": 0.011959328374986,
+        "missing_bounds": [
+          0.904,
+          0.926
+        ],
+        "n": 489,
+        "rate": 0.9243353783231084,
+        "wilson95": [
+          0.8974464647625018,
+          0.9446093172186678
+        ]
+      },
+      "coverage_over_planned": 0.904,
+      "dgm": "poisson_nb2",
+      "eligible": 489,
+      "empirical_sd": 0.3915564862163691,
+      "estimated_se": 0.3392990339756653,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 2
+      },
+      "n": 200,
+      "paired_lr": {
+        "count": 75,
+        "mcse": 0.016356327504353608,
+        "missing_bounds": [
+          0.15,
+          0.176
+        ],
+        "n": 487,
+        "rate": 0.1540041067761807,
+        "wilson95": [
+          0.12466523683881287,
+          0.1887586927337151
+        ]
+      },
+      "paired_wald": {
+        "count": 86,
+        "mcse": 0.01727937262232319,
+        "missing_bounds": [
+          0.172,
+          0.198
+        ],
+        "n": 487,
+        "rate": 0.17659137577002054,
+        "wilson95": [
+          0.14529347722680216,
+          0.21295144210656966
+        ]
+      },
+      "planned": 500,
+      "reversed": 15,
+      "reversed_eligible": 8,
+      "tests": {
+        "joint_truth": {
+          "count": 46,
+          "mcse": 0.013201324005865728,
+          "missing_bounds": [
+            0.092,
+            0.114
+          ],
+          "n": 489,
+          "rate": 0.09406952965235174,
+          "wilson95": [
+            0.07126698583280179,
+            0.12320013357316366
+          ]
+        },
+        "lr": {
+          "count": 75,
+          "mcse": 0.016356327504353608,
+          "missing_bounds": [
+            0.15,
+            0.176
+          ],
+          "n": 487,
+          "rate": 0.1540041067761807,
+          "wilson95": [
+            0.12466523683881287,
+            0.1887586927337151
+          ]
+        },
+        "wald": {
+          "count": 87,
+          "mcse": 0.01729455389882604,
+          "missing_bounds": [
+            0.174,
+            0.196
+          ],
+          "n": 489,
+          "rate": 0.17791411042944785,
+          "wilson95": [
+            0.14656706876871647,
+            0.21428215695641986
+          ]
+        }
+      },
+      "wald_issues": {
+        "component 1: log_alpha near boundary": 11,
+        "non-positive or ill-conditioned information": 6
+      },
+      "wald_vs_lr": {
+        "mcse": 0.00890093963181892,
+        "mean": 0.022587268993839837,
+        "n": 487
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.0231815394945443e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.00031700236681393024,
+      "conditional_coverage": {
+        "count": 441,
+        "mcse": 0.013924089500286225,
+        "missing_bounds": [
+          0.882,
+          0.894
+        ],
+        "n": 494,
+        "rate": 0.8927125506072875,
+        "wilson95": [
+          0.8623287052845704,
+          0.9170358757993539
+        ]
+      },
+      "coverage_over_planned": 0.882,
+      "dgm": "poisson_nb2",
+      "eligible": 494,
+      "empirical_sd": 0.42674037683593746,
+      "estimated_se": 0.3427768705547083,
+      "fitted": 500,
+      "h": 8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1,
+        "restricted likelihood higher": 3
+      },
+      "n": 200,
+      "paired_lr": {
+        "count": 197,
+        "mcse": 0.022149952703410487,
+        "missing_bounds": [
+          0.394,
+          0.414
+        ],
+        "n": 490,
+        "rate": 0.4020408163265306,
+        "wilson95": [
+          0.3595521707146444,
+          0.4460534578017413
+        ]
+      },
+      "paired_wald": {
+        "count": 224,
+        "mcse": 0.02250456939116771,
+        "missing_bounds": [
+          0.448,
+          0.468
+        ],
+        "n": 490,
+        "rate": 0.45714285714285713,
+        "wilson95": [
+          0.41353870856657565,
+          0.5014137539093431
+        ]
+      },
+      "planned": 500,
+      "reversed": 14,
+      "reversed_eligible": 12,
+      "tests": {
+        "joint_truth": {
+          "count": 59,
+          "mcse": 0.014590837171412128,
+          "missing_bounds": [
+            0.118,
+            0.13
+          ],
+          "n": 494,
+          "rate": 0.1194331983805668,
+          "wilson95": [
+            0.09373181515579734,
+            0.15100766296905957
+          ]
+        },
+        "lr": {
+          "count": 197,
+          "mcse": 0.022149952703410487,
+          "missing_bounds": [
+            0.394,
+            0.414
+          ],
+          "n": 490,
+          "rate": 0.4020408163265306,
+          "wilson95": [
+            0.3595521707146444,
+            0.4460534578017413
+          ]
+        },
+        "wald": {
+          "count": 225,
+          "mcse": 0.022406652337037283,
+          "missing_bounds": [
+            0.45,
+            0.462
+          ],
+          "n": 494,
+          "rate": 0.45546558704453444,
+          "wilson95": [
+            0.4120614055064666,
+            0.4995570440613358
+          ]
+        }
+      },
+      "wald_issues": {
+        "component 1: log_alpha near boundary": 6,
+        "non-positive or ill-conditioned information": 5
+      },
+      "wald_vs_lr": {
+        "mcse": 0.010715453222583044,
+        "mean": 0.05510204081632653,
+        "n": 490
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 4.320099833421409e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.008787690572213144,
+      "conditional_coverage": {
+        "count": 473,
+        "mcse": 0.010107818755794947,
+        "missing_bounds": [
+          0.946,
+          0.946
+        ],
+        "n": 500,
+        "rate": 0.946,
+        "wilson95": [
+          0.9225734384893529,
+          0.9626256498189425
+        ]
+      },
+      "coverage_over_planned": 0.946,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.2189771222104438,
+      "estimated_se": 0.2155404161899556,
+      "fitted": 500,
+      "h": -8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1
+      },
+      "n": 500,
+      "paired_lr": {
+        "count": 170,
+        "mcse": 0.021216394945015687,
+        "missing_bounds": [
+          0.34,
+          0.342
+        ],
+        "n": 499,
+        "rate": 0.3406813627254509,
+        "wilson95": [
+          0.3004563740056351,
+          0.38334058185218123
+        ]
+      },
+      "paired_wald": {
+        "count": 176,
+        "mcse": 0.02138980260096326,
+        "missing_bounds": [
+          0.352,
+          0.354
+        ],
+        "n": 499,
+        "rate": 0.3527054108216433,
+        "wilson95": [
+          0.31205271219686687,
+          0.39560862435092553
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 34,
+          "mcse": 0.011258419071965654,
+          "missing_bounds": [
+            0.068,
+            0.068
+          ],
+          "n": 500,
+          "rate": 0.068,
+          "wilson95": [
+            0.049066507424906855,
+            0.09352092273387429
+          ]
+        },
+        "lr": {
+          "count": 170,
+          "mcse": 0.021216394945015687,
+          "missing_bounds": [
+            0.34,
+            0.342
+          ],
+          "n": 499,
+          "rate": 0.3406813627254509,
+          "wilson95": [
+            0.3004563740056351,
+            0.38334058185218123
+          ]
+        },
+        "wald": {
+          "count": 177,
+          "mcse": 0.021386163751360363,
+          "missing_bounds": [
+            0.354,
+            0.354
+          ],
+          "n": 500,
+          "rate": 0.354,
+          "wilson95": [
+            0.31334230519690165,
+            0.39688400221787157
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.006320665161812734,
+        "mean": 0.012024048096192385,
+        "n": 499
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 3.410605131648481e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.007775890208447182,
+      "conditional_coverage": {
+        "count": 478,
+        "mcse": 0.009172131704244116,
+        "missing_bounds": [
+          0.956,
+          0.956
+        ],
+        "n": 500,
+        "rate": 0.956,
+        "wilson95": [
+          0.9342805571276716,
+          0.9707660443713928
+        ]
+      },
+      "coverage_over_planned": 0.956,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.21737956629665417,
+      "estimated_se": 0.21614981618182713,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1,
+        "restricted likelihood higher": 2
+      },
+      "n": 500,
+      "paired_lr": {
+        "count": 67,
+        "mcse": 0.015319233859278704,
+        "missing_bounds": [
+          0.134,
+          0.14
+        ],
+        "n": 497,
+        "rate": 0.13480885311871227,
+        "wilson95": [
+          0.1075692243542542,
+          0.16765052112221335
+        ]
+      },
+      "paired_wald": {
+        "count": 68,
+        "mcse": 0.015415177127863501,
+        "missing_bounds": [
+          0.136,
+          0.142
+        ],
+        "n": 497,
+        "rate": 0.13682092555331993,
+        "wilson95": [
+          0.10938077854572725,
+          0.1698322465699884
+        ]
+      },
+      "planned": 500,
+      "reversed": 1,
+      "reversed_eligible": 1,
+      "tests": {
+        "joint_truth": {
+          "count": 28,
+          "mcse": 0.010282412168358162,
+          "missing_bounds": [
+            0.056,
+            0.056
+          ],
+          "n": 500,
+          "rate": 0.056,
+          "wilson95": [
+            0.03902562068315149,
+            0.0797447936467069
+          ]
+        },
+        "lr": {
+          "count": 67,
+          "mcse": 0.015319233859278704,
+          "missing_bounds": [
+            0.134,
+            0.14
+          ],
+          "n": 497,
+          "rate": 0.13480885311871227,
+          "wilson95": [
+            0.1075692243542542,
+            0.16765052112221335
+          ]
+        },
+        "wald": {
+          "count": 70,
+          "mcse": 0.01551773179301666,
+          "missing_bounds": [
+            0.14,
+            0.14
+          ],
+          "n": 500,
+          "rate": 0.14,
+          "wilson95": [
+            0.11232266018786358,
+            0.17316686494445405
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.004502757608819566,
+        "mean": 0.002012072434607646,
+        "n": 497
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.5916157281026244e-12,
+        "planned": 50,
+        "wald": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.014516612056014346,
+      "conditional_coverage": {
+        "count": 941,
+        "mcse": 0.007451107300260817,
+        "missing_bounds": [
+          0.941,
+          0.941
+        ],
+        "n": 1000,
+        "rate": 0.941,
+        "wilson95": [
+          0.9246390972285408,
+          0.9539857017871995
+        ]
+      },
+      "coverage_over_planned": 0.941,
+      "dgm": "poisson_nb2",
+      "eligible": 1000,
+      "empirical_sd": 0.2282109362395191,
+      "estimated_se": 0.21637775554934247,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 3,
+        "restricted likelihood higher": 1
+      },
+      "n": 500,
+      "paired_lr": {
+        "count": 56,
+        "mcse": 0.007299093596664975,
+        "missing_bounds": [
+          0.056,
+          0.06
+        ],
+        "n": 996,
+        "rate": 0.05622489959839357,
+        "wilson95": [
+          0.04355002282268115,
+          0.07230980455167908
+        ]
+      },
+      "paired_wald": {
+        "count": 59,
+        "mcse": 0.0074800894889434245,
+        "missing_bounds": [
+          0.059,
+          0.063
+        ],
+        "n": 996,
+        "rate": 0.05923694779116466,
+        "wilson95": [
+          0.04620020795588888,
+          0.07566057081638293
+        ]
+      },
+      "planned": 1000,
+      "reversed": 1,
+      "reversed_eligible": 1,
+      "tests": {
+        "joint_truth": {
+          "count": 70,
+          "mcse": 0.008068457101577725,
+          "missing_bounds": [
+            0.07,
+            0.07
+          ],
+          "n": 1000,
+          "rate": 0.07,
+          "wilson95": [
+            0.05577636414629405,
+            0.08751464815128335
+          ]
+        },
+        "lr": {
+          "count": 56,
+          "mcse": 0.007299093596664975,
+          "missing_bounds": [
+            0.056,
+            0.06
+          ],
+          "n": 996,
+          "rate": 0.05622489959839357,
+          "wilson95": [
+            0.04355002282268115,
+            0.07230980455167908
+          ]
+        },
+        "wald": {
+          "count": 59,
+          "mcse": 0.007451107300260815,
+          "missing_bounds": [
+            0.059,
+            0.059
+          ],
+          "n": 1000,
+          "rate": 0.059,
+          "wilson95": [
+            0.04601429821280047,
+            0.07536090277145915
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.003620591084343263,
+        "mean": 0.0030120481927710845,
+        "n": 996
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 7.275957614183426e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.018028496077165685,
+      "conditional_coverage": {
+        "count": 459,
+        "mcse": 0.012269963325128561,
+        "missing_bounds": [
+          0.918,
+          0.918
+        ],
+        "n": 500,
+        "rate": 0.918,
+        "wilson95": [
+          0.8906451408426113,
+          0.938980910531531
+        ]
+      },
+      "coverage_over_planned": 0.918,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.2353835956210431,
+      "estimated_se": 0.2179617627082859,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1,
+        "restricted likelihood higher": 1
+      },
+      "n": 500,
+      "paired_lr": {
+        "count": 74,
+        "mcse": 0.015938768910503012,
+        "missing_bounds": [
+          0.148,
+          0.152
+        ],
+        "n": 498,
+        "rate": 0.14859437751004015,
+        "wilson95": [
+          0.12004863360319518,
+          0.18251994886807976
+        ]
+      },
+      "paired_wald": {
+        "count": 80,
+        "mcse": 0.01645466785340441,
+        "missing_bounds": [
+          0.16,
+          0.164
+        ],
+        "n": 498,
+        "rate": 0.1606425702811245,
+        "wilson95": [
+          0.1310085240054697,
+          0.19547199278107585
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 34,
+          "mcse": 0.011258419071965654,
+          "missing_bounds": [
+            0.068,
+            0.068
+          ],
+          "n": 500,
+          "rate": 0.068,
+          "wilson95": [
+            0.049066507424906855,
+            0.09352092273387429
+          ]
+        },
+        "lr": {
+          "count": 74,
+          "mcse": 0.015938768910503012,
+          "missing_bounds": [
+            0.148,
+            0.152
+          ],
+          "n": 498,
+          "rate": 0.14859437751004015,
+          "wilson95": [
+            0.12004863360319518,
+            0.18251994886807976
+          ]
+        },
+        "wald": {
+          "count": 80,
+          "mcse": 0.016395121225535356,
+          "missing_bounds": [
+            0.16,
+            0.16
+          ],
+          "n": 500,
+          "rate": 0.16,
+          "wilson95": [
+            0.13047637235016404,
+            0.19470817916369146
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.00565953871165298,
+        "mean": 0.012048192771084338,
+        "n": 498
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.5011104298755527e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.03310856270294771,
+      "conditional_coverage": {
+        "count": 472,
+        "mcse": 0.010282412168358165,
+        "missing_bounds": [
+          0.944,
+          0.944
+        ],
+        "n": 500,
+        "rate": 0.944,
+        "wilson95": [
+          0.920255206353293,
+          0.9609743793168485
+        ]
+      },
+      "coverage_over_planned": 0.944,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.21758110091581112,
+      "estimated_se": 0.21533283807373582,
+      "fitted": 500,
+      "h": 8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1
+      },
+      "n": 500,
+      "paired_lr": {
+        "count": 170,
+        "mcse": 0.021216394945015687,
+        "missing_bounds": [
+          0.34,
+          0.342
+        ],
+        "n": 499,
+        "rate": 0.3406813627254509,
+        "wilson95": [
+          0.3004563740056351,
+          0.38334058185218123
+        ]
+      },
+      "paired_wald": {
+        "count": 172,
+        "mcse": 0.02127586771326734,
+        "missing_bounds": [
+          0.344,
+          0.346
+        ],
+        "n": 499,
+        "rate": 0.34468937875751504,
+        "wilson95": [
+          0.3043185878301013,
+          0.3874331615910404
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 37,
+          "mcse": 0.011706750189527408,
+          "missing_bounds": [
+            0.074,
+            0.074
+          ],
+          "n": 500,
+          "rate": 0.074,
+          "wilson95": [
+            0.05416118475101197,
+            0.10033475332223055
+          ]
+        },
+        "lr": {
+          "count": 170,
+          "mcse": 0.021216394945015687,
+          "missing_bounds": [
+            0.34,
+            0.342
+          ],
+          "n": 499,
+          "rate": 0.3406813627254509,
+          "wilson95": [
+            0.3004563740056351,
+            0.38334058185218123
+          ]
+        },
+        "wald": {
+          "count": 173,
+          "mcse": 0.021273645667821018,
+          "missing_bounds": [
+            0.346,
+            0.346
+          ],
+          "n": 500,
+          "rate": 0.346,
+          "wilson95": [
+            0.3056212317880792,
+            0.38872706507407884
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.00694673249587314,
+        "mean": 0.004008016032064128,
+        "n": 499
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.5920599000528455e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": -0.00724305255237571,
+      "conditional_coverage": {
+        "count": 469,
+        "mcse": 0.010784804124322337,
+        "missing_bounds": [
+          0.938,
+          0.938
+        ],
+        "n": 500,
+        "rate": 0.938,
+        "wilson95": [
+          0.9133402868983618,
+          0.9559807908573184
+        ]
+      },
+      "coverage_over_planned": 0.938,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.15129355310309672,
+      "estimated_se": 0.15231499715892688,
+      "fitted": 500,
+      "h": -8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 2
+      },
+      "n": 1000,
+      "paired_lr": {
+        "count": 200,
+        "mcse": 0.021967423148681324,
+        "missing_bounds": [
+          0.4,
+          0.404
+        ],
+        "n": 498,
+        "rate": 0.40160642570281124,
+        "wilson95": [
+          0.3594627358139112,
+          0.4452564672780458
+        ]
+      },
+      "paired_wald": {
+        "count": 202,
+        "mcse": 0.022002778466325375,
+        "missing_bounds": [
+          0.404,
+          0.408
+        ],
+        "n": 498,
+        "rate": 0.40562248995983935,
+        "wilson95": [
+          0.36337956730044646,
+          0.44931028056326744
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 15,
+          "mcse": 0.00762889244910426,
+          "missing_bounds": [
+            0.03,
+            0.03
+          ],
+          "n": 500,
+          "rate": 0.03,
+          "wilson95": [
+            0.018263213197913387,
+            0.04890366683594572
+          ]
+        },
+        "lr": {
+          "count": 200,
+          "mcse": 0.021967423148681324,
+          "missing_bounds": [
+            0.4,
+            0.404
+          ],
+          "n": 498,
+          "rate": 0.40160642570281124,
+          "wilson95": [
+            0.3594627358139112,
+            0.4452564672780458
+          ]
+        },
+        "wald": {
+          "count": 202,
+          "mcse": 0.021944657664224338,
+          "missing_bounds": [
+            0.404,
+            0.404
+          ],
+          "n": 500,
+          "rate": 0.404,
+          "wilson95": [
+            0.3618792246930682,
+            0.4475846486755498
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0056824287493058255,
+        "mean": 0.004016064257028112,
+        "n": 498
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 3.501554601825774e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.00950336204215738,
+      "conditional_coverage": {
+        "count": 469,
+        "mcse": 0.010784804124322337,
+        "missing_bounds": [
+          0.938,
+          0.938
+        ],
+        "n": 500,
+        "rate": 0.938,
+        "wilson95": [
+          0.9133402868983618,
+          0.9559807908573184
+        ]
+      },
+      "coverage_over_planned": 0.938,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.1617096611941779,
+      "estimated_se": 0.1530227532374385,
+      "fitted": 500,
+      "h": -4,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1
+      },
+      "n": 1000,
+      "paired_lr": {
+        "count": 62,
+        "mcse": 0.014766777964076203,
+        "missing_bounds": [
+          0.124,
+          0.126
+        ],
+        "n": 499,
+        "rate": 0.12424849699398798,
+        "wilson95": [
+          0.09814491539395653,
+          0.1560931880442894
+        ]
+      },
+      "paired_wald": {
+        "count": 64,
+        "mcse": 0.014968690094701101,
+        "missing_bounds": [
+          0.128,
+          0.13
+        ],
+        "n": 499,
+        "rate": 0.1282565130260521,
+        "wilson95": [
+          0.10173297695650119,
+          0.1604599200450701
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 29,
+          "mcse": 0.010453324829928513,
+          "missing_bounds": [
+            0.058,
+            0.058
+          ],
+          "n": 500,
+          "rate": 0.058,
+          "wilson95": [
+            0.0406837291117572,
+            0.08205618785625499
+          ]
+        },
+        "lr": {
+          "count": 62,
+          "mcse": 0.014766777964076203,
+          "missing_bounds": [
+            0.124,
+            0.126
+          ],
+          "n": 499,
+          "rate": 0.12424849699398798,
+          "wilson95": [
+            0.09814491539395653,
+            0.1560931880442894
+          ]
+        },
+        "wald": {
+          "count": 64,
+          "mcse": 0.014940950438308804,
+          "missing_bounds": [
+            0.128,
+            0.128
+          ],
+          "n": 500,
+          "rate": 0.128,
+          "wilson95": [
+            0.10152682399523652,
+            0.16014568530815834
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.004008016032064129,
+        "mean": 0.004008016032064128,
+        "n": 499
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 50,
+        "improved": 0,
+        "lr": {
+          "both": 50,
+          "decisions_changed": 1,
+          "eligibility_changes": 0
+        },
+        "max_gain": 1.77351466845721e-11,
+        "planned": 50,
+        "wald": {
+          "both": 50,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.005819088348908491,
+      "conditional_coverage": {
+        "count": 928,
+        "mcse": 0.00817410545564467,
+        "missing_bounds": [
+          0.928,
+          0.928
+        ],
+        "n": 1000,
+        "rate": 0.928,
+        "wilson95": [
+          0.9102882164172792,
+          0.9424360783190855
+        ]
+      },
+      "coverage_over_planned": 0.928,
+      "dgm": "poisson_nb2",
+      "eligible": 1000,
+      "empirical_sd": 0.1621201254281629,
+      "estimated_se": 0.15269880116292386,
+      "fitted": 1000,
+      "h": 0,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 77,
+        "mcse": 0.00843036179532053,
+        "missing_bounds": [
+          0.077,
+          0.077
+        ],
+        "n": 1000,
+        "rate": 0.077,
+        "wilson95": [
+          0.06204790706060591,
+          0.09518953061817374
+        ]
+      },
+      "paired_wald": {
+        "count": 72,
+        "mcse": 0.008174105455644672,
+        "missing_bounds": [
+          0.072,
+          0.072
+        ],
+        "n": 1000,
+        "rate": 0.072,
+        "wilson95": [
+          0.05756392168091441,
+          0.08971178358272076
+        ]
+      },
+      "planned": 1000,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 77,
+          "mcse": 0.00843036179532053,
+          "missing_bounds": [
+            0.077,
+            0.077
+          ],
+          "n": 1000,
+          "rate": 0.077,
+          "wilson95": [
+            0.06204790706060591,
+            0.09518953061817374
+          ]
+        },
+        "lr": {
+          "count": 77,
+          "mcse": 0.00843036179532053,
+          "missing_bounds": [
+            0.077,
+            0.077
+          ],
+          "n": 1000,
+          "rate": 0.077,
+          "wilson95": [
+            0.06204790706060591,
+            0.09518953061817374
+          ]
+        },
+        "wald": {
+          "count": 72,
+          "mcse": 0.008174105455644672,
+          "missing_bounds": [
+            0.072,
+            0.072
+          ],
+          "n": 1000,
+          "rate": 0.072,
+          "wilson95": [
+            0.05756392168091441,
+            0.08971178358272076
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.003314511424929169,
+        "mean": -0.005,
+        "n": 1000
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 2.637534635141492e-11,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.0009072869378340711,
+      "conditional_coverage": {
+        "count": 471,
+        "mcse": 0.010453324829928518,
+        "missing_bounds": [
+          0.942,
+          0.942
+        ],
+        "n": 500,
+        "rate": 0.942,
+        "wilson95": [
+          0.917943812143745,
+          0.9593162708882429
+        ]
+      },
+      "coverage_over_planned": 0.942,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.15542603519767373,
+      "estimated_se": 0.1523102366196487,
+      "fitted": 500,
+      "h": 4,
+      "lr_additional_issues": {},
+      "n": 1000,
+      "paired_lr": {
+        "count": 75,
+        "mcse": 0.015968719422671314,
+        "missing_bounds": [
+          0.15,
+          0.15
+        ],
+        "n": 500,
+        "rate": 0.15,
+        "wilson95": [
+          0.1213759576913882,
+          0.18396108063169836
+        ]
+      },
+      "paired_wald": {
+        "count": 76,
+        "mcse": 0.016055902341506688,
+        "missing_bounds": [
+          0.152,
+          0.152
+        ],
+        "n": 500,
+        "rate": 0.152,
+        "wilson95": [
+          0.12319239267380164,
+          0.18611414828743875
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 25,
+          "mcse": 0.009746794344808964,
+          "missing_bounds": [
+            0.05,
+            0.05
+          ],
+          "n": 500,
+          "rate": 0.05,
+          "wilson95": [
+            0.034093745243849435,
+            0.0727681611715476
+          ]
+        },
+        "lr": {
+          "count": 75,
+          "mcse": 0.015968719422671314,
+          "missing_bounds": [
+            0.15,
+            0.15
+          ],
+          "n": 500,
+          "rate": 0.15,
+          "wilson95": [
+            0.1213759576913882,
+            0.18396108063169836
+          ]
+        },
+        "wald": {
+          "count": 76,
+          "mcse": 0.016055902341506688,
+          "missing_bounds": [
+            0.152,
+            0.152
+          ],
+          "n": 500,
+          "rate": 0.152,
+          "wilson95": [
+            0.12319239267380164,
+            0.18611414828743875
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0034664148718998216,
+        "mean": 0.002,
+        "n": 500
+      }
+    },
+    {
+      "audit": {
+        "both_converged": 25,
+        "improved": 0,
+        "lr": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        },
+        "max_gain": 9.094947017729282e-12,
+        "planned": 25,
+        "wald": {
+          "both": 25,
+          "decisions_changed": 0,
+          "eligibility_changes": 0
+        }
+      },
+      "bias": 0.00012440649445425646,
+      "conditional_coverage": {
+        "count": 466,
+        "mcse": 0.01125841907196565,
+        "missing_bounds": [
+          0.932,
+          0.932
+        ],
+        "n": 500,
+        "rate": 0.932,
+        "wilson95": [
+          0.9064790772661258,
+          0.9509334925750932
+        ]
+      },
+      "coverage_over_planned": 0.932,
+      "dgm": "poisson_nb2",
+      "eligible": 500,
+      "empirical_sd": 0.16441645497357668,
+      "estimated_se": 0.1514438013016478,
+      "fitted": 500,
+      "h": 8,
+      "lr_additional_issues": {
+        "restricted boundary or curvature": 1
+      },
+      "n": 1000,
+      "paired_lr": {
+        "count": 192,
+        "mcse": 0.02178055708850557,
+        "missing_bounds": [
+          0.384,
+          0.386
+        ],
+        "n": 499,
+        "rate": 0.3847695390781563,
+        "wilson95": [
+          0.3431149990953936,
+          0.4281846859590018
+        ]
+      },
+      "paired_wald": {
+        "count": 195,
+        "mcse": 0.021842547008381077,
+        "missing_bounds": [
+          0.39,
+          0.392
+        ],
+        "n": 499,
+        "rate": 0.3907815631262525,
+        "wilson95": [
+          0.3489610102230169,
+          0.43427086517636654
+        ]
+      },
+      "planned": 500,
+      "reversed": 0,
+      "reversed_eligible": 0,
+      "tests": {
+        "joint_truth": {
+          "count": 27,
+          "mcse": 0.010107818755794942,
+          "missing_bounds": [
+            0.054,
+            0.054
+          ],
+          "n": 500,
+          "rate": 0.054,
+          "wilson95": [
+            0.03737435018105752,
+            0.07742656151064709
+          ]
+        },
+        "lr": {
+          "count": 192,
+          "mcse": 0.02178055708850557,
+          "missing_bounds": [
+            0.384,
+            0.386
+          ],
+          "n": 499,
+          "rate": 0.3847695390781563,
+          "wilson95": [
+            0.3431149990953936,
+            0.4281846859590018
+          ]
+        },
+        "wald": {
+          "count": 196,
+          "mcse": 0.021832819332372078,
+          "missing_bounds": [
+            0.392,
+            0.392
+          ],
+          "n": 500,
+          "rate": 0.392,
+          "wilson95": [
+            0.3501873777896792,
+            0.43545947975001614
+          ]
+        }
+      },
+      "wald_issues": {},
+      "wald_vs_lr": {
+        "mcse": 0.0044774974290242246,
+        "mean": 0.006012024048096192,
+        "n": 499
+      }
+    }
+  ],
+  "digest": "27c86b06f14f77a52485cc260cd3ba33d2e8477e925c0f80b53da97dc0b30ab5",
+  "group": "extension",
+  "median_seconds": 2.428232704027323,
+  "pilot": false,
+  "records": 18000,
+  "total_worker_seconds": 48649.547302656894
+}

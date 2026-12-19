@@ -21,6 +21,7 @@ paper_source/supplementary_material.pdf
 
 # Local manuscript and journal-submission files
 /csda_submission/
+/EcoSta/
 /csda_editorial_manager_source.zip
 /paper_source/
 /manuscript_draft.tex
@@ -60,3 +61,30 @@ experiments/simulations/paper_outputs/raw_results.json
 # Raw external downloads
 scratch/count_datasets/
 scratch/uci/
+
+# Public tree: keep research notes, earlier exports and local data private.
+/Mock Review/
+/reproducibility/
+/figures/
+/references.bib
+/LOUIS_DERIVATIVES.md
+/REAL_DATA_*.md
+/REPRODUCIBILITY.md
+/REVISION_ROADMAP*.md
+/SIMULATION_*.md
+/experiments/paper_figures/
+/experiments/real_data/*
+!/experiments/real_data/screen_real_data.py
+/experiments/simulations/*
+!/experiments/simulations/validate_louis_derivatives.py
+/records/
+/reproduction/generated/
+*.xpt
+*.XPT
+*.tex
+*.pdf
+*.zip
+*.csv
+*.bin
+/build/
+/dist/

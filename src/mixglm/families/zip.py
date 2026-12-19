@@ -1,7 +1,8 @@
 from __future__ import annotations
 import numpy as np
 from typing import Dict, Any, Tuple, Optional
-from scipy.special import gammaln
+from scipy.special import expit
+from mixglm.families._count_numerics import poisson_logpmf, zero_inflated_logpmf
 from mixglm.families.base import UnivariateFamily, FamilySupport, FamilyParams, Array
 
 class ZIPoissonFamily(UnivariateFamily):
@@ -31,26 +32,10 @@ class ZIPoissonFamily(UnivariateFamily):
         return {"logit_theta": (None, None)}
 
     def logpdf_or_logpmf(self, y: Array, params: FamilyParams) -> Array:
-        y = np.asarray(y)
-        mu = np.clip(np.asarray(params.mu, dtype=float), 1e-12, None)
         lt = float(params.extra.get("logit_theta", -20.0))
-        theta = 1.0 / (1.0 + np.exp(-lt))
-        theta = np.clip(theta, 1e-12, 1.0 - 1e-12)
-
-        ll = np.zeros_like(y, dtype=float)
-        mask_zero = (y == 0)
-        ll[mask_zero] = np.log(theta + (1.0 - theta) * np.exp(-mu[mask_zero]))
-
-        mask_pos = ~mask_zero
-        yp = y[mask_pos]
-        mup = mu[mask_pos]
-
-        ll[mask_pos] = np.log(1.0 - theta) - mup + yp * np.log(mup) - gammaln(yp + 1.0)
-        return ll
+        return zero_inflated_logpmf(y, poisson_logpmf(y, params.mu), lt)
 
     def mean_from_mu(self, mu: Array, extra: Dict[str, Any]) -> Array:
-        mu = np.clip(np.asarray(mu, dtype=float), 1e-12, None)
+        mu = np.asarray(mu, dtype=float)
         lt = float(extra.get("logit_theta", -20.0))
-        theta = 1.0 / (1.0 + np.exp(-lt))
-        theta = np.clip(theta, 1e-12, 1.0 - 1e-12)
-        return (1.0 - theta) * mu
+        return expit(-lt) * mu

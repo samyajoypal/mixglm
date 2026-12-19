@@ -1,7 +1,8 @@
 from __future__ import annotations
 import numpy as np
 from typing import Dict, Any, Tuple, Optional
-from scipy.special import gammaln
+from scipy.special import expit
+from mixglm.families._count_numerics import nb2_logpmf, zero_inflated_logpmf
 from mixglm.families.base import UnivariateFamily, FamilySupport, FamilyParams, Array
 
 class ZINB2Family(UnivariateFamily):
@@ -31,41 +32,14 @@ class ZINB2Family(UnivariateFamily):
         }
 
     def bounds_extra(self) -> Dict[str, Tuple[Optional[float], Optional[float]]]:
-        return {"log_alpha": (None, None), "logit_theta": (None, None)}
+        return {"log_alpha": (np.log(1e-12), np.log(1e6)), "logit_theta": (None, None)}
 
     def logpdf_or_logpmf(self, y: Array, params: FamilyParams) -> Array:
-        y = np.asarray(y)
-        mu = np.clip(np.asarray(params.mu, dtype=float), 1e-12, None)
         la = float(params.extra.get("log_alpha", 0.0))
         lt = float(params.extra.get("logit_theta", -20.0))
-
-        alpha = max(1e-8, float(np.exp(la)))
-        theta = 1.0 / (1.0 + np.exp(-lt))
-        theta = np.clip(theta, 1e-12, 1.0 - 1e-12)
-
-        n = 1.0 / alpha
-        ll = np.zeros_like(y, dtype=float)
-
-        mask_zero = (y == 0)
-        p0_nb = (1.0 + alpha * mu[mask_zero]) ** (-n)
-        ll[mask_zero] = np.log(theta + (1.0 - theta) * p0_nb)
-
-        mask_pos = ~mask_zero
-        yp = y[mask_pos]
-        mup = mu[mask_pos]
-
-        p = n / (n + mup)
-        ll_nb = (
-            gammaln(yp + n) - gammaln(n) - gammaln(yp + 1.0)
-            + n * np.log(p) + yp * np.log(1.0 - p)
-        )
-        ll[mask_pos] = np.log(1.0 - theta) + ll_nb
-
-        return ll
+        return zero_inflated_logpmf(y, nb2_logpmf(y, params.mu, np.exp(la)), lt)
 
     def mean_from_mu(self, mu: Array, extra: Dict[str, Any]) -> Array:
-        mu = np.clip(np.asarray(mu, dtype=float), 1e-12, None)
+        mu = np.asarray(mu, dtype=float)
         lt = float(extra.get("logit_theta", -20.0))
-        theta = 1.0 / (1.0 + np.exp(-lt))
-        theta = np.clip(theta, 1e-12, 1.0 - 1e-12)
-        return (1.0 - theta) * mu
+        return expit(-lt) * mu

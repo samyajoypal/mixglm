@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, Tuple, Any
 import numpy as np
+from mixglm.families._count_numerics import poisson_logpmf
 
 from mixglm.families.base import (
     UnivariateFamily,
@@ -62,19 +63,4 @@ class PoissonFamily(UnivariateFamily):
         log pmf:
             y * log(mu) - mu - log(y!)
         """
-        y = np.asarray(y)
-        mu = np.asarray(params.mu, dtype=float)
-
-        # mu must be positive
-        mu = np.clip(mu, 1e-12, None)
-
-        # use gammaln for log-factorial if available
-        try:
-            from scipy.special import gammaln
-            log_fact = gammaln(y + 1.0)
-        except Exception:
-            # fallback (less stable for large y)
-            from math import lgamma
-            log_fact = np.vectorize(lambda t: lgamma(float(t) + 1.0))(y)
-
-        return y * np.log(mu) - mu - log_fact
+        return poisson_logpmf(y, params.mu)

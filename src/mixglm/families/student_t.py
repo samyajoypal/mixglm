@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, Tuple, Any
 import numpy as np
+from scipy.special import poch
 
 from mixglm.families.base import (
     UnivariateFamily,
@@ -30,8 +31,8 @@ class StudentTFamily(UnivariateFamily):
 
     Notes:
     - This parameterization enforces sigma>0 and nu>2.
-    - We provide a stable logpdf using scipy.special.gammaln if available,
-      otherwise fallback to a less stable approximation.
+    - The normalizing constant uses a direct gamma ratio, avoiding cancellation
+      between large log-gamma values without approximating the distribution.
     """
 
     name: str = "student_t"
@@ -116,24 +117,10 @@ class StudentTFamily(UnivariateFamily):
         z = (y - mu) / sigma
         z2 = z * z
 
-        # Use gammaln if available for stability
-        try:
-            from scipy.special import gammaln
-            c = (
-                gammaln((nu + 1.0) / 2.0)
-                - gammaln(nu / 2.0)
-                - 0.5 * np.log(nu * np.pi)
-                - np.log(sigma)
-            )
-        except Exception:
-            # Fallback (less stable). This is OK for early dev; SciPy is recommended.
-            from math import lgamma
-            c = (
-                lgamma((nu + 1.0) / 2.0)
-                - lgamma(nu / 2.0)
-                - 0.5 * np.log(nu * np.pi)
-                - np.log(sigma)
-            )
+        # As in scipy.stats.t, poch evaluates Gamma((nu+1)/2)/Gamma(nu/2).
+        # Separate gammaln calls (and some betaln implementations) lose precision.
+        c = (np.log(poch(0.5 * nu, 0.5))
+             - 0.5 * (np.log(nu) + np.log(np.pi)) - np.log(sigma))
 
         return c - 0.5 * (nu + 1.0) * np.log1p(z2 / nu)
 

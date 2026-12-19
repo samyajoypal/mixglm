@@ -7,6 +7,7 @@ from typing import Dict, Any, List, Optional, Sequence, Tuple
 import numpy as np
 
 from mixglm.model.mixture_glm import ComponentSpec
+from mixglm.families.transformed_location import TransformedLocationFamily
 from mixglm.utils.numerics import normalize_simplex, weighted_mean, weighted_var
 
 Array = np.ndarray
@@ -30,6 +31,20 @@ def init_tau_quantile(y: Array, K: int) -> Array:
     y = np.asarray(y, dtype=float)
     n = y.size
     qs = np.quantile(y, np.linspace(0, 1, K + 1))
+    if K > 1 and np.any(np.diff(qs) == 0.0):
+        # Split tied ranks fractionally, never by row order or covariate order.
+        _, inverse, counts = np.unique(y, return_inverse=True, return_counts=True)
+        ends = np.cumsum(counts)
+        starts = ends - counts
+        edges = np.linspace(0.0, float(n), K + 1)
+        overlap = np.maximum(
+            0.0,
+            np.minimum(ends[:, None], edges[None, 1:])
+            - np.maximum(starts[:, None], edges[None, :-1]),
+        )
+        membership = (overlap / counts[:, None])[inverse]
+        background = 0.1 / (K - 1)
+        return background + (0.9 - background) * membership
     qs[0] -= 1e-12
     qs[-1] += 1e-12
 
@@ -56,7 +71,7 @@ def _kmeans_1d(y: Array, K: int, rng: np.random.Generator, n_iter: int = 25) -> 
     y = np.asarray(y, dtype=float)
     n = y.size
     centers = rng.choice(y, size=K, replace=False) if n >= K else np.linspace(y.min(), y.max(), K)
-    labels = np.zeros(n, dtype=int)
+    labels = np.full(n, -1, dtype=int)
 
     for _ in range(n_iter):
         d2 = (y[:, None] - centers[None, :]) ** 2
@@ -70,7 +85,11 @@ def _kmeans_1d(y: Array, K: int, rng: np.random.Generator, n_iter: int = 25) -> 
                 centers[k] = y[mask].mean()
             else:
                 centers[k] = rng.choice(y)
-    return centers, labels
+    # Cluster indices denote ascending response centers, not random seed labels.
+    order = np.argsort(centers, kind="stable")
+    inverse = np.empty(K, dtype=int)
+    inverse[order] = np.arange(K)
+    return centers[order], inverse[labels]
 
 
 def init_tau_kmeans_y(y: Array, K: int, rng: np.random.Generator) -> Array:
@@ -137,16 +156,21 @@ def init_parameters(
     rng: np.random.Generator,
     min_pi: float = 1e-6,
     offset: Array | None = None,
+    cluster_order: Sequence[int] | None = None,
 ) -> InitState:
     """
     Initialize (tau, pi, betas, extras) for EM.
 
     betas are initialized via a simple weighted least squares on a link-adjusted target:
     - identity: y
-    - log: log(y clipped)
+    - log: log1p(y) for counts, log(y clipped) otherwise
     - otherwise: zeros
 
     extras are initialized using family.initialize_extra(y, tau_k).
+    cluster_order[k] assigns a response cluster to component slot k. It must
+    permute range(K), and is applied before ANY family-specific initialization.
+    Quantile and k-means cluster columns are ordered from low to high response;
+    random columns have no response ordering. None keeps the canonical columns.
     """
     y = np.asarray(y)
     X = np.asarray(X)
@@ -155,6 +179,14 @@ def init_parameters(
     offset_use = np.zeros(n, dtype=float) if offset is None else np.asarray(offset, dtype=float).reshape(-1)
     if offset_use.shape != (n,):
         raise ValueError(f"offset must have shape ({n},); got {offset_use.shape}.")
+    order = None
+    if cluster_order is not None:
+        order = np.asarray(cluster_order)
+        if (order.shape != (K,) or order.dtype.kind not in "iu"
+                or not all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_))
+                           for v in cluster_order)
+                or not np.array_equal(np.sort(order), np.arange(K))):
+            raise ValueError(f"cluster_order must be a permutation of range({K}).")
 
     do_component_glm_init = False
     init_base = str(init).lower()
@@ -176,6 +208,8 @@ def init_parameters(
             "'kmeans_glm', 'quantile_glm'."
         )
 
+    if order is not None:
+        tau = np.ascontiguousarray(tau[:, order])
     pi = normalize_simplex(np.clip(tau.mean(axis=0), min_pi, 1.0), min_val=min_pi)
 
     betas: List[Array] = []
@@ -183,11 +217,19 @@ def init_parameters(
 
     for k, comp in enumerate(components):
         w = tau[:, k].astype(float)
+        mask = np.ones(p, dtype=bool) if comp.coef_mask is None else np.asarray(comp.coef_mask, dtype=bool)
+        if mask.shape != (p,):
+            raise ValueError(f"coef_mask must have shape ({p},); got {mask.shape}.")
 
         # crude link-based target for initialization
         lname = comp.link.name.lower()
-        if lname == "identity":
+        count_log = lname == "log" and comp.family.support.kind == "nonnegative_int"
+        if lname == "identity" and isinstance(comp.family, TransformedLocationFamily):
+            y_tgt = comp.family.transform_response(y) - offset_use
+        elif lname == "identity":
             y_tgt = y.astype(float) - offset_use
+        elif count_log:
+            y_tgt = np.log1p(y.astype(float)) - offset_use
         elif lname == "log":
             y_tgt = np.log(np.clip(y.astype(float), 1e-8, None)) - offset_use
         else:
@@ -195,17 +237,24 @@ def init_parameters(
 
         # Weighted least squares (with tiny ridge to avoid singularity)
         sw = np.sqrt(np.clip(w, 0.0, None))
-        Xw = X * sw[:, None]
+        Xw = X[:, mask] * sw[:, None]
         yw = y_tgt * sw
         ridge = 1e-8
-        Xw_aug = np.vstack([Xw, np.sqrt(ridge) * np.eye(p)])
-        yw_aug = np.concatenate([yw, np.zeros(p)])
-        b, *_ = np.linalg.lstsq(Xw_aug, yw_aug, rcond=None)
-        if comp.coef_mask is not None:
-            mask = np.asarray(comp.coef_mask, dtype=bool)
-            if mask.shape != (p,):
-                raise ValueError(f"coef_mask must have shape ({p},); got {mask.shape}.")
-            b[~mask] = 0.0
+        Xw_aug = np.vstack([Xw, np.sqrt(ridge) * np.eye(np.sum(mask))])
+        yw_aug = np.concatenate([yw, np.zeros(np.sum(mask))])
+        b = np.zeros(p)
+        b[mask], *_ = np.linalg.lstsq(Xw_aug, yw_aug, rcond=None)
+        if count_log and mask[0] and np.all(X[:, 0] == 1.0):
+            from scipy.special import logsumexp
+
+            # Solve the Poisson intercept score with slopes/offset held fixed.
+            # All-zero data have no finite solution; retain a finite seed only.
+            total = float(w @ y)
+            target = total if total > 0.0 else 1e-8 * float(w.sum())
+            if target > 0.0:
+                positive = w > 0.0
+                log_total = logsumexp(np.log(w[positive]) + (X @ b + offset_use)[positive])
+                b[0] += np.log(target) - log_total
         betas.append(b.astype(float))
 
         extra0 = comp.family.initialize_extra(y=y, tau_k=w)

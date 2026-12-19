@@ -1,0 +1,101 @@
+{
+  "primary": {
+    "gamma": {
+      "log_score": -1.2287357451330352,
+      "bic": 9869.004771651495,
+      "df": 13
+    },
+    "gamma+gamma": {
+      "log_score": -0.8881721675159486,
+      "bic": 7117.222607988113,
+      "df": 23
+    },
+    "gamma+lognormal": {
+      "log_score": -0.8834949194759227,
+      "bic": 7089.429610259078,
+      "df": 23
+    },
+    "lognormal": {
+      "log_score": -1.1801727617896214,
+      "bic": 9489.116908844147,
+      "df": 13
+    },
+    "lognormal+lognormal": {
+      "log_score": -0.8838035179243086,
+      "bic": 7091.552035063247,
+      "df": 23
+    }
+  },
+  "expanded_starts": {
+    "gamma": {
+      "log_score": -1.2287357451330352,
+      "bic": 9869.004771651495,
+      "df": 13
+    },
+    "gamma+gamma": {
+      "log_score": -0.8849647927458901,
+      "bic": 7117.222607988113,
+      "df": 23
+    },
+    "gamma+inverse_weibull": {
+      "log_score": -0.8848701516110444,
+      "bic": 7052.149170413035,
+      "df": 19
+    },
+    "gamma+loglogistic": {
+      "log_score": -0.8775155117390732,
+      "bic": 7057.98919291301,
+      "df": 23
+    },
+    "gamma+lognormal": {
+      "log_score": -0.8834949194759227,
+      "bic": 7089.429610259078,
+      "df": 23
+    },
+    "inverse_weibull": {
+      "log_score": -1.013032606106064,
+      "bic": 8043.31352491833,
+      "df": 9
+    },
+    "inverse_weibull+inverse_weibull": {
+      "log_score": -0.9015765112169393,
+      "bic": 7249.293569141894,
+      "df": 21
+    },
+    "loglogistic": {
+      "log_score": -1.051216326424937,
+      "bic": 8438.570124936356,
+      "df": 12
+    },
+    "loglogistic+inverse_weibull": {
+      "log_score": -0.8724458882958859,
+      "bic": 6987.496265651099,
+      "df": 22
+    },
+    "loglogistic+loglogistic": {
+      "log_score": -0.8777578235410622,
+      "bic": 7032.714260908813,
+      "df": 23
+    },
+    "lognormal": {
+      "log_score": -1.1801727617896214,
+      "bic": 9489.116908844147,
+      "df": 13
+    },
+    "lognormal+inverse_weibull": {
+      "log_score": -0.8896823609910193,
+      "bic": 7067.889459652189,
+      "df": 19
+    },
+    "lognormal+loglogistic": {
+      "log_score": -0.8806436009755727,
+      "bic": 7052.618675615389,
+      "df": 23
+    },
+    "lognormal+lognormal": {
+      "log_score": -0.8838035199828022,
+      "bic": 7094.757837323194,
+      "df": 23
+    }
+  }
+}

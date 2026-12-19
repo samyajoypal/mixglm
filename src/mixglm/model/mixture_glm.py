@@ -555,6 +555,7 @@ class MixtureGLM:
         self.standardize_ = False
         self.scaler_: Standardizer | None = None
         self.offset_used_ = False
+        self.min_pi_ = 0.
 
     def fit(
         self,
@@ -572,6 +573,8 @@ class MixtureGLM:
         compute_icl: bool = True,
         standardize: bool = True,
         offset: Array | None = None,
+        stationarity_tol: float | None = None,
+        joint_polish: bool = False,
     ) -> "MixtureGLM":
         y, X = check_same_n(y, X)
         self.standardize_ = bool(standardize)
@@ -600,8 +603,11 @@ class MixtureGLM:
             min_pi=min_pi,
             compute_icl=compute_icl,
             offset=offset_use,
+            stationarity_tol=stationarity_tol,
+            joint_polish=joint_polish,
         )
         self.result_ = res
+        self.min_pi_ = float(min_pi)
         return self
 
     # ------------------------- internal: use X on fit-scale -------------------------

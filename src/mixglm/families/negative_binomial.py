@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, Tuple, Any
 import numpy as np
+from mixglm.families._count_numerics import nb2_logpmf
 
 from mixglm.families.base import (
     UnivariateFamily,
@@ -100,34 +101,4 @@ class NegativeBinomial2Family(UnivariateFamily):
 
         where p = r/(r+mu), 1-p = mu/(r+mu)
         """
-        y = np.asarray(y)
-        mu = np.asarray(params.mu, dtype=float)
-        mu = np.clip(mu, 1e-12, None)
-
-        alpha = self._alpha(params.extra)
-        r = 1.0 / alpha
-        p = r / (r + mu)
-        one_minus_p = mu / (r + mu)
-
-        try:
-            from scipy.special import gammaln
-            out = (
-                gammaln(y + r)
-                - gammaln(r)
-                - gammaln(y + 1.0)
-                + r * np.log(p)
-                + y * np.log(one_minus_p)
-            )
-        except Exception:
-            from math import lgamma
-            # vectorized fallback
-            lg = np.vectorize(lambda t: lgamma(float(t)))
-            out = (
-                lg(y + r)
-                - lg(np.array(r))
-                - lg(y + 1.0)
-                + r * np.log(p)
-                + y * np.log(one_minus_p)
-            )
-
-        return out
+        return nb2_logpmf(y, params.mu, self._alpha(params.extra))

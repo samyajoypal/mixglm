@@ -5,6 +5,9 @@ from typing import Any, Dict, Sequence, Tuple
 
 import numpy as np
 from scipy import special
+from mixglm.families._count_numerics import nb2_logpmf, nb2_loglink_derivatives
+from mixglm.families.transformed_location import TRANSFORMED, TransformedLocationFamily
+from mixglm.links.log import LogLink
 
 Array = np.ndarray
 
@@ -42,10 +45,13 @@ class MuExtraDerivatives:
 
 
 ANALYTIC_FAMILIES = {
+    *TRANSFORMED,
     "gaussian",
     "student_t",
     "poisson",
     "nb2",
+    "gp1",
+    "gp2",
     "gamma",
     "exponential",
     "lognormal",
@@ -202,10 +208,10 @@ def _gaussian(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
 def _student_t(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
     a = float(extra["log_sigma"])
     b = float(extra["log_nu_m2"])
-    sigma2 = _clip_pos(np.exp(2.0 * a))
-    w = _clip_pos(np.exp(b))
+    sigma2 = np.exp(2.0 * a)
+    w = np.exp(b)
     nu = 2.0 + w
-    r = float(y - mu)
+    r = y - mu
     r2 = r * r
     D = nu * sigma2 + r2
 
@@ -243,30 +249,21 @@ def _student_t(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives
 
 
 def _poisson(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
-    mu = _clip_pos(mu)
+    if not np.isfinite(mu) or mu <= 0:
+        raise ValueError("Poisson mean must be positive and finite.")
     score_extra, hess_extra, hess_mu_extra = _empty()
-    return MuExtraDerivatives(y / mu - 1.0, -y / (mu * mu), score_extra, hess_extra, hess_mu_extra)
+    return MuExtraDerivatives(y / mu - 1.0, -y / mu / mu, score_extra, hess_extra, hess_mu_extra)
 
 
 def _nb2_core(y: float, mu: float, log_alpha: float) -> Tuple[float, float, float, float, float]:
-    mu = _clip_pos(mu)
-    alpha = _clip_pos(np.exp(float(log_alpha)))
-    r = 1.0 / alpha
-    denom = r + mu
-
-    score_mu = y / mu - (r + y) / denom
-    hess_mu_mu = -y / (mu * mu) + (r + y) / (denom * denom)
-
-    l_r = special.digamma(y + r) - special.digamma(r)
-    l_r += np.log(r) + 1.0 - np.log(denom) - (r + y) / denom
-
-    l_rr = special.polygamma(1, y + r) - special.polygamma(1, r)
-    l_rr += 1.0 / r - 1.0 / denom - (mu - y) / (denom * denom)
-
-    score_t = -r * l_r
-    hess_t_t = r * l_r + r * r * l_rr
-    hess_mu_t = r * (mu - y) / (denom * denom)
-    return score_mu, hess_mu_mu, score_t, hess_t_t, hess_mu_t
+    _, _, sa, haa, _ = nb2_loglink_derivatives(y, mu, np.exp(log_alpha))
+    logdenom = np.logaddexp(0., log_alpha + np.log(mu))
+    v = np.exp(-logdenom)
+    av = np.exp(log_alpha - logdenom)
+    q = np.exp(-np.logaddexp(0., -log_alpha - np.log(mu)))
+    sm = (y / mu - 1.) * v
+    hmm = -y / mu / mu + av * v + y * av * av
+    return float(sm), float(hmm), float(sa), float(haa), float(-sm * q)
 
 
 def _nb2(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
@@ -403,105 +400,77 @@ def _beta(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
 
 
 def _zip(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
-    mu = _clip_pos(mu)
-    lt = float(extra.get("logit_theta", -20.0))
-    theta = float(1.0 / (1.0 + np.exp(-np.clip(lt, -700.0, 700.0))))
-    theta = float(np.clip(theta, 1e-12, 1.0 - 1e-12))
-    dtheta = theta * (1.0 - theta)
-
-    if y > 0:
-        score_mu = y / mu - 1.0
-        hess_mu_mu = -y / (mu * mu)
-        score_t = -theta
-        hess_tt = -dtheta
-        hess_mu_t = 0.0
-    else:
-        e = float(np.exp(-mu))
-        A = theta + (1.0 - theta) * e
-        B = (1.0 - theta) * e
-        C = dtheta * (1.0 - e)
-        Ct = dtheta * (1.0 - 2.0 * theta) * (1.0 - e)
-        score_mu = -B / A
-        hess_mu_mu = B * theta / (A * A)
-        score_t = C / A
-        hess_tt = (Ct * A - C * C) / (A * A)
-        Cmu = dtheta * e
-        Amu = -B
-        hess_mu_t = (Cmu * A - C * Amu) / (A * A)
-
-    return MuExtraDerivatives(
-        score_mu,
-        hess_mu_mu,
-        np.array([score_t], dtype=float),
-        np.array([[hess_tt]], dtype=float),
-        np.array([hess_mu_t], dtype=float),
-    )
+    return _count_mu_block("zip", y, mu, extra)
 
 
 def _zinb(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
-    mu = _clip_pos(mu)
-    la = float(extra.get("log_alpha", 0.0))
-    lt = float(extra.get("logit_theta", -20.0))
-    theta = float(1.0 / (1.0 + np.exp(-np.clip(lt, -700.0, 700.0))))
-    theta = float(np.clip(theta, 1e-12, 1.0 - 1e-12))
-    dtheta = theta * (1.0 - theta)
+    return _count_mu_block("zinb", y, mu, extra)
 
-    sm, hmm, sa, haa, hma = _nb2_core(y, mu, la)
+
+def _count_mu_block(name, y, mu, extra):
+    if not np.isfinite(mu) or mu <= 0:
+        raise ValueError("Count mean must be positive and finite.")
+    is_nb = name == "zinb"
+    base = _nb2(y, mu, extra) if is_nb else _poisson(y, mu, extra)
+    g = np.r_[base.score_mu, base.score_extra]
+    H = np.block([[np.array([[base.hess_mu_mu]]), base.hess_mu_extra[None, :]],
+                  [base.hess_mu_extra[:, None], base.hess_extra_extra]])
+    lt = float(extra.get("logit_theta", -20.))
+    theta = special.expit(lt)
+    dtheta = theta * special.expit(-lt)
+    size = len(g)
+    score, hess = np.zeros(size + 1), np.zeros((size + 1, size + 1))
     if y > 0:
-        return MuExtraDerivatives(
-            sm,
-            hmm,
-            np.array([sa, -theta], dtype=float),
-            np.array([[haa, 0.0], [0.0, -dtheta]], dtype=float),
-            np.array([hma, 0.0], dtype=float),
-        )
-
-    r = 1.0 / _clip_pos(np.exp(la))
-    p0 = float(np.exp(r * (np.log(r) - np.log(r + mu))))
-    A = theta + (1.0 - theta) * p0
-
-    g_mu, H_mu_mu, g_a, H_aa, H_mu_a = sm, hmm, sa, haa, hma
-    A_mu = (1.0 - theta) * p0 * g_mu
-    A_a = (1.0 - theta) * p0 * g_a
-    A_mumu = (1.0 - theta) * p0 * (H_mu_mu + g_mu * g_mu)
-    A_aa = (1.0 - theta) * p0 * (H_aa + g_a * g_a)
-    A_mua = (1.0 - theta) * p0 * (H_mu_a + g_mu * g_a)
-
-    C = dtheta * (1.0 - p0)
-    Ct = dtheta * (1.0 - 2.0 * theta) * (1.0 - p0)
-    A_mut = -dtheta * p0 * g_mu
-    A_at = -dtheta * p0 * g_a
-
-    score_mu = A_mu / A
-    score_a = A_a / A
-    score_t = C / A
-    hess_mu_mu = (A_mumu * A - A_mu * A_mu) / (A * A)
-    hess_aa = (A_aa * A - A_a * A_a) / (A * A)
-    hess_mu_a = (A_mua * A - A_mu * A_a) / (A * A)
-    hess_tt = (Ct * A - C * C) / (A * A)
-    hess_mu_t = (A_mut * A - A_mu * C) / (A * A)
-    hess_a_t = (A_at * A - A_a * C) / (A * A)
-
+        score[:-1], score[-1] = g, -theta
+        hess[:-1, :-1], hess[-1, -1] = H, -dtheta
+    else:
+        lp0 = float(nb2_logpmf(0, mu, np.exp(extra["log_alpha"]))) if is_nb else -mu
+        w, r = special.expit(lp0 - lt), special.expit(lt - lp0)
+        score[:-1], score[-1] = w * g, r - theta
+        hess[:-1, :-1] = w * H + w * r * np.outer(g, g)
+        hess[:-1, -1] = hess[-1, :-1] = -w * r * g
+        hess[-1, -1] = w * r - dtheta
     return MuExtraDerivatives(
-        score_mu,
-        hess_mu_mu,
-        np.array([score_a, score_t], dtype=float),
-        np.array([[hess_aa, hess_a_t], [hess_a_t, hess_tt]], dtype=float),
-        np.array([hess_mu_a, hess_mu_t], dtype=float),
+        score[0], hess[0, 0], score[1:], hess[1:, 1:], hess[0, 1:],
     )
+
+
+def _skew_normal_mills(t, *, derivative=False):
+    """Normal inverse Mills ratio and optionally its stable first derivative."""
+    t = np.asarray(t, dtype=float)
+    negative = t < 0.0
+    lam = np.empty_like(t)
+    lam[negative] = np.sqrt(2.0 / np.pi) / special.erfcx(-t[negative] / np.sqrt(2.0))
+    positive = t[~negative]
+    log_phi = -0.5 * positive * positive - 0.5 * np.log(2.0 * np.pi)
+    lam[~negative] = np.exp(log_phi - special.log_ndtr(positive))
+    if not derivative:
+        return lam
+
+    tail = t <= -8.0
+    prime = np.empty_like(t)
+    prime[~tail] = -lam[~tail] * (t[~tail] + lam[~tail])
+    if np.any(tail):
+        # Laplace's continued fraction (DLMF 7.9.1) gives lambda(-a)-a
+        # directly as 1/(a + 2/(a + 3/(a + ...))). For a >= 8, 24 levels
+        # bound the truncation error in lambda' by
+        # (1 + a^-2) * 25! / a^48 < 8e-19, before floating-point rounding.
+        a = -t[tail]
+        correction = np.zeros_like(a)
+        for k in range(24, 0, -1):
+            correction = k / (a + correction)
+        prime[tail] = -lam[tail] * correction
+    return lam, prime
 
 
 def _skew_normal(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
     log_scale = float(extra["log_scale"])
     shape = float(extra["shape"])
     scale = _clip_pos(np.exp(log_scale))
-    z = (float(y) - mu) / scale
+    z = (y - mu) / scale
     t = shape * z
 
-    log_phi = -0.5 * t * t - 0.5 * np.log(2.0 * np.pi)
-    log_Phi = special.log_ndtr(t)
-    lam = float(np.exp(log_phi - log_Phi))
-    lam_prime = -lam * (t + lam)
+    lam, lam_prime = _skew_normal_mills(t, derivative=True)
 
     lz = -z + shape * lam
     lzz = -1.0 + shape * shape * lam_prime
@@ -534,6 +503,9 @@ def _skew_normal(y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivativ
 
 def _mu_extra_derivatives(family: Any, y: float, mu: float, extra: Dict[str, Any]) -> MuExtraDerivatives:
     name = str(family.name).lower()
+    if type(family) is TransformedLocationFamily:
+        s, h, sa, haa, ha = family.derivatives(y, mu, extra)
+        return MuExtraDerivatives(float(s), float(h), np.array([sa]), np.array([[haa]]), np.array([ha]))
     if name == "gaussian":
         return _gaussian(y, mu, extra)
     if name == "student_t":
@@ -565,6 +537,45 @@ def _mu_extra_derivatives(family: Any, y: float, mu: float, extra: Dict[str, Any
     raise NotImplementedError(f"No analytic derivative block implemented for family '{family.name}'.")
 
 
+def _count_loglink_block(name: str, y: float, mu: float, extra: Dict[str, Any]) -> ComponentDerivatives:
+    """Direct log-mean blocks avoid the indeterminate chain rule at tiny means."""
+    is_nb = name in {"nb2", "zinb"}
+    is_zi = name in {"zip", "zinb"}
+    if is_nb:
+        alpha = np.exp(float(extra["log_alpha"]))
+        se, hee, sa, haa, hea = (float(v) for v in nb2_loglink_derivatives(y, mu, alpha))
+        score = np.array([se, sa])
+        hess = np.array([[hee, hea], [hea, haa]])
+    else:
+        score = np.array([y - mu])
+        hess = np.array([[-mu]])
+    if is_zi:
+        lt = float(extra.get("logit_theta", -20.0))
+        theta = special.expit(lt)
+        dtheta = theta * special.expit(-lt)
+        base_score, base_hess = score, hess
+        score = np.zeros(len(base_score) + 1)
+        hess = np.zeros((len(score), len(score)))
+        if y > 0:
+            score[:-1] = base_score
+            score[-1] = -theta
+            hess[:-1, :-1] = base_hess
+            hess[-1, -1] = -dtheta
+        else:
+            lp0 = float(nb2_logpmf(0, mu, alpha)) if is_nb else -mu
+            w = special.expit(lp0 - lt)
+            r = special.expit(lt - lp0)
+            score[:-1] = w * base_score
+            score[-1] = r - theta
+            hess[:-1, :-1] = w * base_hess + w * r * np.outer(base_score, base_score)
+            hess[-1, -1] = w * r - dtheta
+            hess[:-1, -1] = hess[-1, :-1] = -w * r * base_score
+    return ComponentDerivatives(
+        float(score[0]), float(hess[0, 0]), score[1:], hess[1:, 1:], hess[0, 1:],
+        source=f"{name}:analytic", analytic=True,
+    )
+
+
 def component_derivatives(
     *,
     y: float,
@@ -593,6 +604,18 @@ def component_derivatives(
         )
 
     try:
+        if family.name in {"poisson", "nb2", "zip", "zinb", "gp1", "gp2"} and type(link) is LogLink:
+            if not np.isfinite(eta) or abs(eta) >= 700:
+                raise ValueError("Log-link clipping boundary is outside the smooth derivative domain.")
+            if family.name in {"gp1", "gp2"}:
+                se, hee, sa, haa, hea = family.loglink_derivatives(y, np.exp(eta), extra)
+                return ComponentDerivatives(
+                    float(se), float(hee), np.array([sa]), np.array([[haa]]), np.array([hea]),
+                    source=f"{family.name}:analytic", analytic=True,
+                )
+            return _count_loglink_block(
+                family.name, float(y), float(np.exp(eta)), family.transform_extra(extra)
+            )
         mu, dmu, d2mu = _link_derivatives(link, eta)
         extra_t = family.transform_extra(extra)
         block = _mu_extra_derivatives(family, y=float(y), mu=mu, extra=extra_t)

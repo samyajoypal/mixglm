@@ -18,35 +18,46 @@ class StopState:
     last_obj: Optional[float] = None
     n_iter: int = 0
     converged: bool = False
+    reason: str = "running"
 
-    def update(self, obj_value: float) -> bool:
+    def update(self, obj_value: float, *, allow_convergence: bool = True) -> bool:
         """
         Update with the new objective value and return True if we should stop.
         Uses relative improvement criterion.
 
-        rel = |obj_t - obj_{t-1}| / (1 + |obj_{t-1}|)
+        Only finite, nondecreasing accepted objectives can establish convergence.
+        Disable convergence after an unsuccessful inner optimization step.
         """
         self.n_iter += 1
+        self.converged = False
+        curr = float(obj_value)
+        if not np.isfinite(curr):
+            self.reason = "rejected_nonfinite"
+            return True
 
         if self.last_obj is None:
-            self.last_obj = float(obj_value)
+            self.last_obj = curr
+            if self.n_iter >= self.max_iter:
+                self.reason = "max_iter"
+                return True
             return False
 
         prev = float(self.last_obj)
-        curr = float(obj_value)
-        rel = abs(curr - prev) / (1.0 + abs(prev))
+        if not np.isfinite(prev) or curr < prev:
+            self.reason = "rejected_decrease" if np.isfinite(prev) else "rejected_nonfinite"
+            return True
+        rel = (curr - prev) / (1.0 + abs(prev))
 
         self.last_obj = curr
 
-        if self.n_iter < self.min_iter:
-            return False
-
-        if rel < self.tol:
-            self.converged = True
+        if self.n_iter >= self.min_iter and rel < self.tol:
+            self.converged = bool(allow_convergence)
+            self.reason = "converged" if self.converged else "stalled_mstep"
             return True
 
         if self.n_iter >= self.max_iter:
             self.converged = False
+            self.reason = "max_iter"
             return True
 
         return False
@@ -57,4 +68,5 @@ class StopState:
             "converged": bool(self.converged),
             "tol": float(self.tol),
             "max_iter": int(self.max_iter),
+            "reason": self.reason,
         }

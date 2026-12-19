@@ -1,0 +1,4326 @@
+{
+  "cells": [
+    {
+      "bootstrap": {
+        "count": 178,
+        "mcse": 0.021413266915629666,
+        "missing_bounds": [
+          0.356,
+          0.356
+        ],
+        "n": 500,
+        "rate": 0.356,
+        "wilson95": [
+          0.3152745600260401,
+          0.398921250026887
+        ]
+      },
+      "boundary": {
+        "available": 146,
+        "bootstrap": {
+          "count": 50,
+          "mcse": 0.03927275199184903,
+          "missing_bounds": [
+            0.3424657534246575,
+            0.3424657534246575
+          ],
+          "n": 146,
+          "rate": 0.3424657534246575,
+          "wilson95": [
+            0.27041707038058,
+            0.4225917913721255
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 66,
+          "mcse": 0.041189609781043204,
+          "missing_bounds": [
+            0.4520547945205479,
+            0.4520547945205479
+          ],
+          "n": 146,
+          "rate": 0.4520547945205479,
+          "wilson95": [
+            0.3735858775489444,
+            0.5329820368975311
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.02594148364241092,
+          "mean": 0.1095890410958904,
+          "n": 146
+        },
+        "lr_only": 16,
+        "unresolved": 0,
+        "wald": {
+          "count": 54,
+          "mcse": 0.03872983346207417,
+          "missing_bounds": [
+            0.3698630136986301,
+            0.958904109589041
+          ],
+          "n": 60,
+          "rate": 0.9,
+          "wilson95": [
+            0.7985053527602123,
+            0.9533571655261158
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 450,
+        "1": 42,
+        "2": 4,
+        "3": 2,
+        "4": 1,
+        "12": 1
+      },
+      "h": -8,
+      "inner": {
+        "endpoint_pairs": 109965,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 25625,
+            "upper": 72593
+          },
+          "unrestricted_df": {
+            "lower": 28706,
+            "upper": 47576
+          }
+        },
+        "failed": 72,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 14,
+          "restricted: component 1: log_sigma near boundary": 2,
+          "restricted: df direction": 1,
+          "restricted: score": 20,
+          "restricted: small mixing weight": 2,
+          "unrestricted: component 0: log_sigma2 near boundary": 1,
+          "unrestricted: curvature": 2,
+          "unrestricted: score": 30
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 354,
+        "bootstrap": {
+          "count": 128,
+          "mcse": 0.025536084769702393,
+          "missing_bounds": [
+            0.3615819209039548,
+            0.3615819209039548
+          ],
+          "n": 354,
+          "rate": 0.3615819209039548,
+          "wilson95": [
+            0.31326524146326473,
+            0.41287046029982954
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 176,
+          "mcse": 0.026574276046232442,
+          "missing_bounds": [
+            0.4971751412429379,
+            0.4971751412429379
+          ],
+          "n": 354,
+          "rate": 0.4971751412429379,
+          "wilson95": [
+            0.44540115430754645,
+            0.5490097783814963
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.01822177657268456,
+          "mean": 0.13559322033898305,
+          "n": 354
+        },
+        "lr_only": 48,
+        "unresolved": 0,
+        "wald": {
+          "count": 207,
+          "mcse": 0.02619020796995626,
+          "missing_bounds": [
+            0.5847457627118644,
+            0.5847457627118644
+          ],
+          "n": 354,
+          "rate": 0.5847457627118644,
+          "wilson95": [
+            0.5327723099858358,
+            0.634899709342882
+          ]
+        }
+      },
+      "lr": {
+        "count": 242,
+        "mcse": 0.022349228174592516,
+        "missing_bounds": [
+          0.484,
+          0.484
+        ],
+        "n": 500,
+        "rate": 0.484,
+        "wilson95": [
+          0.4404854432314528,
+          0.5277585356633169
+        ]
+      },
+      "n": 200,
+      "outer": {
+        "endpoint_pairs": 146,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 26,
+            "upper": 95
+          },
+          "unrestricted_df": {
+            "lower": 30,
+            "upper": 56
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 178,
+          "mcse": 0.021413266915629666,
+          "missing_bounds": [
+            0.356,
+            0.356
+          ],
+          "n": 500,
+          "rate": 0.356,
+          "wilson95": [
+            0.3152745600260401,
+            0.398921250026887
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 242,
+          "mcse": 0.022349228174592516,
+          "missing_bounds": [
+            0.484,
+            0.484
+          ],
+          "n": 500,
+          "rate": 0.484,
+          "wilson95": [
+            0.4404854432314528,
+            0.5277585356633169
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.014955913837590627,
+          "mean": 0.128,
+          "n": 500
+        },
+        "lr_only": 64,
+        "unresolved": 0,
+        "wald": {
+          "count": 261,
+          "mcse": 0.023722773231064653,
+          "missing_bounds": [
+            0.522,
+            0.694
+          ],
+          "n": 414,
+          "rate": 0.6304347826086957,
+          "wilson95": [
+            0.5829385310790617,
+            0.6755327089573308
+          ]
+        }
+      },
+      "reversed": {
+        "available": 131,
+        "bootstrap": {
+          "count": 59,
+          "mcse": 0.04346956663410692,
+          "missing_bounds": [
+            0.45038167938931295,
+            0.45038167938931295
+          ],
+          "n": 131,
+          "rate": 0.45038167938931295,
+          "wilson95": [
+            0.3678069303320621,
+            0.5357835520485328
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 77,
+          "mcse": 0.0430066187552627,
+          "missing_bounds": [
+            0.5877862595419847,
+            0.5877862595419847
+          ],
+          "n": 131,
+          "rate": 0.5877862595419847,
+          "wilson95": [
+            0.502165638462881,
+            0.6684050465560665
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.030194823996804454,
+          "mean": 0.13740458015267176,
+          "n": 131
+        },
+        "lr_only": 18,
+        "unresolved": 0,
+        "wald": {
+          "count": 111,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.8473282442748091,
+            1.0
+          ],
+          "n": 111,
+          "rate": 1.0,
+          "wilson95": [
+            0.9665498953066076,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 261,
+        "mcse": 0.023722773231064653,
+        "missing_bounds": [
+          0.522,
+          0.694
+        ],
+        "n": 414,
+        "rate": 0.6304347826086957,
+        "wilson95": [
+          0.5829385310790617,
+          0.6755327089573308
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 52,
+        "mcse": 0.013651666564928987,
+        "missing_bounds": [
+          0.104,
+          0.104
+        ],
+        "n": 500,
+        "rate": 0.104,
+        "wilson95": [
+          0.08019420676989106,
+          0.1338442708756583
+        ]
+      },
+      "boundary": {
+        "available": 130,
+        "bootstrap": {
+          "count": 16,
+          "mcse": 0.02881359108834689,
+          "missing_bounds": [
+            0.12307692307692308,
+            0.12307692307692308
+          ],
+          "n": 130,
+          "rate": 0.12307692307692308,
+          "wilson95": [
+            0.07719629884646625,
+            0.1905941088231821
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 27,
+          "mcse": 0.03557832237772704,
+          "missing_bounds": [
+            0.2076923076923077,
+            0.2076923076923077
+          ],
+          "n": 130,
+          "rate": 0.2076923076923077,
+          "wilson95": [
+            0.14684755924717538,
+            0.2853164303741845
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.024503697126800637,
+          "mean": 0.08461538461538462,
+          "n": 130
+        },
+        "lr_only": 11,
+        "unresolved": 0,
+        "wald": {
+          "count": 33,
+          "mcse": 0.06638835361357194,
+          "missing_bounds": [
+            0.25384615384615383,
+            0.9
+          ],
+          "n": 46,
+          "rate": 0.717391304347826,
+          "wilson95": [
+            0.574514387694541,
+            0.8267579761812937
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 439,
+        "1": 47,
+        "2": 8,
+        "3": 2,
+        "4": 3,
+        "6": 1
+      },
+      "h": -4,
+      "inner": {
+        "endpoint_pairs": 108735,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 29067,
+            "upper": 67586
+          },
+          "unrestricted_df": {
+            "lower": 31940,
+            "upper": 44307
+          }
+        },
+        "failed": 87,
+        "reasons": {
+          "restricted: active mixing-weight constraint": 1,
+          "restricted: component 0: log_sigma2 near boundary": 12,
+          "restricted: component 1: log_nu_m2 near boundary": 1,
+          "restricted: component 1: log_sigma near boundary": 4,
+          "restricted: curvature": 1,
+          "restricted: df direction": 1,
+          "restricted: score": 34,
+          "restricted: small mixing weight": 2,
+          "unrestricted: component 0: log_sigma2 near boundary": 4,
+          "unrestricted: component 1: log_sigma near boundary": 2,
+          "unrestricted: curvature": 2,
+          "unrestricted: score": 23
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 370,
+        "bootstrap": {
+          "count": 36,
+          "mcse": 0.015407135345566057,
+          "missing_bounds": [
+            0.0972972972972973,
+            0.0972972972972973
+          ],
+          "n": 370,
+          "rate": 0.0972972972972973,
+          "wilson95": [
+            0.0711097921366325,
+            0.13176085538314947
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 66,
+          "mcse": 0.01990243313289612,
+          "missing_bounds": [
+            0.1783783783783784,
+            0.1783783783783784
+          ],
+          "n": 370,
+          "rate": 0.1783783783783784,
+          "wilson95": [
+            0.14273565755573944,
+            0.22063083274529446
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.014209708823752793,
+          "mean": 0.08108108108108109,
+          "n": 370
+        },
+        "lr_only": 30,
+        "unresolved": 0,
+        "wald": {
+          "count": 121,
+          "mcse": 0.024388762954172992,
+          "missing_bounds": [
+            0.327027027027027,
+            0.327027027027027
+          ],
+          "n": 370,
+          "rate": 0.327027027027027,
+          "wilson95": [
+            0.28121636032810093,
+            0.3763925084052282
+          ]
+        }
+      },
+      "lr": {
+        "count": 93,
+        "mcse": 0.017401379255679705,
+        "missing_bounds": [
+          0.186,
+          0.186
+        ],
+        "n": 500,
+        "rate": 0.186,
+        "wilson95": [
+          0.1543339917500702,
+          0.22245409405978459
+        ]
+      },
+      "n": 200,
+      "outer": {
+        "endpoint_pairs": 130,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 26,
+            "upper": 81
+          },
+          "unrestricted_df": {
+            "lower": 40,
+            "upper": 44
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 52,
+          "mcse": 0.013651666564928987,
+          "missing_bounds": [
+            0.104,
+            0.104
+          ],
+          "n": 500,
+          "rate": 0.104,
+          "wilson95": [
+            0.08019420676989106,
+            0.1338442708756583
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 93,
+          "mcse": 0.017401379255679705,
+          "missing_bounds": [
+            0.186,
+            0.186
+          ],
+          "n": 500,
+          "rate": 0.186,
+          "wilson95": [
+            0.1543339917500702,
+            0.22245409405978459
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.012282251724127365,
+          "mean": 0.082,
+          "n": 500
+        },
+        "lr_only": 41,
+        "unresolved": 0,
+        "wald": {
+          "count": 154,
+          "mcse": 0.023673965486787272,
+          "missing_bounds": [
+            0.308,
+            0.476
+          ],
+          "n": 416,
+          "rate": 0.3701923076923077,
+          "wilson95": [
+            0.3251773951638071,
+            0.41758264501096604
+          ]
+        }
+      },
+      "reversed": {
+        "available": 121,
+        "bootstrap": {
+          "count": 15,
+          "mcse": 0.029958530484413052,
+          "missing_bounds": [
+            0.12396694214876033,
+            0.12396694214876033
+          ],
+          "n": 121,
+          "rate": 0.12396694214876033,
+          "wilson95": [
+            0.07658390628925361,
+            0.1944915772910813
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 32,
+          "mcse": 0.040095158720139246,
+          "missing_bounds": [
+            0.2644628099173554,
+            0.2644628099173554
+          ],
+          "n": 121,
+          "rate": 0.2644628099173554,
+          "wilson95": [
+            0.19400515661373202,
+            0.3494157506838404
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.03172233426002156,
+          "mean": 0.14049586776859505,
+          "n": 121
+        },
+        "lr_only": 17,
+        "unresolved": 0,
+        "wald": {
+          "count": 106,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.8760330578512396,
+            1.0
+          ],
+          "n": 106,
+          "rate": 1.0,
+          "wilson95": [
+            0.9650272414265277,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 154,
+        "mcse": 0.023673965486787272,
+        "missing_bounds": [
+          0.308,
+          0.476
+        ],
+        "n": 416,
+        "rate": 0.3701923076923077,
+        "wilson95": [
+          0.3251773951638071,
+          0.41758264501096604
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 50,
+        "mcse": 0.006892024376045111,
+        "missing_bounds": [
+          0.05,
+          0.05
+        ],
+        "n": 1000,
+        "rate": 0.05,
+        "wilson95": [
+          0.03813026239274881,
+          0.06531382024425081
+        ]
+      },
+      "boundary": {
+        "available": 245,
+        "bootstrap": {
+          "count": 19,
+          "mcse": 0.01708763243435127,
+          "missing_bounds": [
+            0.07755102040816327,
+            0.07755102040816327
+          ],
+          "n": 245,
+          "rate": 0.07755102040816327,
+          "wilson95": [
+            0.05020703516028986,
+            0.11793801196726102
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 32,
+          "mcse": 0.021528593836434896,
+          "missing_bounds": [
+            0.1306122448979592,
+            0.1306122448979592
+          ],
+          "n": 245,
+          "rate": 0.1306122448979592,
+          "wilson95": [
+            0.09405977068763324,
+            0.17856947341906584
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.014350091526731503,
+          "mean": 0.053061224489795916,
+          "n": 245
+        },
+        "lr_only": 13,
+        "unresolved": 0,
+        "wald": {
+          "count": 65,
+          "mcse": 0.03300994345777757,
+          "missing_bounds": [
+            0.2653061224489796,
+            0.9755102040816327
+          ],
+          "n": 71,
+          "rate": 0.9154929577464789,
+          "wilson95": [
+            0.8276396178569572,
+            0.9606934922892889
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 894,
+        "1": 76,
+        "2": 19,
+        "3": 8,
+        "4": 1,
+        "5": 2
+      },
+      "h": 0,
+      "inner": {
+        "endpoint_pairs": 211863,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 58930,
+            "upper": 128717
+          },
+          "unrestricted_df": {
+            "lower": 65528,
+            "upper": 84641
+          }
+        },
+        "failed": 152,
+        "reasons": {
+          "restricted: active mixing-weight constraint": 2,
+          "restricted: component 0: log_sigma2 near boundary": 29,
+          "restricted: component 1: log_sigma near boundary": 8,
+          "restricted: curvature": 3,
+          "restricted: score": 61,
+          "unrestricted: component 0: log_sigma2 near boundary": 4,
+          "unrestricted: curvature": 4,
+          "unrestricted: score": 41
+        },
+        "total": 499000
+      },
+      "interior": {
+        "available": 755,
+        "bootstrap": {
+          "count": 31,
+          "mcse": 0.007221538028410422,
+          "missing_bounds": [
+            0.04105960264900662,
+            0.04105960264900662
+          ],
+          "n": 755,
+          "rate": 0.04105960264900662,
+          "wilson95": [
+            0.02907491538547924,
+            0.05769084847119972
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 87,
+          "mcse": 0.011620569972427221,
+          "missing_bounds": [
+            0.1152317880794702,
+            0.1152317880794702
+          ],
+          "n": 755,
+          "rate": 0.1152317880794702,
+          "wilson95": [
+            0.09437806438874441,
+            0.13998111136988545
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0095433307735416,
+          "mean": 0.07417218543046358,
+          "n": 755
+        },
+        "lr_only": 56,
+        "unresolved": 0,
+        "wald": {
+          "count": 193,
+          "mcse": 0.015875462441185345,
+          "missing_bounds": [
+            0.2556291390728477,
+            0.2556291390728477
+          ],
+          "n": 755,
+          "rate": 0.2556291390728477,
+          "wilson95": [
+            0.22580508806653415,
+            0.28792733164935985
+          ]
+        }
+      },
+      "lr": {
+        "count": 119,
+        "mcse": 0.010239091756596383,
+        "missing_bounds": [
+          0.119,
+          0.119
+        ],
+        "n": 1000,
+        "rate": 0.119,
+        "wilson95": [
+          0.1003751843670106,
+          0.1405408055989824
+        ]
+      },
+      "n": 200,
+      "outer": {
+        "endpoint_pairs": 245,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 48,
+            "upper": 145
+          },
+          "unrestricted_df": {
+            "lower": 76,
+            "upper": 98
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 1000
+      },
+      "paired": {
+        "available": 1000,
+        "bootstrap": {
+          "count": 50,
+          "mcse": 0.006892024376045111,
+          "missing_bounds": [
+            0.05,
+            0.05
+          ],
+          "n": 1000,
+          "rate": 0.05,
+          "wilson95": [
+            0.03813026239274881,
+            0.06531382024425081
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 119,
+          "mcse": 0.010239091756596383,
+          "missing_bounds": [
+            0.119,
+            0.119
+          ],
+          "n": 1000,
+          "rate": 0.119,
+          "wilson95": [
+            0.1003751843670106,
+            0.1405408055989824
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.008018934050315124,
+          "mean": 0.069,
+          "n": 1000
+        },
+        "lr_only": 69,
+        "unresolved": 0,
+        "wald": {
+          "count": 258,
+          "mcse": 0.01612552822882529,
+          "missing_bounds": [
+            0.258,
+            0.432
+          ],
+          "n": 826,
+          "rate": 0.31234866828087166,
+          "wilson95": [
+            0.2816731545431711,
+            0.34476151354325135
+          ]
+        }
+      },
+      "reversed": {
+        "available": 232,
+        "bootstrap": {
+          "count": 23,
+          "mcse": 0.019620274707280706,
+          "missing_bounds": [
+            0.09913793103448276,
+            0.09913793103448276
+          ],
+          "n": 232,
+          "rate": 0.09913793103448276,
+          "wilson95": [
+            0.06697188220680507,
+            0.14436271125238676
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 47,
+          "mcse": 0.02638777764288337,
+          "missing_bounds": [
+            0.2025862068965517,
+            0.2025862068965517
+          ],
+          "n": 232,
+          "rate": 0.2025862068965517,
+          "wilson95": [
+            0.15590617745344196,
+            0.25895497253241007
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.020037489763723326,
+          "mean": 0.10344827586206896,
+          "n": 232
+        },
+        "lr_only": 24,
+        "unresolved": 0,
+        "wald": {
+          "count": 193,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.8318965517241379,
+            1.0
+          ],
+          "n": 193,
+          "rate": 1.0,
+          "wilson95": [
+            0.9804845033982736,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 258,
+        "mcse": 0.01612552822882529,
+        "missing_bounds": [
+          0.258,
+          0.432
+        ],
+        "n": 826,
+        "rate": 0.31234866828087166,
+        "wilson95": [
+          0.2816731545431711,
+          0.34476151354325135
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 66,
+        "mcse": 0.01513776733867977,
+        "missing_bounds": [
+          0.132,
+          0.132
+        ],
+        "n": 500,
+        "rate": 0.132,
+        "wilson95": [
+          0.10511672384831994,
+          0.1644947907313825
+        ]
+      },
+      "boundary": {
+        "available": 128,
+        "bootstrap": {
+          "count": 27,
+          "mcse": 0.03606015710475929,
+          "missing_bounds": [
+            0.2109375,
+            0.2109375
+          ],
+          "n": 128,
+          "rate": 0.2109375,
+          "wilson95": [
+            0.14921308750498036,
+            0.2895067153406417
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 39,
+          "mcse": 0.04068294207801406,
+          "missing_bounds": [
+            0.3046875,
+            0.3046875
+          ],
+          "n": 128,
+          "rate": 0.3046875,
+          "wilson95": [
+            0.2316056151523922,
+            0.38915100839194705
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.025864720370468334,
+          "mean": 0.09375,
+          "n": 128
+        },
+        "lr_only": 12,
+        "unresolved": 0,
+        "wald": {
+          "count": 37,
+          "mcse": 0.049970296759725655,
+          "missing_bounds": [
+            0.2890625,
+            0.9609375
+          ],
+          "n": 42,
+          "rate": 0.8809523809523809,
+          "wilson95": [
+            0.7499960973799032,
+            0.9480619667224176
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 442,
+        "1": 39,
+        "2": 11,
+        "3": 3,
+        "4": 3,
+        "5": 1,
+        "6": 1
+      },
+      "h": 4,
+      "inner": {
+        "endpoint_pairs": 105377,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 30744,
+            "upper": 62548
+          },
+          "unrestricted_df": {
+            "lower": 34159,
+            "upper": 40886
+          }
+        },
+        "failed": 93,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 19,
+          "restricted: component 1: log_sigma near boundary": 2,
+          "restricted: df direction": 2,
+          "restricted: score": 39,
+          "unrestricted: component 0: log_sigma2 near boundary": 2,
+          "unrestricted: component 1: log_nu_m2 near boundary": 2,
+          "unrestricted: component 1: log_sigma near boundary": 2,
+          "unrestricted: score": 25
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 372,
+        "bootstrap": {
+          "count": 39,
+          "mcse": 0.015883273361082872,
+          "missing_bounds": [
+            0.10483870967741936,
+            0.10483870967741936
+          ],
+          "n": 372,
+          "rate": 0.10483870967741936,
+          "wilson95": [
+            0.07764424642946703,
+            0.14011102484234583
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 73,
+          "mcse": 0.02059124539915135,
+          "missing_bounds": [
+            0.19623655913978494,
+            0.19623655913978494
+          ],
+          "n": 372,
+          "rate": 0.19623655913978494,
+          "wilson95": [
+            0.1590701306700067,
+            0.2396124928246522
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.014961251170709178,
+          "mean": 0.0913978494623656,
+          "n": 372
+        },
+        "lr_only": 34,
+        "unresolved": 0,
+        "wald": {
+          "count": 112,
+          "mcse": 0.02378380171437802,
+          "missing_bounds": [
+            0.3010752688172043,
+            0.3010752688172043
+          ],
+          "n": 372,
+          "rate": 0.3010752688172043,
+          "wilson95": [
+            0.2566873661394227,
+            0.3495295731402654
+          ]
+        }
+      },
+      "lr": {
+        "count": 112,
+        "mcse": 0.018645321128905237,
+        "missing_bounds": [
+          0.224,
+          0.224
+        ],
+        "n": 500,
+        "rate": 0.224,
+        "wilson95": [
+          0.1896389712599083,
+          0.26256966467486853
+        ]
+      },
+      "n": 200,
+      "outer": {
+        "endpoint_pairs": 128,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 22,
+            "upper": 73
+          },
+          "unrestricted_df": {
+            "lower": 44,
+            "upper": 42
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 66,
+          "mcse": 0.01513776733867977,
+          "missing_bounds": [
+            0.132,
+            0.132
+          ],
+          "n": 500,
+          "rate": 0.132,
+          "wilson95": [
+            0.10511672384831994,
+            0.1644947907313825
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 112,
+          "mcse": 0.018645321128905237,
+          "missing_bounds": [
+            0.224,
+            0.224
+          ],
+          "n": 500,
+          "rate": 0.224,
+          "wilson95": [
+            0.1896389712599083,
+            0.26256966467486853
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.012938578501027635,
+          "mean": 0.092,
+          "n": 500
+        },
+        "lr_only": 46,
+        "unresolved": 0,
+        "wald": {
+          "count": 149,
+          "mcse": 0.023589327477332656,
+          "missing_bounds": [
+            0.298,
+            0.47
+          ],
+          "n": 414,
+          "rate": 0.35990338164251207,
+          "wilson95": [
+            0.31515213873858244,
+            0.4072306034445517
+          ]
+        }
+      },
+      "reversed": {
+        "available": 101,
+        "bootstrap": {
+          "count": 22,
+          "mcse": 0.04107171383200665,
+          "missing_bounds": [
+            0.21782178217821782,
+            0.21782178217821782
+          ],
+          "n": 101,
+          "rate": 0.21782178217821782,
+          "wilson95": [
+            0.14847681268900093,
+            0.3078451362693337
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 38,
+          "mcse": 0.048203659758765005,
+          "missing_bounds": [
+            0.37623762376237624,
+            0.37623762376237624
+          ],
+          "n": 101,
+          "rate": 0.37623762376237624,
+          "wilson95": [
+            0.28793111629301993,
+            0.47361359816239
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0365130473556154,
+          "mean": 0.15841584158415842,
+          "n": 101
+        },
+        "lr_only": 16,
+        "unresolved": 0,
+        "wald": {
+          "count": 81,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.801980198019802,
+            1.0
+          ],
+          "n": 81,
+          "rate": 1.0,
+          "wilson95": [
+            0.9547219145675847,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 149,
+        "mcse": 0.023589327477332656,
+        "missing_bounds": [
+          0.298,
+          0.47
+        ],
+        "n": 414,
+        "rate": 0.35990338164251207,
+        "wilson95": [
+          0.31515213873858244,
+          0.4072306034445517
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 180,
+        "mcse": 0.02146625258399798,
+        "missing_bounds": [
+          0.36,
+          0.36
+        ],
+        "n": 500,
+        "rate": 0.36,
+        "wilson95": [
+          0.31914143240507065,
+          0.402993382924164
+        ]
+      },
+      "boundary": {
+        "available": 139,
+        "bootstrap": {
+          "count": 48,
+          "mcse": 0.04032915425300314,
+          "missing_bounds": [
+            0.34532374100719426,
+            0.34532374100719426
+          ],
+          "n": 139,
+          "rate": 0.34532374100719426,
+          "wilson95": [
+            0.2713990184612785,
+            0.4275679316454339
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 72,
+          "mcse": 0.04238200019882396,
+          "missing_bounds": [
+            0.5179856115107914,
+            0.5179856115107914
+          ],
+          "n": 139,
+          "rate": 0.5179856115107914,
+          "wilson95": [
+            0.43555788224628234,
+            0.5994459607645651
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.03217363996402575,
+          "mean": 0.17266187050359713,
+          "n": 139
+        },
+        "lr_only": 24,
+        "unresolved": 0,
+        "wald": {
+          "count": 53,
+          "mcse": 0.044737494218417835,
+          "missing_bounds": [
+            0.381294964028777,
+            0.935251798561151
+          ],
+          "n": 62,
+          "rate": 0.8548387096774194,
+          "wilson95": [
+            0.7465660628844542,
+            0.9217058859468299
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 454,
+        "1": 38,
+        "2": 8
+      },
+      "h": 8,
+      "inner": {
+        "endpoint_pairs": 106322,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 22189,
+            "upper": 72558
+          },
+          "unrestricted_df": {
+            "lower": 25385,
+            "upper": 47540
+          }
+        },
+        "failed": 54,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 8,
+          "restricted: component 1: log_nu_m2 near boundary": 2,
+          "restricted: component 1: log_sigma near boundary": 4,
+          "restricted: curvature": 3,
+          "restricted: score": 19,
+          "restricted: small mixing weight": 1,
+          "unrestricted: component 0: log_sigma2 near boundary": 1,
+          "unrestricted: score": 16
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 361,
+        "bootstrap": {
+          "count": 132,
+          "mcse": 0.02534801199193506,
+          "missing_bounds": [
+            0.3656509695290859,
+            0.3656509695290859
+          ],
+          "n": 361,
+          "rate": 0.3656509695290859,
+          "wilson95": [
+            0.3176263560366493,
+            0.4165047366479903
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 177,
+          "mcse": 0.026310841710408116,
+          "missing_bounds": [
+            0.4903047091412742,
+            0.4903047091412742
+          ],
+          "n": 361,
+          "rate": 0.4903047091412742,
+          "wilson95": [
+            0.43911059105539263,
+            0.5417029929527772
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.017409702340687717,
+          "mean": 0.12465373961218837,
+          "n": 361
+        },
+        "lr_only": 45,
+        "unresolved": 0,
+        "wald": {
+          "count": 212,
+          "mcse": 0.025911959834423553,
+          "missing_bounds": [
+            0.5872576177285319,
+            0.5872576177285319
+          ],
+          "n": 361,
+          "rate": 0.5872576177285319,
+          "wilson95": [
+            0.535812086384617,
+            0.6368656575418543
+          ]
+        }
+      },
+      "lr": {
+        "count": 249,
+        "mcse": 0.02236050088884415,
+        "missing_bounds": [
+          0.498,
+          0.498
+        ],
+        "n": 500,
+        "rate": 0.498,
+        "wilson95": [
+          0.45435686059170843,
+          0.5416736367701378
+        ]
+      },
+      "n": 200,
+      "outer": {
+        "endpoint_pairs": 139,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 13,
+            "upper": 97
+          },
+          "unrestricted_df": {
+            "lower": 34,
+            "upper": 43
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 180,
+          "mcse": 0.02146625258399798,
+          "missing_bounds": [
+            0.36,
+            0.36
+          ],
+          "n": 500,
+          "rate": 0.36,
+          "wilson95": [
+            0.31914143240507065,
+            0.402993382924164
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 249,
+          "mcse": 0.02236050088884415,
+          "missing_bounds": [
+            0.498,
+            0.498
+          ],
+          "n": 500,
+          "rate": 0.498,
+          "wilson95": [
+            0.45435686059170843,
+            0.5416736367701378
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.015439843831953426,
+          "mean": 0.138,
+          "n": 500
+        },
+        "lr_only": 69,
+        "unresolved": 0,
+        "wald": {
+          "count": 265,
+          "mcse": 0.023520195614040104,
+          "missing_bounds": [
+            0.53,
+            0.684
+          ],
+          "n": 423,
+          "rate": 0.6264775413711584,
+          "wilson95": [
+            0.5794343336024067,
+            0.671244221136926
+          ]
+        }
+      },
+      "reversed": {
+        "available": 113,
+        "bootstrap": {
+          "count": 49,
+          "mcse": 0.04661979524732872,
+          "missing_bounds": [
+            0.4336283185840708,
+            0.4336283185840708
+          ],
+          "n": 113,
+          "rate": 0.4336283185840708,
+          "wilson95": [
+            0.34592545883998016,
+            0.5256954525094825
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 64,
+          "mcse": 0.04661979524732872,
+          "missing_bounds": [
+            0.5663716814159292,
+            0.5663716814159292
+          ],
+          "n": 113,
+          "rate": 0.5663716814159292,
+          "wilson95": [
+            0.47430454749051754,
+            0.6540745411600198
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.03206056802254301,
+          "mean": 0.13274336283185842,
+          "n": 113
+        },
+        "lr_only": 15,
+        "unresolved": 0,
+        "wald": {
+          "count": 100,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.8849557522123894,
+            1.0
+          ],
+          "n": 100,
+          "rate": 1.0,
+          "wilson95": [
+            0.9630065017930143,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 265,
+        "mcse": 0.023520195614040104,
+        "missing_bounds": [
+          0.53,
+          0.684
+        ],
+        "n": 423,
+        "rate": 0.6264775413711584,
+        "wilson95": [
+          0.5794343336024067,
+          0.671244221136926
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 190,
+        "mcse": 0.021707141681944216,
+        "missing_bounds": [
+          0.38,
+          0.38
+        ],
+        "n": 500,
+        "rate": 0.38,
+        "wilson95": [
+          0.3385223307845575,
+          0.423307510926215
+        ]
+      },
+      "boundary": {
+        "available": 10,
+        "bootstrap": {
+          "count": 4,
+          "mcse": 0.15491933384829668,
+          "missing_bounds": [
+            0.4,
+            0.4
+          ],
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 5,
+          "mcse": 0.15811388300841897,
+          "missing_bounds": [
+            0.5,
+            0.5
+          ],
+          "n": 10,
+          "rate": 0.5,
+          "wilson95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.09999999999999999,
+          "mean": 0.1,
+          "n": 10
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 5,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.5,
+            1.0
+          ],
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 496,
+        "1": 4
+      },
+      "h": -8,
+      "inner": {
+        "endpoint_pairs": 23143,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 4678,
+            "upper": 16721
+          },
+          "unrestricted_df": {
+            "lower": 5258,
+            "upper": 9986
+          }
+        },
+        "failed": 4,
+        "reasons": {
+          "restricted: curvature": 1,
+          "restricted: score": 2,
+          "unrestricted: curvature": 1
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 490,
+        "bootstrap": {
+          "count": 186,
+          "mcse": 0.02192295759779797,
+          "missing_bounds": [
+            0.3795918367346939,
+            0.3795918367346939
+          ],
+          "n": 490,
+          "rate": 0.3795918367346939,
+          "wilson95": [
+            0.33771745017298616,
+            0.42333946821173796
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 226,
+          "mcse": 0.02251967211710836,
+          "missing_bounds": [
+            0.46122448979591835,
+            0.46122448979591835
+          ],
+          "n": 490,
+          "rate": 0.46122448979591835,
+          "wilson95": [
+            0.41755933598452444,
+            0.5054928919698782
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.012381855830801168,
+          "mean": 0.08163265306122448,
+          "n": 490
+        },
+        "lr_only": 40,
+        "unresolved": 0,
+        "wald": {
+          "count": 250,
+          "mcse": 0.022582993272346454,
+          "missing_bounds": [
+            0.5102040816326531,
+            0.5102040816326531
+          ],
+          "n": 490,
+          "rate": 0.5102040816326531,
+          "wilson95": [
+            0.46603526848691623,
+            0.5542141452092937
+          ]
+        }
+      },
+      "lr": {
+        "count": 231,
+        "mcse": 0.022296008611408458,
+        "missing_bounds": [
+          0.462,
+          0.462
+        ],
+        "n": 500,
+        "rate": 0.462,
+        "wilson95": [
+          0.418756295158793,
+          0.505823154716285
+        ]
+      },
+      "n": 500,
+      "outer": {
+        "endpoint_pairs": 10,
+        "endpoints": {
+          "restricted_df": {
+            "upper": 9
+          },
+          "unrestricted_df": {
+            "upper": 5
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 190,
+          "mcse": 0.021707141681944216,
+          "missing_bounds": [
+            0.38,
+            0.38
+          ],
+          "n": 500,
+          "rate": 0.38,
+          "wilson95": [
+            0.3385223307845575,
+            0.423307510926215
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 231,
+          "mcse": 0.022296008611408458,
+          "missing_bounds": [
+            0.462,
+            0.462
+          ],
+          "n": 500,
+          "rate": 0.462,
+          "wilson95": [
+            0.418756295158793,
+            0.505823154716285
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.012282251724127365,
+          "mean": 0.082,
+          "n": 500
+        },
+        "lr_only": 41,
+        "unresolved": 0,
+        "wald": {
+          "count": 255,
+          "mcse": 0.022463008046164416,
+          "missing_bounds": [
+            0.51,
+            0.52
+          ],
+          "n": 495,
+          "rate": 0.5151515151515151,
+          "wilson95": [
+            0.4711778421083227,
+            0.5588918318026256
+          ]
+        }
+      },
+      "reversed": {
+        "available": 44,
+        "bootstrap": {
+          "count": 20,
+          "mcse": 0.0750657112586155,
+          "missing_bounds": [
+            0.45454545454545453,
+            0.45454545454545453
+          ],
+          "n": 44,
+          "rate": 0.45454545454545453,
+          "wilson95": [
+            0.31705234142220895,
+            0.5993381680103802
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 24,
+          "mcse": 0.0750657112586155,
+          "missing_bounds": [
+            0.5454545454545454,
+            0.5454545454545454
+          ],
+          "n": 44,
+          "rate": 0.5454545454545454,
+          "wilson95": [
+            0.40066183198961974,
+            0.6829476585777909
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.04384025656094656,
+          "mean": 0.09090909090909091,
+          "n": 44
+        },
+        "lr_only": 4,
+        "unresolved": 0,
+        "wald": {
+          "count": 41,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.9318181818181818,
+            1.0
+          ],
+          "n": 41,
+          "rate": 1.0,
+          "wilson95": [
+            0.9143324298155682,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 255,
+        "mcse": 0.022463008046164416,
+        "missing_bounds": [
+          0.51,
+          0.52
+        ],
+        "n": 495,
+        "rate": 0.5151515151515151,
+        "wilson95": [
+          0.4711778421083227,
+          0.5588918318026256
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 58,
+        "mcse": 0.014320893826853127,
+        "missing_bounds": [
+          0.116,
+          0.116
+        ],
+        "n": 500,
+        "rate": 0.116,
+        "wilson95": [
+          0.09081365651103793,
+          0.1470418369634342
+        ]
+      },
+      "boundary": {
+        "available": 8,
+        "bootstrap": {
+          "count": 0,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 1,
+          "mcse": 0.11692679333668567,
+          "missing_bounds": [
+            0.125,
+            0.125
+          ],
+          "n": 8,
+          "rate": 0.125,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.125,
+          "mean": 0.125,
+          "n": 8
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 3,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.375,
+            1.0
+          ],
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 497,
+        "1": 3
+      },
+      "h": -4,
+      "inner": {
+        "endpoint_pairs": 23551,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 5701,
+            "upper": 16061
+          },
+          "unrestricted_df": {
+            "lower": 6296,
+            "upper": 9557
+          }
+        },
+        "failed": 3,
+        "reasons": {
+          "restricted: curvature": 2,
+          "unrestricted: score": 1
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 492,
+        "bootstrap": {
+          "count": 58,
+          "mcse": 0.014538219023956354,
+          "missing_bounds": [
+            0.11788617886178862,
+            0.11788617886178862
+          ],
+          "n": 492,
+          "rate": 0.11788617886178862,
+          "wilson95": [
+            0.09230879380374836,
+            0.1493843052479611
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 81,
+          "mcse": 0.016719210519826055,
+          "missing_bounds": [
+            0.16463414634146342,
+            0.16463414634146342
+          ],
+          "n": 492,
+          "rate": 0.16463414634146342,
+          "wilson95": [
+            0.13448723582405692,
+            0.19997745217345403
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.009526743899158351,
+          "mean": 0.046747967479674794,
+          "n": 492
+        },
+        "lr_only": 23,
+        "unresolved": 0,
+        "wald": {
+          "count": 102,
+          "mcse": 0.01827615090092441,
+          "missing_bounds": [
+            0.2073170731707317,
+            0.2073170731707317
+          ],
+          "n": 492,
+          "rate": 0.2073170731707317,
+          "wilson95": [
+            0.17383104445658237,
+            0.24533813779579083
+          ]
+        }
+      },
+      "lr": {
+        "count": 82,
+        "mcse": 0.0165592270351004,
+        "missing_bounds": [
+          0.164,
+          0.164
+        ],
+        "n": 500,
+        "rate": 0.164,
+        "wilson95": [
+          0.13412892031587173,
+          0.19899463647429136
+        ]
+      },
+      "n": 500,
+      "outer": {
+        "endpoint_pairs": 8,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 3,
+            "upper": 4
+          },
+          "unrestricted_df": {
+            "lower": 3,
+            "upper": 2
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 58,
+          "mcse": 0.014320893826853127,
+          "missing_bounds": [
+            0.116,
+            0.116
+          ],
+          "n": 500,
+          "rate": 0.116,
+          "wilson95": [
+            0.09081365651103793,
+            0.1470418369634342
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 82,
+          "mcse": 0.0165592270351004,
+          "missing_bounds": [
+            0.164,
+            0.164
+          ],
+          "n": 500,
+          "rate": 0.164,
+          "wilson95": [
+            0.13412892031587173,
+            0.19899463647429136
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.009569490597759172,
+          "mean": 0.048,
+          "n": 500
+        },
+        "lr_only": 24,
+        "unresolved": 0,
+        "wald": {
+          "count": 105,
+          "mcse": 0.01837465335284593,
+          "missing_bounds": [
+            0.21,
+            0.22
+          ],
+          "n": 495,
+          "rate": 0.21212121212121213,
+          "wilson95": [
+            0.17839494214593826,
+            0.2502812535460447
+          ]
+        }
+      },
+      "reversed": {
+        "available": 38,
+        "bootstrap": {
+          "count": 15,
+          "mcse": 0.07929287277821243,
+          "missing_bounds": [
+            0.39473684210526316,
+            0.39473684210526316
+          ],
+          "n": 38,
+          "rate": 0.39473684210526316,
+          "wilson95": [
+            0.25598075748160104,
+            0.5528213200395746
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 19,
+          "mcse": 0.08111071056538127,
+          "missing_bounds": [
+            0.5,
+            0.5
+          ],
+          "n": 38,
+          "rate": 0.5,
+          "wilson95": [
+            0.3484992836439511,
+            0.6515007163560489
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.050452767712569555,
+          "mean": 0.10526315789473684,
+          "n": 38
+        },
+        "lr_only": 4,
+        "unresolved": 0,
+        "wald": {
+          "count": 37,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.9736842105263158,
+            1.0
+          ],
+          "n": 37,
+          "rate": 1.0,
+          "wilson95": [
+            0.9059421741627975,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 105,
+        "mcse": 0.01837465335284593,
+        "missing_bounds": [
+          0.21,
+          0.22
+        ],
+        "n": 495,
+        "rate": 0.21212121212121213,
+        "wilson95": [
+          0.17839494214593826,
+          0.2502812535460447
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 48,
+        "mcse": 0.006759881655768835,
+        "missing_bounds": [
+          0.048,
+          0.048
+        ],
+        "n": 1000,
+        "rate": 0.048,
+        "wilson95": [
+          0.036393301020807914,
+          0.06306608865013393
+        ]
+      },
+      "boundary": {
+        "available": 12,
+        "bootstrap": {
+          "count": 1,
+          "mcse": 0.07978559231302818,
+          "missing_bounds": [
+            0.08333333333333333,
+            0.08333333333333333
+          ],
+          "n": 12,
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.014865094404917123,
+            0.35387991114111694
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 1,
+          "mcse": 0.07978559231302818,
+          "missing_bounds": [
+            0.08333333333333333,
+            0.08333333333333333
+          ],
+          "n": 12,
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.014865094404917123,
+            0.35387991114111694
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0,
+          "mean": 0.0,
+          "n": 12
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": {
+          "count": 4,
+          "mcse": 0.19245008972987526,
+          "missing_bounds": [
+            0.3333333333333333,
+            0.8333333333333334
+          ],
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 988,
+        "1": 12
+      },
+      "h": 0,
+      "inner": {
+        "endpoint_pairs": 42628,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 11513,
+            "upper": 27620
+          },
+          "unrestricted_df": {
+            "lower": 12722,
+            "upper": 16395
+          }
+        },
+        "failed": 12,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 2,
+          "restricted: curvature": 4,
+          "restricted: score": 1,
+          "unrestricted: curvature": 4,
+          "unrestricted: score": 1
+        },
+        "total": 499000
+      },
+      "interior": {
+        "available": 988,
+        "bootstrap": {
+          "count": 47,
+          "mcse": 0.006771865500863751,
+          "missing_bounds": [
+            0.04757085020242915,
+            0.04757085020242915
+          ],
+          "n": 988,
+          "rate": 0.04757085020242915,
+          "wilson95": [
+            0.03596085691253215,
+            0.06268541155161156
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 71,
+          "mcse": 0.008216340431943213,
+          "missing_bounds": [
+            0.07186234817813765,
+            0.07186234817813765
+          ],
+          "n": 988,
+          "rate": 0.07186234817813765,
+          "wilson95": [
+            0.057362722175095165,
+            0.08967837751245022
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.004900367116264745,
+          "mean": 0.024291497975708502,
+          "n": 988
+        },
+        "lr_only": 24,
+        "unresolved": 0,
+        "wald": {
+          "count": 128,
+          "mcse": 0.010683628883775907,
+          "missing_bounds": [
+            0.12955465587044535,
+            0.12955465587044535
+          ],
+          "n": 988,
+          "rate": 0.12955465587044535,
+          "wilson95": [
+            0.11004128180436247,
+            0.15193754203876192
+          ]
+        }
+      },
+      "lr": {
+        "count": 72,
+        "mcse": 0.008174105455644672,
+        "missing_bounds": [
+          0.072,
+          0.072
+        ],
+        "n": 1000,
+        "rate": 0.072,
+        "wilson95": [
+          0.05756392168091441,
+          0.08971178358272076
+        ]
+      },
+      "n": 500,
+      "outer": {
+        "endpoint_pairs": 12,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 1,
+            "upper": 9
+          },
+          "unrestricted_df": {
+            "lower": 2,
+            "upper": 4
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 1000
+      },
+      "paired": {
+        "available": 1000,
+        "bootstrap": {
+          "count": 48,
+          "mcse": 0.006759881655768835,
+          "missing_bounds": [
+            0.048,
+            0.048
+          ],
+          "n": 1000,
+          "rate": 0.048,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 72,
+          "mcse": 0.008174105455644672,
+          "missing_bounds": [
+            0.072,
+            0.072
+          ],
+          "n": 1000,
+          "rate": 0.072,
+          "wilson95": [
+            0.05756392168091441,
+            0.08971178358272076
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.004842256441727084,
+          "mean": 0.024,
+          "n": 1000
+        },
+        "lr_only": 24,
+        "unresolved": 0,
+        "wald": {
+          "count": 132,
+          "mcse": 0.010763686048381904,
+          "missing_bounds": [
+            0.132,
+            0.138
+          ],
+          "n": 994,
+          "rate": 0.13279678068410464,
+          "wilson95": [
+            0.113107237005179,
+            0.15531361928720677
+          ]
+        }
+      },
+      "reversed": {
+        "available": 73,
+        "bootstrap": {
+          "count": 8,
+          "mcse": 0.03656094239957231,
+          "missing_bounds": [
+            0.1095890410958904,
+            0.1095890410958904
+          ],
+          "n": 73,
+          "rate": 0.1095890410958904,
+          "wilson95": [
+            0.05658671784680623,
+            0.20162621987205226
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 12,
+          "mcse": 0.04337817238884326,
+          "missing_bounds": [
+            0.1643835616438356,
+            0.1643835616438356
+          ],
+          "n": 73,
+          "rate": 0.1643835616438356,
+          "wilson95": [
+            0.09661296691851531,
+            0.2657104356819069
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.026820411243083864,
+          "mean": 0.0547945205479452,
+          "n": 73
+        },
+        "lr_only": 4,
+        "unresolved": 0,
+        "wald": {
+          "count": 70,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.958904109589041,
+            1.0
+          ],
+          "n": 70,
+          "rate": 1.0,
+          "wilson95": [
+            0.9479769375897331,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 132,
+        "mcse": 0.010763686048381904,
+        "missing_bounds": [
+          0.132,
+          0.138
+        ],
+        "n": 994,
+        "rate": 0.13279678068410464,
+        "wilson95": [
+          0.113107237005179,
+          0.15531361928720677
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 62,
+        "mcse": 0.014739335127474372,
+        "missing_bounds": [
+          0.124,
+          0.124
+        ],
+        "n": 500,
+        "rate": 0.124,
+        "wilson95": [
+          0.09794609113930346,
+          0.15578741288778383
+        ]
+      },
+      "boundary": {
+        "available": 12,
+        "bootstrap": {
+          "count": 4,
+          "mcse": 0.13608276348795434,
+          "missing_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "n": 12,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1381200910912132,
+            0.6093779111272004
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 5,
+          "mcse": 0.14231876063832774,
+          "missing_bounds": [
+            0.4166666666666667,
+            0.4166666666666667
+          ],
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "wilson95": [
+            0.1932603136587566,
+            0.6804886874504502
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.08333333333333333,
+          "mean": 0.08333333333333333,
+          "n": 12
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 8,
+          "mcse": 0.10475656017578484,
+          "missing_bounds": [
+            0.6666666666666666,
+            0.9166666666666666
+          ],
+          "n": 9,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.5650002944233439,
+            0.9801091123614551
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 492,
+        "1": 8
+      },
+      "h": 4,
+      "inner": {
+        "endpoint_pairs": 22569,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 5363,
+            "upper": 15443
+          },
+          "unrestricted_df": {
+            "lower": 5976,
+            "upper": 9152
+          }
+        },
+        "failed": 8,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 3,
+          "restricted: component 1: log_sigma near boundary": 1,
+          "restricted: curvature": 1,
+          "restricted: score": 2,
+          "unrestricted: score": 1
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 488,
+        "bootstrap": {
+          "count": 58,
+          "mcse": 0.014649354599037464,
+          "missing_bounds": [
+            0.11885245901639344,
+            0.11885245901639344
+          ],
+          "n": 488,
+          "rate": 0.11885245901639344,
+          "wilson95": [
+            0.09307498499262269,
+            0.1505837320013499
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 89,
+          "mcse": 0.017480414163546208,
+          "missing_bounds": [
+            0.18237704918032788,
+            0.18237704918032788
+          ],
+          "n": 488,
+          "rate": 0.18237704918032788,
+          "wilson95": [
+            0.1506408277748412,
+            0.21907476972013593
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.011052350378447304,
+          "mean": 0.06352459016393443,
+          "n": 488
+        },
+        "lr_only": 31,
+        "unresolved": 0,
+        "wald": {
+          "count": 107,
+          "mcse": 0.018729433586032372,
+          "missing_bounds": [
+            0.2192622950819672,
+            0.2192622950819672
+          ],
+          "n": 488,
+          "rate": 0.2192622950819672,
+          "wilson95": [
+            0.18482389554981804,
+            0.25808601965541983
+          ]
+        }
+      },
+      "lr": {
+        "count": 94,
+        "mcse": 0.01747317944737019,
+        "missing_bounds": [
+          0.188,
+          0.188
+        ],
+        "n": 500,
+        "rate": 0.188,
+        "wilson95": [
+          0.15617996413496654,
+          0.22457762431304207
+        ]
+      },
+      "n": 500,
+      "outer": {
+        "endpoint_pairs": 12,
+        "endpoints": {
+          "restricted_df": {
+            "upper": 10
+          },
+          "unrestricted_df": {
+            "lower": 2,
+            "upper": 1
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 62,
+          "mcse": 0.014739335127474372,
+          "missing_bounds": [
+            0.124,
+            0.124
+          ],
+          "n": 500,
+          "rate": 0.124,
+          "wilson95": [
+            0.09794609113930346,
+            0.15578741288778383
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 94,
+          "mcse": 0.01747317944737019,
+          "missing_bounds": [
+            0.188,
+            0.188
+          ],
+          "n": 500,
+          "rate": 0.188,
+          "wilson95": [
+            0.15617996413496654,
+            0.22457762431304207
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.01095664621097098,
+          "mean": 0.064,
+          "n": 500
+        },
+        "lr_only": 32,
+        "unresolved": 0,
+        "wald": {
+          "count": 115,
+          "mcse": 0.018916727968658984,
+          "missing_bounds": [
+            0.23,
+            0.236
+          ],
+          "n": 497,
+          "rate": 0.23138832997987926,
+          "wilson95": [
+            0.19645752077945355,
+            0.2704396473809234
+          ]
+        }
+      },
+      "reversed": {
+        "available": 39,
+        "bootstrap": {
+          "count": 17,
+          "mcse": 0.0794033618863734,
+          "missing_bounds": [
+            0.4358974358974359,
+            0.4358974358974359
+          ],
+          "n": 39,
+          "rate": 0.4358974358974359,
+          "wilson95": [
+            0.2930475387568963,
+            0.5902430835133052
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 19,
+          "mcse": 0.0800377530231858,
+          "missing_bounds": [
+            0.48717948717948717,
+            0.48717948717948717
+          ],
+          "n": 39,
+          "rate": 0.48717948717948717,
+          "wilson95": [
+            0.3386517532986201,
+            0.6380063711554202
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.03578157512432618,
+          "mean": 0.05128205128205128,
+          "n": 39
+        },
+        "lr_only": 2,
+        "unresolved": 0,
+        "wald": {
+          "count": 39,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 39,
+          "rate": 1.0,
+          "wilson95": [
+            0.9103331462924286,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 115,
+        "mcse": 0.018916727968658984,
+        "missing_bounds": [
+          0.23,
+          0.236
+        ],
+        "n": 497,
+        "rate": 0.23138832997987926,
+        "wilson95": [
+          0.19645752077945355,
+          0.2704396473809234
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 213,
+        "mcse": 0.02211442967837968,
+        "missing_bounds": [
+          0.426,
+          0.426
+        ],
+        "n": 500,
+        "rate": 0.426,
+        "wilson95": [
+          0.38338257836675194,
+          0.46974582402155785
+        ]
+      },
+      "boundary": {
+        "available": 9,
+        "bootstrap": {
+          "count": 5,
+          "mcse": 0.16563466499998442,
+          "missing_bounds": [
+            0.5555555555555556,
+            0.5555555555555556
+          ],
+          "n": 9,
+          "rate": 0.5555555555555556,
+          "wilson95": [
+            0.2666512934954931,
+            0.8112214789023354
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 6,
+          "mcse": 0.15713484026367724,
+          "missing_bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "n": 9,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.3542021355803963,
+            0.879416181613089
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.1111111111111111,
+          "mean": 0.1111111111111111,
+          "n": 9
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 4,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.4444444444444444,
+            1.0
+          ],
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454027,
+            1.0
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 496,
+        "1": 4
+      },
+      "h": 8,
+      "inner": {
+        "endpoint_pairs": 21306,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 5483,
+            "upper": 14048
+          },
+          "unrestricted_df": {
+            "lower": 6114,
+            "upper": 8390
+          }
+        },
+        "failed": 4,
+        "reasons": {
+          "restricted: component 0: log_sigma2 near boundary": 1,
+          "restricted: curvature": 1,
+          "unrestricted: curvature": 1,
+          "unrestricted: score": 1
+        },
+        "total": 249500
+      },
+      "interior": {
+        "available": 491,
+        "bootstrap": {
+          "count": 208,
+          "mcse": 0.0222998862144636,
+          "missing_bounds": [
+            0.42362525458248473,
+            0.42362525458248473
+          ],
+          "n": 491,
+          "rate": 0.42362525458248473,
+          "wilson95": [
+            0.3806771210196376,
+            0.46775918385518045
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 256,
+          "mcse": 0.02254403632846547,
+          "missing_bounds": [
+            0.5213849287169042,
+            0.5213849287169042
+          ],
+          "n": 491,
+          "rate": 0.5213849287169042,
+          "wilson95": [
+            0.47720494533557134,
+            0.5652328892994793
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.01341661475654778,
+          "mean": 0.09775967413441955,
+          "n": 491
+        },
+        "lr_only": 48,
+        "unresolved": 0,
+        "wald": {
+          "count": 278,
+          "mcse": 0.022366084507504932,
+          "missing_bounds": [
+            0.5661914460285132,
+            0.5661914460285132
+          ],
+          "n": 491,
+          "rate": 0.5661914460285132,
+          "wilson95": [
+            0.5220083418108609,
+            0.6093468606309637
+          ]
+        }
+      },
+      "lr": {
+        "count": 262,
+        "mcse": 0.02233490541730589,
+        "missing_bounds": [
+          0.524,
+          0.524
+        ],
+        "n": 500,
+        "rate": 0.524,
+        "wilson95": [
+          0.48020822109105965,
+          0.5674258105667858
+        ]
+      },
+      "n": 500,
+      "outer": {
+        "endpoint_pairs": 9,
+        "endpoints": {
+          "restricted_df": {
+            "upper": 6
+          },
+          "unrestricted_df": {
+            "lower": 1,
+            "upper": 4
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 213,
+          "mcse": 0.02211442967837968,
+          "missing_bounds": [
+            0.426,
+            0.426
+          ],
+          "n": 500,
+          "rate": 0.426,
+          "wilson95": [
+            0.38338257836675194,
+            0.46974582402155785
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 262,
+          "mcse": 0.02233490541730589,
+          "missing_bounds": [
+            0.524,
+            0.524
+          ],
+          "n": 500,
+          "rate": 0.524,
+          "wilson95": [
+            0.48020822109105965,
+            0.5674258105667858
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.013309631572104852,
+          "mean": 0.098,
+          "n": 500
+        },
+        "lr_only": 49,
+        "unresolved": 0,
+        "wald": {
+          "count": 282,
+          "mcse": 0.0222539217932916,
+          "missing_bounds": [
+            0.564,
+            0.574
+          ],
+          "n": 495,
+          "rate": 0.5696969696969697,
+          "wilson95": [
+            0.5257083160229887,
+            0.6126121839673733
+          ]
+        }
+      },
+      "reversed": {
+        "available": 33,
+        "bootstrap": {
+          "count": 17,
+          "mcse": 0.08699885606851798,
+          "missing_bounds": [
+            0.5151515151515151,
+            0.5151515151515151
+          ],
+          "n": 33,
+          "rate": 0.5151515151515151,
+          "wilson95": [
+            0.3521837544891414,
+            0.674959578918663
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 20,
+          "mcse": 0.08505811700208933,
+          "missing_bounds": [
+            0.6060606060606061,
+            0.6060606060606061
+          ],
+          "n": 33,
+          "rate": 0.6060606060606061,
+          "wilson95": [
+            0.43683440819940234,
+            0.7531689256552291
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.050819726761358854,
+          "mean": 0.09090909090909091,
+          "n": 33
+        },
+        "lr_only": 3,
+        "unresolved": 0,
+        "wald": {
+          "count": 32,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.9696969696969697,
+            1.0
+          ],
+          "n": 32,
+          "rate": 1.0,
+          "wilson95": [
+            0.8928208017449293,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 282,
+        "mcse": 0.0222539217932916,
+        "missing_bounds": [
+          0.564,
+          0.574
+        ],
+        "n": 495,
+        "rate": 0.5696969696969697,
+        "wilson95": [
+          0.5257083160229887,
+          0.6126121839673733
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 224,
+        "mcse": 0.02223942445298439,
+        "missing_bounds": [
+          0.448,
+          0.448
+        ],
+        "n": 500,
+        "rate": 0.448,
+        "wilson95": [
+          0.40497266941861737,
+          0.49182026198938406
+        ]
+      },
+      "boundary": {
+        "available": 0,
+        "bootstrap": null,
+        "bootstrap_only": 0,
+        "lr": null,
+        "lr_minus_bootstrap": {
+          "mcse": null,
+          "mean": null,
+          "n": 0
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": null
+      },
+      "draws_failed_per_parent": {
+        "0": 500
+      },
+      "h": -8,
+      "inner": {
+        "endpoint_pairs": 1733,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 412,
+            "upper": 1220
+          },
+          "unrestricted_df": {
+            "lower": 447,
+            "upper": 667
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 249500
+      },
+      "interior": {
+        "available": 500,
+        "bootstrap": {
+          "count": 224,
+          "mcse": 0.02223942445298439,
+          "missing_bounds": [
+            0.448,
+            0.448
+          ],
+          "n": 500,
+          "rate": 0.448,
+          "wilson95": [
+            0.40497266941861737,
+            0.49182026198938406
+          ]
+        },
+        "bootstrap_only": 1,
+        "lr": {
+          "count": 241,
+          "mcse": 0.022346185356789647,
+          "missing_bounds": [
+            0.482,
+            0.482
+          ],
+          "n": 500,
+          "rate": 0.482,
+          "wilson95": [
+            0.43850658762453504,
+            0.5257678886320809
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.008592768549349237,
+          "mean": 0.034,
+          "n": 500
+        },
+        "lr_only": 18,
+        "unresolved": 0,
+        "wald": {
+          "count": 244,
+          "mcse": 0.022354238971613417,
+          "missing_bounds": [
+            0.488,
+            0.488
+          ],
+          "n": 500,
+          "rate": 0.488,
+          "wilson95": [
+            0.4444452370209479,
+            0.5317377471501293
+          ]
+        }
+      },
+      "lr": {
+        "count": 241,
+        "mcse": 0.022346185356789647,
+        "missing_bounds": [
+          0.482,
+          0.482
+        ],
+        "n": 500,
+        "rate": 0.482,
+        "wilson95": [
+          0.43850658762453504,
+          0.5257678886320809
+        ]
+      },
+      "n": 1000,
+      "outer": {
+        "endpoint_pairs": 0,
+        "endpoints": {
+          "restricted_df": {},
+          "unrestricted_df": {}
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 224,
+          "mcse": 0.02223942445298439,
+          "missing_bounds": [
+            0.448,
+            0.448
+          ],
+          "n": 500,
+          "rate": 0.448,
+          "wilson95": [
+            0.40497266941861737,
+            0.49182026198938406
+          ]
+        },
+        "bootstrap_only": 1,
+        "lr": {
+          "count": 241,
+          "mcse": 0.022346185356789647,
+          "missing_bounds": [
+            0.482,
+            0.482
+          ],
+          "n": 500,
+          "rate": 0.482,
+          "wilson95": [
+            0.43850658762453504,
+            0.5257678886320809
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.008592768549349237,
+          "mean": 0.034,
+          "n": 500
+        },
+        "lr_only": 18,
+        "unresolved": 0,
+        "wald": {
+          "count": 244,
+          "mcse": 0.022354238971613417,
+          "missing_bounds": [
+            0.488,
+            0.488
+          ],
+          "n": 500,
+          "rate": 0.488,
+          "wilson95": [
+            0.4444452370209479,
+            0.5317377471501293
+          ]
+        }
+      },
+      "reversed": {
+        "available": 7,
+        "bootstrap": {
+          "count": 5,
+          "mcse": 0.17074694419062766,
+          "missing_bounds": [
+            0.7142857142857143,
+            0.7142857142857143
+          ],
+          "n": 7,
+          "rate": 0.7142857142857143,
+          "wilson95": [
+            0.3589344518326193,
+            0.9177810759959432
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 5,
+          "mcse": 0.17074694419062766,
+          "missing_bounds": [
+            0.7142857142857143,
+            0.7142857142857143
+          ],
+          "n": 7,
+          "rate": 0.7142857142857143,
+          "wilson95": [
+            0.3589344518326193,
+            0.9177810759959432
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0,
+          "mean": 0.0,
+          "n": 7
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": {
+          "count": 7,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 7,
+          "rate": 1.0,
+          "wilson95": [
+            0.6456695649333126,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 244,
+        "mcse": 0.022354238971613417,
+        "missing_bounds": [
+          0.488,
+          0.488
+        ],
+        "n": 500,
+        "rate": 0.488,
+        "wilson95": [
+          0.4444452370209479,
+          0.5317377471501293
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 73,
+        "mcse": 0.015791390059142988,
+        "missing_bounds": [
+          0.146,
+          0.146
+        ],
+        "n": 500,
+        "rate": 0.146,
+        "wilson95": [
+          0.11774876682646929,
+          0.1796492662203097
+        ]
+      },
+      "boundary": {
+        "available": 0,
+        "bootstrap": null,
+        "bootstrap_only": 0,
+        "lr": null,
+        "lr_minus_bootstrap": {
+          "mcse": null,
+          "mean": null,
+          "n": 0
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": null
+      },
+      "draws_failed_per_parent": {
+        "0": 500
+      },
+      "h": -4,
+      "inner": {
+        "endpoint_pairs": 2548,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 659,
+            "upper": 1734
+          },
+          "unrestricted_df": {
+            "lower": 719,
+            "upper": 919
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 249500
+      },
+      "interior": {
+        "available": 500,
+        "bootstrap": {
+          "count": 73,
+          "mcse": 0.015791390059142988,
+          "missing_bounds": [
+            0.146,
+            0.146
+          ],
+          "n": 500,
+          "rate": 0.146,
+          "wilson95": [
+            0.11774876682646929,
+            0.1796492662203097
+          ]
+        },
+        "bootstrap_only": 2,
+        "lr": {
+          "count": 83,
+          "mcse": 0.016639951923007473,
+          "missing_bounds": [
+            0.166,
+            0.166
+          ],
+          "n": 500,
+          "rate": 0.166,
+          "wilson95": [
+            0.13595774323101015,
+            0.20113531619730676
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0074371110817631975,
+          "mean": 0.02,
+          "n": 500
+        },
+        "lr_only": 12,
+        "unresolved": 0,
+        "wald": {
+          "count": 89,
+          "mcse": 0.017106489996489636,
+          "missing_bounds": [
+            0.178,
+            0.178
+          ],
+          "n": 500,
+          "rate": 0.178,
+          "wilson95": [
+            0.14696488670733526,
+            0.2139451885499044
+          ]
+        }
+      },
+      "lr": {
+        "count": 83,
+        "mcse": 0.016639951923007473,
+        "missing_bounds": [
+          0.166,
+          0.166
+        ],
+        "n": 500,
+        "rate": 0.166,
+        "wilson95": [
+          0.13595774323101015,
+          0.20113531619730676
+        ]
+      },
+      "n": 1000,
+      "outer": {
+        "endpoint_pairs": 0,
+        "endpoints": {
+          "restricted_df": {},
+          "unrestricted_df": {}
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 73,
+          "mcse": 0.015791390059142988,
+          "missing_bounds": [
+            0.146,
+            0.146
+          ],
+          "n": 500,
+          "rate": 0.146,
+          "wilson95": [
+            0.11774876682646929,
+            0.1796492662203097
+          ]
+        },
+        "bootstrap_only": 2,
+        "lr": {
+          "count": 83,
+          "mcse": 0.016639951923007473,
+          "missing_bounds": [
+            0.166,
+            0.166
+          ],
+          "n": 500,
+          "rate": 0.166,
+          "wilson95": [
+            0.13595774323101015,
+            0.20113531619730676
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0074371110817631975,
+          "mean": 0.02,
+          "n": 500
+        },
+        "lr_only": 12,
+        "unresolved": 0,
+        "wald": {
+          "count": 89,
+          "mcse": 0.017106489996489636,
+          "missing_bounds": [
+            0.178,
+            0.178
+          ],
+          "n": 500,
+          "rate": 0.178,
+          "wilson95": [
+            0.14696488670733526,
+            0.2139451885499044
+          ]
+        }
+      },
+      "reversed": {
+        "available": 10,
+        "bootstrap": {
+          "count": 5,
+          "mcse": 0.15811388300841897,
+          "missing_bounds": [
+            0.5,
+            0.5
+          ],
+          "n": 10,
+          "rate": 0.5,
+          "wilson95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 5,
+          "mcse": 0.15811388300841897,
+          "missing_bounds": [
+            0.5,
+            0.5
+          ],
+          "n": 10,
+          "rate": 0.5,
+          "wilson95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": {
+          "count": 10,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371109,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 89,
+        "mcse": 0.017106489996489636,
+        "missing_bounds": [
+          0.178,
+          0.178
+        ],
+        "n": 500,
+        "rate": 0.178,
+        "wilson95": [
+          0.14696488670733526,
+          0.2139451885499044
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 40,
+        "mcse": 0.0061967733539318665,
+        "missing_bounds": [
+          0.04,
+          0.04
+        ],
+        "n": 1000,
+        "rate": 0.04,
+        "wilson95": [
+          0.02951097368545276,
+          0.05400964412125796
+        ]
+      },
+      "boundary": {
+        "available": 0,
+        "bootstrap": null,
+        "bootstrap_only": 0,
+        "lr": null,
+        "lr_minus_bootstrap": {
+          "mcse": null,
+          "mean": null,
+          "n": 0
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": null
+      },
+      "draws_failed_per_parent": {
+        "0": 999,
+        "1": 1
+      },
+      "h": 0,
+      "inner": {
+        "endpoint_pairs": 3744,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 1025,
+            "upper": 2417
+          },
+          "unrestricted_df": {
+            "lower": 1136,
+            "upper": 1317
+          }
+        },
+        "failed": 1,
+        "reasons": {
+          "unrestricted: curvature": 1
+        },
+        "total": 499000
+      },
+      "interior": {
+        "available": 1000,
+        "bootstrap": {
+          "count": 40,
+          "mcse": 0.0061967733539318665,
+          "missing_bounds": [
+            0.04,
+            0.04
+          ],
+          "n": 1000,
+          "rate": 0.04,
+          "wilson95": [
+            0.02951097368545276,
+            0.05400964412125796
+          ]
+        },
+        "bootstrap_only": 2,
+        "lr": {
+          "count": 47,
+          "mcse": 0.006692607862410586,
+          "missing_bounds": [
+            0.047,
+            0.047
+          ],
+          "n": 1000,
+          "rate": 0.047,
+          "wilson95": [
+            0.035527105106384495,
+            0.061939938081528444
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0033108853743314577,
+          "mean": 0.007,
+          "n": 1000
+        },
+        "lr_only": 9,
+        "unresolved": 0,
+        "wald": {
+          "count": 65,
+          "mcse": 0.007795832219846705,
+          "missing_bounds": [
+            0.065,
+            0.065
+          ],
+          "n": 1000,
+          "rate": 0.065,
+          "wilson95": [
+            0.051323770569062045,
+            0.0820055093133709
+          ]
+        }
+      },
+      "lr": {
+        "count": 47,
+        "mcse": 0.006692607862410586,
+        "missing_bounds": [
+          0.047,
+          0.047
+        ],
+        "n": 1000,
+        "rate": 0.047,
+        "wilson95": [
+          0.035527105106384495,
+          0.061939938081528444
+        ]
+      },
+      "n": 1000,
+      "outer": {
+        "endpoint_pairs": 0,
+        "endpoints": {
+          "restricted_df": {},
+          "unrestricted_df": {}
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 1000
+      },
+      "paired": {
+        "available": 1000,
+        "bootstrap": {
+          "count": 40,
+          "mcse": 0.0061967733539318665,
+          "missing_bounds": [
+            0.04,
+            0.04
+          ],
+          "n": 1000,
+          "rate": 0.04,
+          "wilson95": [
+            0.02951097368545276,
+            0.05400964412125796
+          ]
+        },
+        "bootstrap_only": 2,
+        "lr": {
+          "count": 47,
+          "mcse": 0.006692607862410586,
+          "missing_bounds": [
+            0.047,
+            0.047
+          ],
+          "n": 1000,
+          "rate": 0.047,
+          "wilson95": [
+            0.035527105106384495,
+            0.061939938081528444
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0033108853743314577,
+          "mean": 0.007,
+          "n": 1000
+        },
+        "lr_only": 9,
+        "unresolved": 0,
+        "wald": {
+          "count": 65,
+          "mcse": 0.007795832219846705,
+          "missing_bounds": [
+            0.065,
+            0.065
+          ],
+          "n": 1000,
+          "rate": 0.065,
+          "wilson95": [
+            0.051323770569062045,
+            0.0820055093133709
+          ]
+        }
+      },
+      "reversed": {
+        "available": 15,
+        "bootstrap": {
+          "count": 2,
+          "mcse": 0.08777074514725111,
+          "missing_bounds": [
+            0.13333333333333333,
+            0.13333333333333333
+          ],
+          "n": 15,
+          "rate": 0.13333333333333333,
+          "wilson95": [
+            0.03736125910306534,
+            0.3788198283232236
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 2,
+          "mcse": 0.08777074514725111,
+          "missing_bounds": [
+            0.13333333333333333,
+            0.13333333333333333
+          ],
+          "n": 15,
+          "rate": 0.13333333333333333,
+          "wilson95": [
+            0.03736125910306534,
+            0.3788198283232236
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.0,
+          "mean": 0.0,
+          "n": 15
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": {
+          "count": 15,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 65,
+        "mcse": 0.007795832219846705,
+        "missing_bounds": [
+          0.065,
+          0.065
+        ],
+        "n": 1000,
+        "rate": 0.065,
+        "wilson95": [
+          0.051323770569062045,
+          0.0820055093133709
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 70,
+        "mcse": 0.01551773179301666,
+        "missing_bounds": [
+          0.14,
+          0.14
+        ],
+        "n": 500,
+        "rate": 0.14,
+        "wilson95": [
+          0.11232266018786358,
+          0.17316686494445405
+        ]
+      },
+      "boundary": {
+        "available": 0,
+        "bootstrap": null,
+        "bootstrap_only": 0,
+        "lr": null,
+        "lr_minus_bootstrap": {
+          "mcse": null,
+          "mean": null,
+          "n": 0
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": null
+      },
+      "draws_failed_per_parent": {
+        "0": 500
+      },
+      "h": 4,
+      "inner": {
+        "endpoint_pairs": 1962,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 389,
+            "upper": 1439
+          },
+          "unrestricted_df": {
+            "lower": 430,
+            "upper": 776
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 249500
+      },
+      "interior": {
+        "available": 500,
+        "bootstrap": {
+          "count": 70,
+          "mcse": 0.01551773179301666,
+          "missing_bounds": [
+            0.14,
+            0.14
+          ],
+          "n": 500,
+          "rate": 0.14,
+          "wilson95": [
+            0.11232266018786358,
+            0.17316686494445405
+          ]
+        },
+        "bootstrap_only": 1,
+        "lr": {
+          "count": 78,
+          "mcse": 0.01622738426241272,
+          "missing_bounds": [
+            0.156,
+            0.156
+          ],
+          "n": 500,
+          "rate": 0.156,
+          "wilson95": [
+            0.126830791403845,
+            0.19041475483370296
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.006290241193192601,
+          "mean": 0.016,
+          "n": 500
+        },
+        "lr_only": 9,
+        "unresolved": 0,
+        "wald": {
+          "count": 84,
+          "mcse": 0.016719808611344807,
+          "missing_bounds": [
+            0.168,
+            0.168
+          ],
+          "n": 500,
+          "rate": 0.168,
+          "wilson95": [
+            0.13778823297684414,
+            0.20327432908962653
+          ]
+        }
+      },
+      "lr": {
+        "count": 78,
+        "mcse": 0.01622738426241272,
+        "missing_bounds": [
+          0.156,
+          0.156
+        ],
+        "n": 500,
+        "rate": 0.156,
+        "wilson95": [
+          0.126830791403845,
+          0.19041475483370296
+        ]
+      },
+      "n": 1000,
+      "outer": {
+        "endpoint_pairs": 0,
+        "endpoints": {
+          "restricted_df": {},
+          "unrestricted_df": {}
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 70,
+          "mcse": 0.01551773179301666,
+          "missing_bounds": [
+            0.14,
+            0.14
+          ],
+          "n": 500,
+          "rate": 0.14,
+          "wilson95": [
+            0.11232266018786358,
+            0.17316686494445405
+          ]
+        },
+        "bootstrap_only": 1,
+        "lr": {
+          "count": 78,
+          "mcse": 0.01622738426241272,
+          "missing_bounds": [
+            0.156,
+            0.156
+          ],
+          "n": 500,
+          "rate": 0.156,
+          "wilson95": [
+            0.126830791403845,
+            0.19041475483370296
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.006290241193192601,
+          "mean": 0.016,
+          "n": 500
+        },
+        "lr_only": 9,
+        "unresolved": 0,
+        "wald": {
+          "count": 84,
+          "mcse": 0.016719808611344807,
+          "missing_bounds": [
+            0.168,
+            0.168
+          ],
+          "n": 500,
+          "rate": 0.168,
+          "wilson95": [
+            0.13778823297684414,
+            0.20327432908962653
+          ]
+        }
+      },
+      "reversed": {
+        "available": 10,
+        "bootstrap": {
+          "count": 5,
+          "mcse": 0.15811388300841897,
+          "missing_bounds": [
+            0.5,
+            0.5
+          ],
+          "n": 10,
+          "rate": 0.5,
+          "wilson95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 6,
+          "mcse": 0.15491933384829668,
+          "missing_bounds": [
+            0.6,
+            0.6
+          ],
+          "n": 10,
+          "rate": 0.6,
+          "wilson95": [
+            0.3126737697336583,
+            0.8318196702937639
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.09999999999999999,
+          "mean": 0.1,
+          "n": 10
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 10,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371109,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 84,
+        "mcse": 0.016719808611344807,
+        "missing_bounds": [
+          0.168,
+          0.168
+        ],
+        "n": 500,
+        "rate": 0.168,
+        "wilson95": [
+          0.13778823297684414,
+          0.20327432908962653
+        ]
+      }
+    },
+    {
+      "bootstrap": {
+        "count": 225,
+        "mcse": 0.022248595461286987,
+        "missing_bounds": [
+          0.45,
+          0.45
+        ],
+        "n": 500,
+        "rate": 0.45,
+        "wilson95": [
+          0.40693965178133173,
+          0.49382278226482346
+        ]
+      },
+      "boundary": {
+        "available": 1,
+        "bootstrap": {
+          "count": 0,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 0,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "lr_only": 0,
+        "unresolved": 0,
+        "wald": {
+          "count": 0,
+          "mcse": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "draws_failed_per_parent": {
+        "0": 500
+      },
+      "h": 8,
+      "inner": {
+        "endpoint_pairs": 2692,
+        "endpoints": {
+          "restricted_df": {
+            "lower": 504,
+            "upper": 2019
+          },
+          "unrestricted_df": {
+            "lower": 565,
+            "upper": 1133
+          }
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 249500
+      },
+      "interior": {
+        "available": 499,
+        "bootstrap": {
+          "count": 225,
+          "mcse": 0.022274897898188,
+          "missing_bounds": [
+            0.45090180360721444,
+            0.45090180360721444
+          ],
+          "n": 499,
+          "rate": 0.45090180360721444,
+          "wilson95": [
+            0.4077843567778371,
+            0.49476942207142705
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 242,
+          "mcse": 0.02237295897220365,
+          "missing_bounds": [
+            0.4849699398797595,
+            0.4849699398797595
+          ],
+          "n": 499,
+          "rate": 0.4849699398797595,
+          "wilson95": [
+            0.44140223531582834,
+            0.5287672888217015
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.008128918377179845,
+          "mean": 0.03406813627254509,
+          "n": 499
+        },
+        "lr_only": 17,
+        "unresolved": 0,
+        "wald": {
+          "count": 244,
+          "mcse": 0.022377634955030385,
+          "missing_bounds": [
+            0.48897795591182364,
+            0.48897795591182364
+          ],
+          "n": 499,
+          "rate": 0.48897795591182364,
+          "wilson95": [
+            0.44537057218407905,
+            0.5327537455167761
+          ]
+        }
+      },
+      "lr": {
+        "count": 242,
+        "mcse": 0.022349228174592516,
+        "missing_bounds": [
+          0.484,
+          0.484
+        ],
+        "n": 500,
+        "rate": 0.484,
+        "wilson95": [
+          0.4404854432314528,
+          0.5277585356633169
+        ]
+      },
+      "n": 1000,
+      "outer": {
+        "endpoint_pairs": 1,
+        "endpoints": {
+          "restricted_df": {
+            "upper": 1
+          },
+          "unrestricted_df": {}
+        },
+        "failed": 0,
+        "reasons": {},
+        "total": 500
+      },
+      "paired": {
+        "available": 500,
+        "bootstrap": {
+          "count": 225,
+          "mcse": 0.022248595461286987,
+          "missing_bounds": [
+            0.45,
+            0.45
+          ],
+          "n": 500,
+          "rate": 0.45,
+          "wilson95": [
+            0.40693965178133173,
+            0.49382278226482346
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 242,
+          "mcse": 0.022349228174592516,
+          "missing_bounds": [
+            0.484,
+            0.484
+          ],
+          "n": 500,
+          "rate": 0.484,
+          "wilson95": [
+            0.4404854432314528,
+            0.5277585356633169
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.008112930375552172,
+          "mean": 0.034,
+          "n": 500
+        },
+        "lr_only": 17,
+        "unresolved": 0,
+        "wald": {
+          "count": 244,
+          "mcse": 0.022354238971613417,
+          "missing_bounds": [
+            0.488,
+            0.488
+          ],
+          "n": 500,
+          "rate": 0.488,
+          "wilson95": [
+            0.4444452370209479,
+            0.5317377471501293
+          ]
+        }
+      },
+      "reversed": {
+        "available": 5,
+        "bootstrap": {
+          "count": 4,
+          "mcse": 0.17888543819998315,
+          "missing_bounds": [
+            0.8,
+            0.8
+          ],
+          "n": 5,
+          "rate": 0.8,
+          "wilson95": [
+            0.3755346297625253,
+            0.9637758913675698
+          ]
+        },
+        "bootstrap_only": 0,
+        "lr": {
+          "count": 5,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "lr_minus_bootstrap": {
+          "mcse": 0.20000000000000004,
+          "mean": 0.2,
+          "n": 5
+        },
+        "lr_only": 1,
+        "unresolved": 0,
+        "wald": {
+          "count": 5,
+          "mcse": 0.0,
+          "missing_bounds": [
+            1.0,
+            1.0
+          ],
+          "n": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "wald": {
+        "count": 244,
+        "mcse": 0.022354238971613417,
+        "missing_bounds": [
+          0.488,
+          0.488
+        ],
+        "n": 500,
+        "rate": 0.488,
+        "wilson95": [
+          0.4444452370209479,
+          0.5317377471501293
+        ]
+      }
+    }
+  ],
+  "draws": 499,
+  "manifest": "154f8346f834f96f245d6a7fa4e68751fef7ef0d40c987101bab679191e4f2f9",
+  "median_seconds": 12.214717451002798,
+  "records": 9000,
+  "records_sha256": "dc9f36f83a40d3c5d7a5d2f447e37826f43a238214d6a0dc7a0b66c334be659b",
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.12.13",
+    "scipy": "1.15.3"
+  },
+  "total_seconds": 110800.94103907126
+}

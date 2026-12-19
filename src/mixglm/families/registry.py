@@ -41,7 +41,7 @@ class FamilyRegistry:
 FAMILIES = FamilyRegistry()
 
 
-def register_defaults() -> None:
+def register_defaults(*, registry: FamilyRegistry = FAMILIES) -> None:
     """
     Register built-in families.
     Safe to call multiple times (overwrite=True).
@@ -52,6 +52,8 @@ def register_defaults() -> None:
 
     from mixglm.families.poisson import PoissonFamily
     from mixglm.families.negative_binomial import NegativeBinomial2Family
+    from mixglm.families.generalized_poisson import GeneralizedPoissonFamily
+    from mixglm.families.transformed_location import register_transformed
 
     from mixglm.families.gamma import GammaFamily
     from mixglm.families.exponential import ExponentialFamily
@@ -73,27 +75,30 @@ def register_defaults() -> None:
     from mixglm.families.azzalini_skew_t import AzzaliniSkewTFamily  # external skewt-scipy
 
     # --- register ---
-    FAMILIES.register("gaussian", lambda: GaussianFamily(), overwrite=True)
-    FAMILIES.register("student_t", lambda: StudentTFamily(), overwrite=True)
+    registry.register("gaussian", lambda: GaussianFamily(), overwrite=True)
+    registry.register("student_t", lambda: StudentTFamily(), overwrite=True)
 
-    FAMILIES.register("poisson", lambda: PoissonFamily(), overwrite=True)
-    FAMILIES.register("nb2", lambda: NegativeBinomial2Family(), overwrite=True)
+    registry.register("poisson", lambda: PoissonFamily(), overwrite=True)
+    registry.register("nb2", lambda: NegativeBinomial2Family(), overwrite=True)
+    registry.register("gp1", lambda: GeneralizedPoissonFamily(1), overwrite=True)
+    registry.register("gp2", lambda: GeneralizedPoissonFamily(2), overwrite=True)
+    register_transformed(registry)
 
-    FAMILIES.register("gamma", lambda: GammaFamily(), overwrite=True)
-    FAMILIES.register("exponential", lambda: ExponentialFamily(), overwrite=True)
-    FAMILIES.register("lognormal", lambda: LogNormalFamily(), overwrite=True)
-    FAMILIES.register("inverse_gaussian", lambda: InverseGaussianFamily(), overwrite=True)
+    registry.register("gamma", lambda: GammaFamily(), overwrite=True)
+    registry.register("exponential", lambda: ExponentialFamily(), overwrite=True)
+    registry.register("lognormal", lambda: LogNormalFamily(), overwrite=True)
+    registry.register("inverse_gaussian", lambda: InverseGaussianFamily(), overwrite=True)
 
-    FAMILIES.register("bernoulli", lambda: BernoulliFamily(), overwrite=True)
-    FAMILIES.register("geometric", lambda: GeometricFamily(), overwrite=True)
-    FAMILIES.register("zip", lambda: ZIPoissonFamily(), overwrite=True)
-    FAMILIES.register("zinb", lambda: ZINB2Family(), overwrite=True)
+    registry.register("bernoulli", lambda: BernoulliFamily(), overwrite=True)
+    registry.register("geometric", lambda: GeometricFamily(), overwrite=True)
+    registry.register("zip", lambda: ZIPoissonFamily(), overwrite=True)
+    registry.register("zinb", lambda: ZINB2Family(), overwrite=True)
 
-    FAMILIES.register("beta", lambda: BetaFamily(), overwrite=True)
+    registry.register("beta", lambda: BetaFamily(), overwrite=True)
 
-    FAMILIES.register("skew_normal", lambda: SkewNormalFamily(), overwrite=True)
-    FAMILIES.register("genhyperbolic", lambda: GeneralizedHyperbolicFamily(), overwrite=True)
+    registry.register("skew_normal", lambda: SkewNormalFamily(), overwrite=True)
+    registry.register("genhyperbolic", lambda: GeneralizedHyperbolicFamily(), overwrite=True)
 
     # skew-t: keep both names explicit to avoid ambiguity in papers
-    FAMILIES.register("jf_skew_t", lambda: SkewTFamily(), overwrite=True)
-    FAMILIES.register("azzalini_skew_t", lambda: AzzaliniSkewTFamily(), overwrite=True)
+    registry.register("jf_skew_t", lambda: SkewTFamily(), overwrite=True)
+    registry.register("azzalini_skew_t", lambda: AzzaliniSkewTFamily(), overwrite=True)

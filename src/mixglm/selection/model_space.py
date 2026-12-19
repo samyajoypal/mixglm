@@ -72,6 +72,11 @@ def families_by_support(
             continue
         fam = FAMILIES.create(name)
         if fam.support.kind == kind:
+            if kind == "unit_interval":
+                try:
+                    fam.support.validate_y(y)
+                except ValueError:
+                    continue
             fams.append(name)
 
     return ModelSpace(family_names=fams)
