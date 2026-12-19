@@ -1,0 +1,234 @@
+{
+ "full": {
+  "mixglm": {
+   "seed": 1805,
+   "ll": -3927.9367760760497,
+   "bic": 7960.090425703635,
+   "estimate": -0.055054392462320134,
+   "se": 0.06778516066182193,
+   "fixed": 0.05864512849257432,
+   "reference": 0.06778516067240496
+  },
+  "gamlss": {
+   "seed": 1804,
+   "ll": -3927.9367764839044,
+   "bic": 7960.090426519345,
+   "estimate": -0.055071634631883526,
+   "se": 0.06778245934890349,
+   "fixed": 0.05864749749423031,
+   "reference": 0.06778245937060698
+  },
+  "gamlss2": {
+   "seed": 1805,
+   "ll": -3927.9367761341873,
+   "bic": 7960.090425819911,
+   "estimate": -0.055057228090151955,
+   "se": 0.06778373652915161,
+   "fixed": 0.05864612432222924,
+   "reference": 0.0677837365342948
+  }
+ },
+ "valid": 5,
+ "folds": [
+  {
+   "fold": 1,
+   "gamlss": {
+    "common_loglik": -3205.8472616099025,
+    "converged": true,
+    "cpu_seconds": 141.451,
+    "elapsed": 141.571,
+    "iterations": 1396,
+    "log_sum": -723.7360984252468,
+    "residual": 9.223404863201168e-07,
+    "score_inf_per_obs": 1.696658110281727e-07,
+    "sse": 6247.146459909399,
+    "stationary": true
+   },
+   "initial_error": 2.4980018054066022e-15,
+   "mixglm": {
+    "common_loglik": -3205.847261550942,
+    "converged": true,
+    "cpu_seconds": 1.268655956,
+    "elapsed": 1.2732467659989197,
+    "iterations": 26,
+    "log_sum": -723.7367410657512,
+    "residual": 1.8699014008305426e-06,
+    "score_inf_per_obs": 1.3627444046857153e-06,
+    "sse": 6247.146907299456,
+    "stationary": true
+   },
+   "n": 1202,
+   "seed": 1801,
+   "split": "7703b23af306c694ab16395ff144f27a85aaf1fcf335edf53a35129cc1c0f4eb",
+   "gamlss2": {
+    "cpu_seconds": 79.92899999999999,
+    "converged": true,
+    "iterations": 301,
+    "stationary": true,
+    "residual": 1.134162050941967e-07,
+    "log_sum": -723.7364298590912,
+    "sse": 6247.141740017675
+   }
+  },
+  {
+   "fold": 2,
+   "gamlss": {
+    "common_loglik": -3162.139251625523,
+    "converged": true,
+    "cpu_seconds": 155.078,
+    "elapsed": 155.093,
+    "iterations": 1506,
+    "log_sum": -767.7365543656402,
+    "residual": 9.846571989435837e-07,
+    "score_inf_per_obs": 2.121999511575163e-07,
+    "sse": 8000.915236427133,
+    "stationary": true
+   },
+   "initial_error": 2.886579864025407e-15,
+   "mixglm": {
+    "common_loglik": -3162.1392548976064,
+    "converged": true,
+    "cpu_seconds": 1.354949802,
+    "elapsed": 1.355492848000722,
+    "iterations": 26,
+    "log_sum": -767.738566854226,
+    "residual": 3.0700837040610743e-06,
+    "score_inf_per_obs": 3.0700837040614427e-06,
+    "sse": 8000.978844926606,
+    "stationary": true
+   },
+   "n": 1242,
+   "seed": 1802,
+   "split": "25edfeb56b32982c5ebc8d5b37ed37b3f8088e2701d1b14737048e291525bf39",
+   "gamlss2": {
+    "cpu_seconds": 100.21799999999999,
+    "converged": true,
+    "iterations": 286,
+    "stationary": true,
+    "residual": 7.742726054749127e-08,
+    "log_sum": -767.7365355731808,
+    "sse": 8000.913104521639
+   }
+  },
+  {
+   "fold": 3,
+   "gamlss": {
+    "common_loglik": -3095.084304277028,
+    "converged": true,
+    "cpu_seconds": 160.696,
+    "elapsed": 160.715,
+    "iterations": 1562,
+    "log_sum": -835.4302338325664,
+    "residual": 9.692873299549376e-07,
+    "score_inf_per_obs": 2.0163691340224191e-07,
+    "sse": 9082.80306344411,
+    "stationary": true
+   },
+   "initial_error": 2.220446049250313e-15,
+   "mixglm": {
+    "common_loglik": -3095.0843039488627,
+    "converged": true,
+    "cpu_seconds": 1.2009058270000001,
+    "elapsed": 1.2010167180014832,
+    "iterations": 26,
+    "log_sum": -835.4302953650131,
+    "residual": 5.972750171259293e-07,
+    "score_inf_per_obs": 5.972750171259161e-07,
+    "sse": 9082.799032916846,
+    "stationary": true
+   },
+   "n": 1174,
+   "seed": 1803,
+   "split": "130a2d8340fd9cd463f193f888d164a0bb7e4488f4fbc74c31fd768b898b7510",
+   "gamlss2": {
+    "cpu_seconds": 90.057,
+    "converged": true,
+    "iterations": 305,
+    "stationary": true,
+    "residual": 8.693859099295764e-08,
+    "log_sum": -835.4303302861684,
+    "sse": 9082.79543933902
+   }
+  },
+  {
+   "fold": 4,
+   "gamlss": {
+    "common_loglik": -3139.06170549152,
+    "converged": true,
+    "cpu_seconds": 171.75399999999996,
+    "elapsed": 171.767,
+    "iterations": 1412,
+    "log_sum": -791.9974521465844,
+    "residual": 9.885045081370336e-07,
+    "score_inf_per_obs": 2.4926900329875047e-07,
+    "sse": 17408.48318083184,
+    "stationary": true
+   },
+   "initial_error": 3.1086244689504383e-15,
+   "mixglm": {
+    "common_loglik": -3139.061705216036,
+    "converged": true,
+    "cpu_seconds": 1.409149359,
+    "elapsed": 1.4180826839983638,
+    "iterations": 26,
+    "log_sum": -791.9967516715828,
+    "residual": 9.758647471214132e-07,
+    "score_inf_per_obs": 6.632210034368754e-07,
+    "sse": 17408.488751460194,
+    "stationary": true
+   },
+   "n": 1123,
+   "seed": 1804,
+   "split": "b7c6e7d0de10e2b1f303548198f5da33b639e5ac33c7f47cdecbf543350af0c8",
+   "gamlss2": {
+    "cpu_seconds": 111.325,
+    "converged": true,
+    "iterations": 240,
+    "stationary": true,
+    "residual": 7.623135523759288e-08,
+    "log_sum": -791.9972773047194,
+    "sse": 17408.479631596125
+   }
+  },
+  {
+   "fold": 5,
+   "gamlss": {
+    "common_loglik": -3100.4955306339,
+    "converged": true,
+    "cpu_seconds": 185.373,
+    "elapsed": 185.84,
+    "iterations": 1726,
+    "log_sum": -830.0843762790392,
+    "residual": 9.977924785853354e-07,
+    "score_inf_per_obs": 2.3791620701945323e-07,
+    "sse": 16739.610102787872,
+    "stationary": true
+   },
+   "initial_error": 7.771561172376096e-15,
+   "mixglm": {
+    "common_loglik": -3100.495530336123,
+    "converged": true,
+    "cpu_seconds": 1.266355813,
+    "elapsed": 1.2710374929993122,
+    "iterations": 26,
+    "log_sum": -830.0841157680444,
+    "residual": 2.444838854587239e-06,
+    "score_inf_per_obs": 6.411080117034337e-07,
+    "sse": 16739.59238349933,
+    "stationary": true
+   },
+   "n": 1171,
+   "seed": 1805,
+   "split": "75a2a9ed20fc9ca9e5f7f071fe43aa530a053f53f25154d0e51ed7b6e67cf9d5",
+   "gamlss2": {
+    "cpu_seconds": 106.56099999999998,
+    "converged": true,
+    "iterations": 305,
+    "stationary": true,
+    "residual": 7.739431242123953e-08,
+    "log_sum": -830.0841737386397,
+    "sse": 16739.637328328365
+   }
+  }
+ ]
+}

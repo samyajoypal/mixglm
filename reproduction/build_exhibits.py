@@ -5,6 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from experiments.revision import summarise_joint
+from reproduction.software.tables import comparisons
 
 D = Path(__file__).resolve().parent / "aggregates"
 OUT = D.parent / "generated"
@@ -240,9 +241,12 @@ def verify():
 
 if __name__ == "__main__":
     timings = verify()
+    software = comparisons(D / "software")
     OUT.mkdir(exist_ok=True)
     (OUT / "benchmarks.json").write_text(json.dumps(timings, indent=2, allow_nan=False) + "\n")
+    (OUT / "software.json").write_text(json.dumps(software, indent=2, allow_nan=False) + "\n")
     figures()
     blocks = rows()
     (OUT / "rows.json").write_text(json.dumps(blocks, indent=2, allow_nan=False) + "\n")
-    print(f"Verified the aggregate inputs. Wrote four figures and {len(blocks)} table blocks to {OUT}.")
+    print(f"Verified aggregate inputs. Wrote four figures, {len(blocks)} table blocks, "
+          f"benchmarks and software comparisons to {OUT}.")

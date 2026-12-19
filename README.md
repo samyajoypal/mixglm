@@ -27,11 +27,11 @@ python reproduction/build_exhibits.py
 ```
 
 The last command checks study counts, derivative comparisons, timing
-settings and weighted prediction contrasts. It writes four PDF figures,
-a benchmark summary and
-15 blocks of numerical table rows to `reproduction/generated/`. No original
-records, LaTeX source, R installation or cluster access are needed for this step.
-It does not refit models or reconstruct every hand-set table.
+settings and weighted prediction contrasts. It writes four figures,
+`benchmarks.json`, `rows.json` (15 numerical table blocks) and `software.json`
+to `reproduction/generated/`. No original records, manuscript files, R
+installation or cluster access are needed for this step. It does not refit
+models or reconstruct every hand-set table.
 
 [Aggregate results](reproduction/aggregates) include six simulation summaries,
 48 timing settings, 138 derivative checks and paired timings, the matched
@@ -41,6 +41,13 @@ statistics in `joint/missing.json`. Its original fitted models are not included.
 Individual observations, per-person predictions,
 simulation checkpoints and manuscript files are not distributed. Computing
 times depend on hardware and numerical libraries.
+
+The [software comparisons](reproduction/software/README.md) cover MixGLM,
+gamlss.mx and gamlss2 in 61 simulation settings and the four-predictor RAND
+analysis. The saved results include runs that did not supply a matched fit.
+Run
+`python -m reproduction.software.report` to check the saved summaries and
+`python -m reproduction.software.tables` for the numeric comparison rows.
 
 ## Repeating the experiments
 
