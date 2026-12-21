@@ -1,5 +1,9 @@
 # Matched regression fits
 
+These are the original three-program runs. For the current timing tables,
+use [the single-core comparison](../paired_cpu/README.md). Only the full-data
+RAND estimates and independent standard-error experiment are carried forward.
+
 Run from the root of a clean copy of this project. The two commands below
 only read the saved summaries and require Python and NumPy.
 
@@ -8,8 +12,7 @@ python -m reproduction.software.report
 python -m reproduction.software.tables
 ```
 
-The second command prints the same JSON that the root rebuild saves as
-`reproduction/generated/software.json`. Its keys are:
+The second command prints the original three-way summaries. Its keys are:
 
 | Key | Contents |
 |---|---|

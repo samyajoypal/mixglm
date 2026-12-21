@@ -37,6 +37,7 @@ trace("gamlssMX", where=asNamespace("gamlss.mx"), print=FALSE,
         }
         .GlobalEnv$record$posterior <- W[,1]
         .GlobalEnv$record$start <- proc.time()
+        if (isTRUE(.GlobalEnv$record$initial_only)) stop("initialisation only")
     } else {
         .GlobalEnv$record$cpu <- sum((proc.time() - .GlobalEnv$record$start)[1:2])
         .GlobalEnv$record$iterations <- iter.num-1
@@ -44,12 +45,13 @@ trace("gamlssMX", where=asNamespace("gamlss.mx"), print=FALSE,
     }
 }))
 between_df <- function(z) is.finite(z) && z>=log(1e-8) && z<=log(1e6)
-run <- function(folder, attempt=0L) {
+run <- function(folder, attempt=0L, initial_only=FALSE) {
     cfg <- jsonlite::read_json(file.path(folder,"task.json"))
     d <- read.csv(file.path(folder,"train.csv"))
     families <- switch(cfg$name, gaussian_t=list(NO(),TF(nu.link="logshiftto2")),
         gamma_lognormal=list(GA(),LOGNO()), poisson_nb2=list(PO(),NBI()))
     record <<- new.env(parent=emptyenv())
+    record$initial_only <- initial_only
     record$check_df <- isTRUE(cfg$grid) && cfg$name=="gaussian_t"
     record$check_po <- isTRUE(cfg$grid) && cfg$name=="poisson_nb2"
     record$x <- model.matrix(y~.,d)
@@ -64,7 +66,7 @@ run <- function(folder, attempt=0L) {
             invokeRestart("muffleWarning")
         }),error=identity)
     if (inherits(obj,"error") && isTRUE(cfg$grid) && is.null(record$start) && attempt<9L)
-        return(run(folder,attempt+1L))
+        return(run(folder,attempt+1L,initial_only))
     out <- list(initial=record$initial,warnings=warns,iterations=record$iterations,attempt=attempt+1L,
                 cpu=record$cpu,change=record$change)
     if (!is.null(record$posterior))

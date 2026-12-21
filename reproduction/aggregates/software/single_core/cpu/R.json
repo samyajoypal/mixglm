@@ -1,0 +1,13 @@
+{
+ "R": "R version 4.6.2 (2026-10-29)",
+ "cpu": "2",
+ "node": "node606",
+ "packages": {
+  "flexCountReg": "1.0.0",
+  "flexmix": "2.3.21",
+  "gamlss": "5.5.6",
+  "gamlss.dist": "6.1.12",
+  "gamlss.mx": "6.0.4",
+  "gamlss2": "0.1.0"
+ }
+}

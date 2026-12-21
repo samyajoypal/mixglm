@@ -1,5 +1,13 @@
 # One matched starting point per training fold, with no validation data in R.
 suppressPackageStartupMessages(library(gamlss.mx))
+verify_binding <- function() {
+    expected <- Sys.getenv("PAIRED_CPU")
+    if (nzchar(expected)) {
+        line <- grep("^Cpus_allowed_list:",readLines("/proc/self/status"),value=TRUE)
+        stopifnot(identical(trimws(sub(".*:","",line)),expected))
+    }
+}
+verify_binding()
 args <- commandArgs(trailingOnly=TRUE)
 folder <- args[1]
 id <- as.integer(args[2])
@@ -40,6 +48,7 @@ obj <- withCallingHandlers(gamlss.mx::gamlssMX(
         invokeRestart("muffleWarning")
     })
 stopifnot(length(record$iterations)==1)
+verify_binding()
 writeBin(as.numeric(record$posterior),file.path(folder,"initial.bin"))
 out <- list(seed=seed, initial=record$initial, theta=pack(obj$models,obj$prob[1]),
             cpu_seconds=unname(sum(record$time[1:2])), elapsed=unname(record$time[3]),

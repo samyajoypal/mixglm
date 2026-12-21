@@ -29,5 +29,7 @@ run_rand <- function(i) {
                 age_var=V[2,2]+V[8,8]-2*V[2,8])
     jsonlite::write_json(res,out,digits=16,auto_unbox=TRUE)
 }
-result <- parallel::mclapply(0:9,run_rand,mc.cores=5,mc.set.seed=FALSE)
-stopifnot(!any(vapply(result,inherits,TRUE,"try-error")))
+if (sys.nframe()==0L) {
+    result <- parallel::mclapply(0:9,run_rand,mc.cores=5,mc.set.seed=FALSE)
+    stopifnot(!any(vapply(result,inherits,TRUE,"try-error")))
+}

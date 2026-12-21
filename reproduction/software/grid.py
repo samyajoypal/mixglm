@@ -65,6 +65,21 @@ def prepare(i, rep, pilot):
     return folder
 
 
+def fit_python(folder, cfg, x, y, comps, init):
+    file = folder/"mixglm.json"
+    if not file.exists():
+        try:
+            t = process_time()
+            fit = fit_one(x,y,comps,cfg["seed"],0,warm=init)
+            saved = dict(cpu=process_time()-t, converged=bool(fit.converged),
+                         ll=float(fit.loglik),pi=fit.pi.tolist(),
+                         betas=[v.tolist() for v in fit.betas],extras=fit.extras)
+        except (FloatingPointError,ValueError,RuntimeError,OverflowError,np.linalg.LinAlgError) as exc:
+            saved = dict(error=str(exc))
+        write_once(file,encoded(saved))
+    return file
+
+
 def compare(folder):
     cfg = json.loads((folder/"task.json").read_bytes())
     row = {**cfg}
@@ -81,17 +96,7 @@ def compare(folder):
     if not row["initial_error"]<1e-8:
         row["start_error"] = "incompatible initial weights"
         return row
-    file = folder/"mixglm.json"
-    if not file.exists():
-        try:
-            t = process_time()
-            fit = fit_one(x,y,comps,cfg["seed"],0,warm=init)
-            saved = dict(cpu=process_time()-t, converged=bool(fit.converged),
-                         ll=float(fit.loglik),pi=fit.pi.tolist(),
-                         betas=[v.tolist() for v in fit.betas],extras=fit.extras)
-        except (FloatingPointError,ValueError,RuntimeError,OverflowError,np.linalg.LinAlgError) as exc:
-            saved = dict(error=str(exc))
-        write_once(file,encoded(saved))
+    file = fit_python(folder, cfg, x, y, comps, init)
     for label,file in [("mixglm",file),("gamlss",folder/"R.json"),("gamlss2",folder/"rs.json")]:
         v = json.loads(file.read_bytes())
         if v.get("error"):

@@ -1,0 +1,542 @@
+{
+ "07-00": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7357558762077434,
+   "min_ess": 6.099069479294074,
+   "passed": false,
+   "score": -1.8708712733439334,
+   "seed": 701101,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8708705297708512,
+   "seed": 721101,
+   "train": -1.831483704328537
+  }
+ },
+ "07-01": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5299676377754179,
+   "min_ess": 7.139638717934347,
+   "passed": false,
+   "score": -1.8323563367062614,
+   "seed": 701102,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8311987562179566,
+   "seed": 721102,
+   "train": -1.8261300203800201
+  }
+ },
+ "07-02": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7347790548980944,
+   "min_ess": 6.101927252957451,
+   "passed": false,
+   "score": -1.8594702079951482,
+   "seed": 701103,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8609082188606263,
+   "seed": 721103,
+   "train": -1.8119845683574676
+  }
+ },
+ "07-03": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.0020758647416255,
+   "min_ess": 863.036450610132,
+   "passed": true,
+   "score": -1.908730943027142,
+   "seed": 701104,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8984476387500764,
+   "seed": 721104,
+   "train": -1.8058573369979858
+  }
+ },
+ "07-04": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7350205991649268,
+   "min_ess": 6.0972732663236595,
+   "passed": false,
+   "score": -1.8688726979147379,
+   "seed": 701105,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8661539552807809,
+   "seed": 721105,
+   "train": -1.8409744858741761
+  }
+ },
+ "07-05": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5304441731152179,
+   "min_ess": 7.169733915869149,
+   "passed": false,
+   "score": -1.8899860225810656,
+   "seed": 701106,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8840521981716156,
+   "seed": 721106,
+   "train": -1.832622414112091
+  }
+ },
+ "07-06": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5300705454224306,
+   "min_ess": 7.146477259361279,
+   "passed": false,
+   "score": -1.8978239625578794,
+   "seed": 701107,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.9009949699640274,
+   "seed": 721107,
+   "train": -1.8175041804313659
+  }
+ },
+ "07-07": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7343882937358648,
+   "min_ess": 6.099198341294344,
+   "passed": false,
+   "score": -1.8665947630765725,
+   "seed": 701108,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8813892429471015,
+   "seed": 721108,
+   "train": -1.7723751394748688
+  }
+ },
+ "07-08": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7346550162919816,
+   "min_ess": 6.098632063435908,
+   "passed": false,
+   "score": -1.8696675718477611,
+   "seed": 701109,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.8648143463134765,
+   "seed": 721109,
+   "train": -1.909258715391159
+  }
+ },
+ "07-09": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5298123657025513,
+   "min_ess": 7.161538964899377,
+   "passed": false,
+   "score": -1.8973314786514506,
+   "seed": 701110,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.9003426893353461,
+   "seed": 721110,
+   "train": -1.8295236463546753
+  }
+ },
+ "27-00": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7343510502369632,
+   "min_ess": 6.092111686785323,
+   "passed": false,
+   "score": -1.0870230142309132,
+   "seed": 701201,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.0895248634871095,
+   "seed": 721201,
+   "train": -0.8400350306928158
+  }
+ },
+ "27-01": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7346637461741532,
+   "min_ess": 6.1013050064186,
+   "passed": false,
+   "score": -1.1218666074909942,
+   "seed": 701202,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.1478671032804997,
+   "seed": 721202,
+   "train": -1.1747041654065251
+  }
+ },
+ "27-02": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7355536547786095,
+   "min_ess": 6.102063025467672,
+   "passed": false,
+   "score": -1.2079084122796213,
+   "seed": 701203,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.2042110061440616,
+   "seed": 721203,
+   "train": -1.2750926490174606
+  }
+ },
+ "27-03": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7380817357239926,
+   "min_ess": 6.094585562471244,
+   "passed": false,
+   "score": -1.0689192919510486,
+   "seed": 701204,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.093013422202319,
+   "seed": 721204,
+   "train": -1.069445310227573
+  }
+ },
+ "27-04": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5320017072153245,
+   "min_ess": 7.1645720644147195,
+   "passed": false,
+   "score": -1.1843820502953777,
+   "seed": 701205,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.1680861899144948,
+   "seed": 721205,
+   "train": -1.1703352947086096
+  }
+ },
+ "27-05": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.0035787383635448,
+   "min_ess": 1948.597723046743,
+   "passed": true,
+   "score": -1.0751689089928274,
+   "seed": 701206,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.0763669426068663,
+   "seed": 721206,
+   "train": -1.1998629832416774
+  }
+ },
+ "27-06": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5295391461324586,
+   "min_ess": 7.154634722867487,
+   "passed": false,
+   "score": -1.2251674007843096,
+   "seed": 701207,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.2033438291242347,
+   "seed": 721207,
+   "train": -1.1015176933594049
+  }
+ },
+ "27-07": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.735149616531253,
+   "min_ess": 6.099082480631306,
+   "passed": false,
+   "score": -1.1222560803684574,
+   "seed": 701208,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.1187213019113988,
+   "seed": 721208,
+   "train": -1.0898597739636897
+  }
+ },
+ "27-08": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5296764328370798,
+   "min_ess": 7.1639858366287665,
+   "passed": false,
+   "score": -1.0786152521421883,
+   "seed": 701209,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.075951662711799,
+   "seed": 721209,
+   "train": -1.2248600042313338
+  }
+ },
+ "27-09": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7333427772123369,
+   "min_ess": 6.09651189025519,
+   "passed": false,
+   "score": -1.0618059905874684,
+   "seed": 701210,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -1.0918827074915172,
+   "seed": 721210,
+   "train": -1.1140444846451283
+  }
+ },
+ "47-00": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.736835447076591,
+   "min_ess": 6.096751894032195,
+   "passed": false,
+   "score": -2.7432729795668314,
+   "seed": 701301,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.800902174949646,
+   "seed": 721301,
+   "train": -2.787557953596115
+  }
+ },
+ "47-01": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7390600865310184,
+   "min_ess": 6.098565929539655,
+   "passed": false,
+   "score": -2.6635731140154513,
+   "seed": 701302,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.6629286825656893,
+   "seed": 721302,
+   "train": -2.7081222670078278
+  }
+ },
+ "47-02": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7351301700268238,
+   "min_ess": 6.113379666731252,
+   "passed": false,
+   "score": -2.73785936684859,
+   "seed": 701303,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.732959057569504,
+   "seed": 721303,
+   "train": -2.750415052175522
+  }
+ },
+ "47-03": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5326375967800998,
+   "min_ess": 7.1615986597668,
+   "passed": false,
+   "score": -2.725598852695404,
+   "seed": 701304,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.690052417755127,
+   "seed": 721304,
+   "train": -2.7000217218399047
+  }
+ },
+ "47-04": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.0014538205370949,
+   "min_ess": 1985.6572284287765,
+   "passed": true,
+   "score": -2.753315878791406,
+   "seed": 701305,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.7613818141222,
+   "seed": 721305,
+   "train": -2.774236487865448
+  }
+ },
+ "47-05": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.735390983167957,
+   "min_ess": 6.1074908265185215,
+   "passed": false,
+   "score": -2.708415170270741,
+   "seed": 701306,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.7089528687000275,
+   "seed": 721306,
+   "train": -2.667107967376709
+  }
+ },
+ "47-06": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.53072581078254,
+   "min_ess": 7.158337294444867,
+   "passed": false,
+   "score": -2.7324902350902938,
+   "seed": 701307,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.731345532298088,
+   "seed": 721307,
+   "train": -2.7334338140487673
+  }
+ },
+ "47-07": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5298220535326135,
+   "min_ess": 7.168223581423856,
+   "passed": false,
+   "score": -2.7004097237100586,
+   "seed": 701308,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.727890919685364,
+   "seed": 721308,
+   "train": -2.730472499370575
+  }
+ },
+ "47-08": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.5302622899239617,
+   "min_ess": 7.1699084279064,
+   "passed": false,
+   "score": -2.761209979779483,
+   "seed": 701309,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -2.784445824623108,
+   "seed": 721309,
+   "train": -2.8026816780567168
+  }
+ },
+ "47-09": {
+  "brms": {
+   "divergences": 0,
+   "max_rhat": 1.7330643514508726,
+   "min_ess": 6.119273644339576,
+   "passed": false,
+   "score": -2.7386402767459748,
+   "seed": 701310,
+   "treedepth": 0
+  },
+  "md": {
+   "epochs": 500,
+   "passed": true,
+   "score": -3.1818119803667066,
+   "seed": 721310,
+   "train": -3.1765525722503662
+  }
+ }
+}

@@ -42,12 +42,13 @@ Individual observations, per-person predictions,
 simulation checkpoints and manuscript files are not distributed. Computing
 times depend on hardware and numerical libraries.
 
-The [software comparisons](reproduction/software/README.md) cover MixGLM,
-gamlss.mx and gamlss2 in 61 simulation settings and the four-predictor RAND
-analysis. The saved results include runs that did not supply a matched fit.
-Run
-`python -m reproduction.software.report` to check the saved summaries and
-`python -m reproduction.software.tables` for the numeric comparison rows.
+The [software comparisons](reproduction/paired_cpu/README.md) cover MixGLM,
+gamlss.mx, gamlss2 and a custom FlexMix driver in 61 simulation settings
+and five RAND training folds. flexCountReg is included for counts. Separate
+prediction comparisons use mixdistreg and brms. Run
+`python -m reproduction.paired_cpu.tables` for the current numerical results.
+The [original three-program experiments](reproduction/software/README.md)
+provide the full-sample RAND estimates and the independent standard-error check.
 
 ## Repeating the experiments
 

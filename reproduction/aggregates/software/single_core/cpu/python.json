@@ -1,0 +1,31 @@
+{
+ "allocated_cpu": 2,
+ "core_id": "2",
+ "cpu": 2,
+ "job": "26085185",
+ "model": "AMD EPYC 9135 16-Core Processor",
+ "node": "node606",
+ "physical_package_id": "0",
+ "pools": [
+  {
+   "architecture": "SkylakeX",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "threading_layer": "pthreads",
+   "user_api": "blas",
+   "version": "0.3.31.dev"
+  },
+  {
+   "architecture": "SkylakeX",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "threading_layer": "pthreads",
+   "user_api": "blas",
+   "version": "0.3.34.237.2"
+  }
+ ],
+ "python": "3.12.13",
+ "thread_siblings_list": "2"
+}

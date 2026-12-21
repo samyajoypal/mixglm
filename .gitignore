@@ -79,6 +79,15 @@ scratch/uci/
 !/experiments/simulations/validate_louis_derivatives.py
 /records/
 /reproduction/generated/
+# Private inputs, fit checkpoints and environments for the single-core jobs
+/cpu-*/
+/rand-*/
+/pred-*/
+/Rlib/
+/home/
+/downloads/
+/venv/
+/tfshared/
 *.xpt
 *.XPT
 *.tex

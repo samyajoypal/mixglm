@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from experiments.revision import summarise_joint
-from reproduction.software.tables import comparisons
+from reproduction.paired_cpu.tables import comparisons
 
 D = Path(__file__).resolve().parent / "aggregates"
 OUT = D.parent / "generated"
