@@ -1,103 +1,72 @@
-# Python
+# Python environments, caches and builds
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
+/build/
+/dist/
 
-# LaTeX build products
+# Private documents, source files and submission packages
+/paper_*/
+/*submission*/
+/EcoSta/
+/Mock Review/
+/Instructions/
+/figures/
+/reproducibility/
+/CSDA_*.md
+/LOUIS_*.md
+/REAL_DATA_*.md
+/REPRODUCIBILITY.md
+/REVISION_*.md
+/SIMULATION_*.md
+*.tex
+*.bib
 *.aux
 *.bbl
 *.blg
 *.fdb_latexmk
 *.fls
-*.log
 *.out
 *.synctex.gz
-manuscript_draft.pdf
-supplementary_material.pdf
-paper_source/manuscript_draft.pdf
-paper_source/supplementary_material.pdf
+*.pdf
+*.zip
 
-# Local manuscript and journal-submission files
-/csda_submission/
-/EcoSta/
-/csda_editorial_manager_source.zip
-/paper_source/
-/manuscript_draft.tex
-/supplementary_material.tex
-/appendix_louis_mstep.tex
-/methods_theory_rewrite.tex
-/CSDA_SUBMISSION_CHECKLIST.md
-/paper_outputs/
-
-# Local logs and scratch artifacts
-logs/
-scratch/
+# Local data, checkpoints and regenerated outputs
 data/
+scratch/
+logs/
+*.log
+*.csv
+*.bin
+*.[xX][pP][tT]
 results_*.txt
-smoke_test_*.csv
-
-# Large/generated experiment checkpoints
-experiments/**/checkpoints/
-experiments/**/bootstrap_checkpoints/
-experiments/**/full_checkpoints/
-experiments/**/prepared/
-
-# Older exploratory experiment outputs kept locally
-experiments/real_data/count_hunt/
-experiments/real_data/real_outputs/
-experiments/real_data/screen_outputs/
-experiments/real_data/targeted_outputs/count_hunt_*/
-experiments/real_data/targeted_outputs/v1_k23_family_means/
-experiments/simulations/paper_outputs/case_studies/
-experiments/simulations/paper_outputs/checkpoints_old/
-experiments/simulations/paper_outputs/top10_freq/
-experiments/simulations/paper_outputs/v3_clean_louis_fresh_20260624_b/
-experiments/simulations/paper_outputs/*.pdf
-experiments/simulations/paper_outputs/*.tex
-experiments/simulations/paper_outputs/raw_results.json
-
-# Raw external downloads
-scratch/count_datasets/
-scratch/uci/
-
-# Public tree: keep research notes, earlier exports and local data private.
-/Mock Review/
-/reproducibility/
-/figures/
-/references.bib
-/LOUIS_DERIVATIVES.md
-/REAL_DATA_*.md
-/REPRODUCIBILITY.md
-/REVISION_ROADMAP*.md
-/SIMULATION_*.md
-/experiments/paper_figures/
-/experiments/real_data/
-/experiments/revision/local_pilots/
-/experiments/revision/application_inspired_design.py
-/experiments/revision/diagnose_design_sidecar_*.py
-/experiments/revision/prepare_calibrated_rand.py
-/experiments/revision/prepare_canonical_rand.py
-/experiments/simulations/*
-!/experiments/simulations/validate_louis_derivatives.py
 /records/
 /reproduction/generated/
-# Private inputs, fit checkpoints and environments for the single-core jobs
+experiments/**/checkpoints/
+experiments/**/*_checkpoints/
+experiments/**/prepared/
+
+# Only the study and the derivative validator are distributed here.
+/experiments/*/
+!/experiments/revision/
+!/experiments/simulations/
+/experiments/simulations/*
+!/experiments/simulations/validate_louis_derivatives.py
+/experiments/revision/*/
+!/experiments/revision/applications/
+!/experiments/revision/inference_study/
+/experiments/revision/*_inspired_design.py
+/experiments/revision/diagnose_design_sidecar_*.py
+/experiments/revision/prepare_*_rand.py
+
+# Per-job environments and output directories
 /cpu-*/
 /rand-*/
 /pred-*/
 /Rlib/
 /home/
 /downloads/
-/venv/
 /tfshared/
-*.xpt
-*.XPT
-*.tex
-*.pdf
-*.zip
-*.csv
-*.bin
-/build/
-/dist/

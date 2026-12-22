@@ -1,29 +1,33 @@
-import json
 import unittest
-from unittest.mock import patch
 
 import numpy as np
 
 from experiments.revision.inference_study import balanced_design as bd
-from experiments.revision.inference_study import pilot_baseline as base
+from experiments.revision.inference_study import paired_selection, selection_study, selection_summary
 from experiments.revision.inference_study import profile_search as ps
-from experiments.revision.inference_study import profile_pilot as driver
 from mixglm.inference import vectorized_louis
 from mixglm.inference.louis import _build_index
 
 
 class ProfileSearch(unittest.TestCase):
     def test_stronger_full_mode_not_mistaken_for_bad_input(self):
-        x = np.ones((100, 2))
-        old = dict(initial={"bic": "11"}, selected={"bic": "11"}, refits={})
-        data = (x, x[:, 0], [], np.ones((2, 1), bool), {}, {"11": -100.}, old)
-        result = dict(initial_ll={"11": -100.}, ll={"11": -92.})
-        with patch.object(driver, "search", return_value=result):
-            row = driver.evaluate(dict(seed=123), data)
-            self.assertEqual(row["combined_ll"]["11"], -92.)
-            result["initial_ll"]["11"] = -98.
-            with self.assertRaises(ValueError):
-                driver.evaluate(dict(seed=123), data)
+        task = dict(n=500, scenario="original")
+        full = "1"*38
+        trial = dict(initial_ll={full: -100.}, exchanged_ll={full: -92.}, ll={full: -92.},
+                     decisions={f"{step}_{rule}": full for step in ("initial", "exchange", "profile")
+                                for rule in ps.RULES})
+        time = dict(cpu=1., wall=1.)
+        arms = dict(baseline=dict(time=time, decisions={}, issue="no full fit"),
+                    profile=dict(time=time, full_time=time, full={}, full_ll=-100.,
+                                 starts=dict(full=[-100.]*selection_summary.PRIMARY),
+                                 decisions=trial["decisions"]))
+        result = dict(arms=arms, trial=trial, decisions=trial["decisions"],
+                      truth="1111"+"0"*19+"1111"+"0"*11)
+        selection_summary.check(result, task, {})
+        self.assertEqual(paired_selection.merged(trial["initial_ll"], trial["ll"])[full], -92.)
+        trial["initial_ll"][full] = -98.
+        with self.assertRaisesRegex(ValueError, "Different initial profile likelihood"):
+            selection_summary.check(result, task, {})
 
     def test_entire_path_matches_constrained_minima(self):
         rng = np.random.default_rng(42)
@@ -72,7 +76,7 @@ class ProfileSearch(unittest.TestCase):
 
     def test_complete_minus_observed_is_missing_information(self):
         for name in bd.NAMES:
-            beta = np.array(json.loads(base.DESIGN.read_bytes())["design"][name]["beta"])
+            beta = np.array(selection_study.design()[name]["beta"])
             x, y, comps, pi, extra = bd.draw(name, 1000, 1207, beta)
             state = dict(pi=pi, betas=list(beta), extras=extra)
             idx = _build_index(comps, x.shape[1])
@@ -95,7 +99,7 @@ class ProfileSearch(unittest.TestCase):
             self.assertAlmostEqual(extras[k][key], twice["extras"][k][key])
 
     def test_design_and_intercept_only_control(self):
-        d = json.loads(base.DESIGN.read_bytes())["design"]
+        d = selection_study.design()
         for name in bd.NAMES:
             self.assertLess(np.max(abs(np.array(d[name]["signal"])/bd.TARGET-1)), .05)
             for scenario in ("balanced", "null_second"):

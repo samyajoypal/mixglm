@@ -1,7 +1,6 @@
 """Freeze, checkpoint and audit the paired variable-selection study."""
 import argparse
 from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
 import fcntl
 import hashlib
 import json
@@ -12,18 +11,16 @@ import time
 
 import numpy as np
 
-from experiments.revision.inference_study import pilot_baseline as base
-from experiments.revision.inference_study import profile_validation as val
+from experiments.revision.inference_study import balanced_design, run
 from experiments.revision.inference_study import selection_summary as summary
-from experiments.revision.inference_study.balanced_design import sample
 from experiments.revision.inference_study.fixed import NAMES
 from experiments.revision.inference_study.paired_selection import experiment
-from experiments.revision.inference_study.recovery_audit import fresh_tasks
-from experiments.revision.inference_study.run import HERE, tasks as phase_tasks
+from experiments.revision.inference_study.run import HERE
 from experiments.revision.prepare_revision_inputs import encoded, seed_for, sha256, write_once
 
 
 VERSION = "profile-selection-20261218-v1"
+DESIGN = HERE/"balanced_design.json"
 SHARDS = 250
 THREADS = ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "BLIS_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
@@ -52,32 +49,54 @@ def tasks(pilot=False):
     return rows
 
 
+def reserved_seeds():
+    """Exclude earlier design checks without requiring their fitting code or data."""
+    for name in NAMES:
+        for n in (500, 1000):
+            for i in range(300):
+                key = f"selection-{name}-n{n}-h0-r{i:04d}"
+                yield seed_for(run.VERSION, "main", key)
+            for i in range(100):
+                yield seed_for("support-louis-check-v1", f"recovery-{name}-n{n}-r{i:04d}")
+        for scenario, sizes, count in (("balanced", (500, 1000), 30), ("null_second", (1000,), 12)):
+            for n in sizes:
+                for i in range(count):
+                    key = f"{scenario}-{name}-n{n}-r{i:03d}"
+                    yield seed_for(balanced_design.VERSION, "local-pilot", key)
+        for scenario, n in (("original", 1000), ("balanced", 500), ("balanced", 1000)):
+            for i in range(50):
+                key = f"{scenario}-{name}-n{n}-r{i:03d}"
+                yield seed_for(balanced_design.VERSION, "independent-check", key)
+    for n in (1000, 3000):
+        for i in range(100):
+            yield seed_for("evidence-size-check-v1", f"precision-poisson_nb2-n{n}-r{i:04d}")
+
+
 def check_streams():
-    rows = [*tasks(), *tasks(True), *base.tasks(), *val.tasks(), *fresh_tasks(),
-            *phase_tasks("selection"), *phase_tasks("focus"), *phase_tasks("extension")]
-    seeds = [t["seed"] for t in rows]
-    seeds.extend(seed_for("evidence-size-check-v1", f"precision-poisson_nb2-n{n}-r{i:04d}")
-                 for n in (1000, 3000) for i in range(100))
+    seeds = list(reserved_seeds())
+    seeds.extend(t["seed"] for t in tasks() + tasks(True))
+    for group in run.GROUPS:
+        seeds.extend(t["seed"] for t in run.tasks(group))
     if len(set(seeds)) != len(seeds):
         raise ValueError("Repeated seed")
 
 
-def plan(pilot=False):
-    cfg = val.plan()
-    for name in ("support_search.py", "recovery_audit.py", "profile_report.py",
-                 "paired_selection.py", "selection_summary.py", "selection_study.py",
-                 "report.py", "launch_selection.sh", "selection_study.sbatch",
-                 "SELECTION_STUDY.md", "PROFILE_SELECTION.md"):
+def plan():
+    cfg = run.source_manifest()
+    for name in (DESIGN.name, "balanced_design.py", "selection.py", "profile_search.py",
+                 "support_search.py", "profile_report.py", "paired_selection.py",
+                 "selection_summary.py", "selection_study.py", "report.py", "launch_selection.sh",
+                 "selection_study.sbatch", "SELECTION_STUDY.md", "PROFILE_SELECTION.md"):
         path = HERE/name
         cfg["sources"][str(path)] = sha256(path.read_bytes())
-    cfg.update(version=VERSION, pilot=pilot, shards=len(CELLS) if pilot else SHARDS,
-               tasks=tasks(pilot), threads={v: "1" for v in THREADS})
+    cfg.update(version=VERSION, pilot=False, shards=SHARDS,
+               tasks=tasks(), threads={v: "1" for v in THREADS})
     return cfg
 
 
-def verify(root, pilot=False, local=False):
+def verify(root, local=False):
     raw = (root/"manifest.json").read_bytes()
-    expected = plan(pilot)
+    expected = plan()
     if local:
         py = json.loads(raw)["runtime"]["python"]
         if expected["runtime"]["python"].split(".")[:2] == py.split(".")[:2]:
@@ -88,7 +107,7 @@ def verify(root, pilot=False, local=False):
 
 
 def design():
-    return json.loads(base.DESIGN.read_bytes())["design"]
+    return json.loads(DESIGN.read_bytes())["design"]
 
 
 def preflight():
@@ -96,7 +115,7 @@ def preflight():
     d = design()
     roster = tasks()
     for task in roster:
-        x, y, comps, truth = sample(task, d)
+        x, y, comps, truth = balanced_design.sample(task, d)
         if (x.shape != (task["n"], 20) or not np.isfinite(y).all() or
                 np.linalg.matrix_rank(x) < 20 or not np.all(x[:, 0] == 1) or
                 truth.sum(axis=1).tolist() != [4, 0 if task["scenario"] == "null_second" else 4]):
@@ -170,31 +189,24 @@ def report(root, cfg, digest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("freeze", "run", "report", "pilot", "preflight"))
+    parser.add_argument("action", choices=("freeze", "run", "report", "preflight"))
     parser.add_argument("root", type=Path)
     parser.add_argument("--index", type=int)
-    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--local", action="store_true", help="Allow Python patch differences in reporting")
     args = parser.parse_args()
     if args.action == "preflight":
         preflight()
         return
-    pilot = args.action == "pilot"
-    root = args.root/("selection-check" if pilot else "selection")
-    if args.action == "freeze" or pilot:
+    root = args.root/"selection"
+    if args.action == "freeze":
         check_streams()
-        write_once(root/"manifest.json", encoded(plan(pilot)))
-    cfg, digest = verify(root, pilot, args.action == "report" and args.local)
+        write_once(root/"manifest.json", encoded(plan()))
+    cfg, digest = verify(root, local=args.action == "report" and args.local)
     if args.action == "freeze":
         print(VERSION, digest, cfg["shards"], len(cfg["tasks"]))
     elif args.action == "run":
         worker(root, cfg, digest, args.index)
     else:
-        if pilot:
-            with ProcessPoolExecutor(args.workers) as pool:
-                work = [pool.submit(worker, root, cfg, digest, i) for i in range(cfg["shards"])]
-                for future in work:
-                    future.result()
         report(root, cfg, digest)
 
 

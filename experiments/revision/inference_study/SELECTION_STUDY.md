@@ -38,7 +38,8 @@ stopping, changes to tuning rules, replacement seeds or label matching.
 ## Methods
 
 Use the frozen eight-start fits, two-direction ordinary and pilot-weighted
-lasso paths at all twelve existing fractions and unpenalised refits.
+[lasso paths](PROTOCOL.md#lasso-paths-for-the-paired-selection-study) at all
+twelve fractions and unpenalised refits.
 Pool their candidates for the baseline. Add the previous two Louis
 proposals for the previous search. Withhold these decisions when the
 pooled path or required pooled refits are incomplete. If only the
@@ -77,5 +78,4 @@ algorithms, not just analytical versus numerical differentiation.
 The manifest freezes task IDs, seeds, order, code, design and runtime.
 Use 250 shards, two samples per cell per shard. Each completed pair is
 checkpointed atomically. A stopped shard resumes by verifying and
-skipping intact pairs. The separate pilot uses disjoint seeds and one
-sample per cell. The dependent report requires every planned checkpoint.
+skipping intact pairs. The report requires every planned checkpoint.

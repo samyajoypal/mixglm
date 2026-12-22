@@ -1,4 +1,4 @@
-"""Independent validation using the unmodified Gaussian/t pilot estimator."""
+"""Independent validation of the Gaussian/t joint bootstrap."""
 import argparse
 from collections import defaultdict
 import fcntl
@@ -11,10 +11,9 @@ import time
 import numpy as np
 
 from experiments.revision.inference_study.bootstrap_lr import experiment, rank_bounds
-from experiments.revision.inference_study.bootstrap_pilot import plan as pilot_plan
 from experiments.revision.inference_study.bootstrap_report import summarise
 from experiments.revision.inference_study.joint_profile import C, NULL
-from experiments.revision.inference_study.run import HERE, tasks
+from experiments.revision.inference_study.run import HERE, manifest, tasks
 from experiments.revision.prepare_revision_inputs import encoded, seed_for, write_once
 
 
@@ -23,16 +22,31 @@ B = 499
 SHARDS = 120
 
 
+def reserved_seeds():
+    """Exclude the earlier feasibility samples without fitting them."""
+    version = "gaussian-t-joint-bootstrap-20261218-v1"
+    for n in (200, 500):
+        for h in (0, -8, 8):
+            for rep in range(300 if h == 0 else 100):
+                key = f"n{n}-h{h}-r{rep:04d}"
+                yield seed_for(version, "outer", key)
+                yield seed_for(version, "inner", key)
+
+
 def plan():
-    pilot = pilot_plan()
-    sources = pilot["sources"].copy()
-    for name in ("bootstrap_validation.py", "bootstrap_report.py", "report.py",
-                 "bootstrap_validation.sbatch", "BOOTSTRAP_VALIDATION.md", "PROTOCOL.md"):
+    base = manifest("focus")
+    sources = base["sources"]
+    for name in ("bootstrap_lr.py", "joint_profile.py", "bootstrap_validation.py",
+                 "bootstrap_report.py", "report.py", "bootstrap_validation.sbatch",
+                 "BOOTSTRAP_VALIDATION.md", "PROTOCOL.md"):
         path = HERE / name
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
 
-    prior = {r[k] for r in pilot["tasks"] for k in ("seed", "boot_seed")}
-    prior.update(r["seed"] for small in (False, True) for r in tasks("focus", small))
+    prior = list(reserved_seeds())
+    prior.extend(t["seed"] for t in base["tasks"])
+    prior.extend(t["seed"] for t in tasks("focus", pilot=True))
+    if len(set(prior)) != len(prior):
+        raise ValueError("Repeated data or bootstrap seed")
     rows = []
     rng = np.random.default_rng(2026121803)
     for n in (200, 500, 1000):
@@ -47,9 +61,9 @@ def plan():
         rng.shuffle(samples)
         rows.extend(samples)
     streams = {r[k] for r in rows for k in ("seed", "boot_seed")}
-    if len(streams) != 2*len(rows) or streams & prior:
+    if len(streams) != 2*len(rows) or streams.intersection(prior):
         raise ValueError("Non-independent seed plan")
-    return dict(version=VERSION, sources=sources, runtime=pilot["runtime"],
+    return dict(version=VERSION, sources=sources, runtime=base["runtime"],
                 tasks=rows, shards=SHARDS, draws=B)
 
 

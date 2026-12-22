@@ -69,8 +69,3 @@ bounds, Wilson intervals, paired differences and Monte Carlo standard
 errors separately for each pair, n and signed h. Record endpoint and
 failure frequencies separately for outer and bootstrap samples.
 Orientation relative to the generating regressions is diagnostic only.
-
-The independent engineering pilot uses 10 null samples and five per
-signed alternative for each pair and sample size, with 99 bootstrap draws
-and denominator 100. It checks computation and reporting, not calibration
-or power. Its results are never pooled with the production samples.

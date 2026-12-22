@@ -2,9 +2,7 @@
 
 ## Confirmatory simulation design
 
-This is a new simulation prompted by a retrospective assessment of the
-previous production archive. It does not replace those results. The primary
-estimand is the difference D between components in the effect of increasing
+The primary estimand is the difference D between components in the effect of increasing
 the first two predictors by one unit each. The order is Gaussian minus
 Student t. With identity links D is a change in conditional mean on the
 response scale. The models have two fixed families, constant weights,
@@ -23,7 +21,7 @@ contrast at zero without making the two regression functions identical.
 The archived null at D=-0.3 is a different experiment.
 
 For each n, use 1,000 independent replicates at h=0 and 500 at each of
-h=-8,-4,4,8. Seeds are distinct between scenarios and from the pilot.
+h=-8,-4,4,8. Seeds are distinct between scenarios and from preliminary samples.
 At size 0.05, 1,000 replicates give a nominal Monte Carlo standard
 error of 0.69 percentage points if all are usable. The primary test is
 the two-sided one-degree-of-freedom Wald test of D=0 using the joint
@@ -91,16 +89,14 @@ are 1 and 1. Null slopes are (0.175, -0.175, 0.15, -0.10) and
 and 2.5. NB2 has intercept 0 and quadratic dispersion 2. The null slopes
 are (0.3, -0.3, 0.3, -0.3) and their negatives. Apply the same signed
 local displacement to all three designs. The new data streams do not
-reuse production or pilot replicates.
+reuse previous replicates.
 
-## Secondary variable-selection experiment
+## Lasso paths for the paired selection study
 
-This study is separate from the hypothesis tests. Fix each family pair
-and estimate two intercepts and 19 slopes per component at n=500 and
-1,000, with 300 paired datasets per cell. Use the original sparse
-generator, not the null-centred alternative design. Predictors 1 to 4
-enter only component 1 and predictors 5 to 8 only component 2. The nonzero
-slopes are the original dense slope vectors of the corresponding family
+The [paired study](SELECTION_STUDY.md) specifies sample sizes, support
+patterns, model comparisons and timing. For the original design, predictors
+1 to 4 enter only component 1 and predictors 5 to 8 only component 2.
+The nonzero slopes are the dense slope vectors of the corresponding family
 in `prepare_revision_inputs.synthetic`. All 30 other slope coordinates are
 zero. Predictors have the same autoregressive correlation as above.
 
@@ -120,29 +116,14 @@ g[k,j] for its summed observed slope score. For each scheme set
 lambda_ref=max |g[k,j]|/w[k,j]. This is the zero-slope first-order
 threshold at that fit, not a global maximum penalty for a mixture.
 Use fractions 1/256, 1/128, 1/64, 1/32, 1/16, 1/8, 1/4, 1/2,
-3/4, 1, 1.5 and 2. This replaces the fixed absolute grid; the
-previous maximum of 20 is not used. Include the full and intercept-only
+3/4, 1, 1.5 and 2. Include the full and intercept-only
 models explicitly, even when the penalised path does not reach them.
-Report how often the last fitted support is nonempty or the selected
-nontrivial support occurs only at the largest penalty. Do not adjust
-the grid after inspecting recovery rates.
 
 Trace the path in both directions from the full and intercept-only
 fits. At each fraction take the larger certified penalised objective.
 Use a 1e-5 slope threshold. Refit each distinct mask without a penalty,
-sharing an identical mask's likelihood across the two methods, but not
-adding masks to a method that did not propose them. Compare the best
-feasible warm initialisation with two cold assignments or the original
-full/empty fit. Require a certified refit no worse than its feasible
-baseline within 1e-6. Rank by -2 log likelihood + df log n, counting
-all free intercepts, selected slopes, nuisance parameters and one mixing
-parameter. This is a ranking criterion, not a general consistency claim.
-
-Report complete paths, failures, boundary warnings, empty components,
-exact recovery, component-specific support size, sensitivity and mean
-false discovery proportion. A method is complete only if every
-fraction has a converged candidate and every distinct proposed mask
-has an eligible refit. Use both complete-case and planned denominators
-for exact recovery, and paired comparisons on jointly complete cases.
-Exclude intercepts from every support metric. Do not report the
-fixed-model Wald or LR tests on the selected models.
+pooling the masks from both paths. Compare the best feasible warm
+initialisation with two cold assignments or the original full/empty
+fit. Require a certified refit no worse than its feasible baseline
+within 1e-6. Rank the pooled fits using the criteria in the paired
+study protocol.

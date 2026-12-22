@@ -4,10 +4,10 @@ import numpy as np
 from scipy.special import expit
 
 from experiments.revision.inference_study.bootstrap_lr import (
-    C, NULL, QMAX, QMIN, experiment, generate, initial, library_params, objective,
+    ANCHOR, C, NULL, QMAX, QMIN, experiment, generate, initial, library_params, objective,
     rank_bounds, simulate, vectorized_louis,
 )
-from experiments.revision.inference_study.bootstrap_pilot import B, check_record
+from experiments.revision.inference_study.bootstrap_validation import B, check_record
 from experiments.revision.inference_study.bootstrap_report import summarise
 
 
@@ -57,11 +57,13 @@ class JointBootstrap(unittest.TestCase):
         self.assertGreaterEqual(r["lr"], 0)
 
     def test_ties_and_missing_draws(self):
-        draws = [dict(lr=0.)]*(B-5) + [dict(lr=1.)]*4 + [dict(error="solver")]
-        self.assertEqual(rank_bounds(1., draws), [.05, .06])
-        self.assertEqual(rank_bounds(2., draws), [.01, .02])
-        self.assertEqual(rank_bounds(0., draws), [.99, 1.])
-        entry = dict(task={}, manifest="test", result=dict(lr=1., draws=draws, p_bounds=[.05, .06]))
+        draws = [dict(lr=0.)]*(B-25) + [dict(lr=1.)]*24 + [dict(error="solver")]
+        self.assertEqual(rank_bounds(1., draws), [.05, .052])
+        self.assertEqual(rank_bounds(2., draws), [.002, .004])
+        self.assertEqual(rank_bounds(0., draws), [.998, 1.])
+        result = dict(lr=1., draws=draws, p_bounds=[.05, .052],
+                      restricted=dict(ll=-1., theta=ANCHOR.tolist()), unrestricted=dict(ll=-.5))
+        entry = dict(task={}, manifest="test", result=result)
         check_record(entry, {}, "test")
         with self.assertRaises(ValueError):
             check_record(entry, {}, "changed")

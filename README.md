@@ -22,6 +22,7 @@ python3.12 -m venv .venv
 python -m pip install -r requirements.txt
 export PYTHONPATH=.:src
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -m unittest discover -s tests
 python reproduction/build_exhibits.py
 ```
@@ -67,6 +68,8 @@ your own environment. The commands below require no scheduler.
 | Joint, Poisson and NB2 | pair_study | records poisson_nb2 | 0-149 | 9,000 |
 | Paired support search | selection_study | records | 0-249 | 7,500 |
 
+Start with an empty records directory. The manifest includes source hashes:
+resume a partial run only with the same code and environment that created it.
 Freeze once, run each index once, then report. For example, the following
 commands freeze the scalar study and execute only its first shard:
 

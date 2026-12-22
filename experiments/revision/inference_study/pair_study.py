@@ -1,7 +1,6 @@
 """Freeze, checkpoint and verify the two independent Phase 2 arrays."""
 import argparse
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor
 import fcntl
 import hashlib
 import json
@@ -16,7 +15,7 @@ from experiments.revision.inference_study.bootstrap_report import paired, decisi
 from experiments.revision.inference_study.joint_profile import CRITICAL
 from experiments.revision.inference_study.pair_bootstrap import TARGET, experiment
 from experiments.revision.inference_study.report import rate
-from experiments.revision.inference_study.run import HERE, manifest
+from experiments.revision.inference_study.run import HERE, source_manifest
 from experiments.revision.prepare_revision_inputs import encoded, seed_for, write_once
 
 
@@ -43,24 +42,26 @@ def samples(name, pilot):
     return rows
 
 
-def plan(name, pilot):
-    base = manifest("focus", False)
+def plan(name):
+    base = source_manifest()
     sources = base["sources"]
-    for file in ("bootstrap_lr.py", "bootstrap_report.py", "bootstrap_pilot.py",
-                 "report.py", "joint_profile.py", "diagnose_joint.py", "pair_bootstrap.py",
+    for file in ("bootstrap_lr.py", "bootstrap_report.py",
+                 "report.py", "joint_profile.py", "pair_bootstrap.py",
                  "pair_study.py", "pair_study.sbatch", "PAIR_BOOTSTRAP.md", "PROTOCOL.md"):
         path = HERE/file
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
-    rows = samples(name, pilot)
-    if len({r[k] for r in rows for k in ("seed", "boot_seed")}) != 2*len(rows):
+    rows = samples(name, False)
+    streams = {r[k] for r in rows for k in ("seed", "boot_seed")}
+    reserved = {r[k] for r in samples(name, True) for k in ("seed", "boot_seed")}
+    if len(streams) != 2*len(rows) or streams & reserved:
         raise ValueError("Repeated random stream")
-    return dict(version=VERSION, dgm=name, pilot=pilot, runtime=base["runtime"], sources=sources,
-                tasks=rows, shards=6 if pilot else SHARDS, draws=99 if pilot else 499)
+    return dict(version=VERSION, dgm=name, pilot=False, runtime=base["runtime"], sources=sources,
+                tasks=rows, shards=SHARDS, draws=499)
 
 
-def verify(root, name, pilot, local=False):
+def verify(root, name, local=False):
     raw = (root/"manifest.json").read_bytes()
-    expected = plan(name, pilot)
+    expected = plan(name)
     if local:
         version = json.loads(raw)["runtime"]["python"]
         if version.split(".")[:2] == expected["runtime"]["python"].split(".")[:2]:
@@ -174,28 +175,21 @@ def report(root, frozen, digest):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("freeze", "run", "report", "pilot"))
+    p.add_argument("action", choices=("freeze", "run", "report"))
     p.add_argument("directory", type=Path)
     p.add_argument("name", choices=TARGET)
     p.add_argument("--index", type=int)
-    p.add_argument("--workers", type=int, default=3, help="Local pilot only")
     p.add_argument("--local", action="store_true", help="Allow local report on a different Python patch")
     args = p.parse_args()
-    pilot = args.action == "pilot"
-    dest = args.directory/(args.name+("-pilot" if pilot else ""))
-    if args.action == "freeze" or pilot:
-        write_once(dest/"manifest.json", encoded(plan(args.name, pilot)))
-    frozen, digest = verify(dest, args.name, pilot, local=args.action == "report" and args.local)
+    dest = args.directory/args.name
+    if args.action == "freeze":
+        write_once(dest/"manifest.json", encoded(plan(args.name)))
+    frozen, digest = verify(dest, args.name, local=args.action == "report" and args.local)
     if args.action == "freeze":
         print(args.name, digest, frozen["shards"], len(frozen["tasks"]))
     elif args.action == "run":
         worker(dest, frozen, digest, args.index)
     else:
-        if pilot:
-            with ProcessPoolExecutor(args.workers) as pool:
-                jobs = [pool.submit(worker, dest, frozen, digest, i) for i in range(frozen["shards"])]
-                for job in jobs:
-                    job.result()
         result = report(dest, frozen, digest)
         write_once(dest.parent/(dest.name+"-summary.json"), encoded(result))
         print(result["records"], result["records_sha256"])

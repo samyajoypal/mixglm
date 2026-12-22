@@ -1,18 +1,11 @@
-"""Verify pilot checkpoints, then report paired effects and failure denominators."""
-import argparse
-from collections import Counter, defaultdict
-import json
-from pathlib import Path
+"""Verify profile rankings and report paired effects and failure denominators."""
+from collections import Counter
 
 import numpy as np
 
-from experiments.revision.inference_study import pilot_baseline as base
-from experiments.revision.inference_study import profile_validation as val
 from experiments.revision.inference_study.profile_search import RULES, costs, choose, mask_key
 from experiments.revision.inference_study.report import comparison
-from experiments.revision.inference_study.run import HERE, tasks
 from experiments.revision.inference_study.selection import metrics
-from experiments.revision.prepare_revision_inputs import encoded, sha256, write_once
 
 
 def verify(result, task, design):
@@ -85,48 +78,3 @@ def summarise(rows, scores):
                 transfers=sum(len(r["transfers"]) for r in included),
                 failed_transfers=sum(t["ll"] is None for r in included for t in r["transfers"]),
                 elapsed=sum(r.get("seconds", 0.)+r.get("full_seconds", 0.) for r in rows))
-
-
-def report(root, group):
-    design = json.loads(base.DESIGN.read_bytes())["design"]
-    directory = root/group
-    if group == "validation" and (root/"validation_checked").is_dir():
-        directory = root/"validation_checked"
-    raw = (directory/"manifest.json").read_bytes()
-    cfg = json.loads(raw)
-    expected = (val.plan()["tasks"] if group == "validation" else
-                list(base.tasks()) if group == "pilot" else tasks("selection"))
-    if cfg["tasks"] != expected or len(list(directory.glob("*-r*.json"))) != len(expected):
-        raise ValueError("Task roster or record count mismatch")
-    legacy = False
-    for name, fingerprint in cfg["sources"].items():
-        path = Path(name) if "/" in name else HERE/name
-        if (name == "profile_pilot.py" and fingerprint ==
-                "5cad077743f667616867be0827931c20f8ddef54275207ad5a4a549cec6d6e56"):
-            legacy = True
-            continue
-        if sha256(path.read_bytes()) != fingerprint:
-            raise ValueError(path)
-    digest = sha256(raw)
-    grouped = defaultdict(list)
-    for t in expected:
-        row = json.loads((directory/(t["id"]+".json")).read_bytes())
-        if row["task"] != t or row["manifest"] != digest:
-            raise ValueError(t)
-        r = row["result"]
-        if legacy and "ll" in r.get("trial", {}):
-            full = "1"*len(r["truth"])
-            if r["trial"]["ll"][full] != r["trial"]["initial_ll"][full]:
-                raise ValueError("Full fit changed in legacy verification")
-        grouped[t.get("scenario", "original"), t["dgm"], t["n"]].append((r, verify(r, t, design)))
-    return [dict(scenario=sc, dgm=name, n=n, **summarise(*zip(*data)))
-            for (sc, name, n), data in sorted(grouped.items())]
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    results = {group: report(args.root, group) for group in ("archive", "pilot", "validation")}
-    write_once(args.output, encoded(results))

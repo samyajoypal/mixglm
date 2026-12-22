@@ -1,16 +1,8 @@
-"""Verify the frozen bootstrap pilot and compare decisions on common samples."""
-import argparse
-from collections import Counter, defaultdict
-import hashlib
-import json
-from pathlib import Path
+"""Paired bootstrap decisions and failure denominators for the joint tests."""
+from collections import Counter
 
-import numpy as np
-
-from experiments.revision.inference_study.bootstrap_pilot import check_record, verify
-from experiments.revision.inference_study.joint_profile import C, CRITICAL, NULL
+from experiments.revision.inference_study.joint_profile import CRITICAL
 from experiments.revision.inference_study.report import comparison, rate
-from experiments.revision.prepare_revision_inputs import encoded
 
 
 def endpoint(fit):
@@ -60,43 +52,3 @@ def summarise(rows):
                 boundary=paired([r for r in valid if endpoint(r)]),
                 reversed=paired([r for r in valid if r["reversed"]]),
                 draws_failed_per_parent=dict(Counter(bad)))
-
-
-def report(root):
-    frozen, digest = verify(root, local=True)
-    groups = defaultdict(list)
-    times = []
-    checksum = hashlib.sha256()
-    if len(list(root.glob("part-*/*.json"))) != len(frozen["tasks"]):
-        raise ValueError("Unexpected checkpoint count")
-    for i, task in enumerate(frozen["tasks"]):
-        path = root/f"part-{i%frozen['shards']:03d}"/(task["id"]+".json")
-        raw = path.read_bytes()
-        checksum.update(raw)
-        row = json.loads(raw)
-        check_record(row, task, digest)
-        r = row["result"]
-        if "lr" in r:
-            gap = r["unrestricted"]["ll"] - r["restricted"]["ll"]
-            if gap < -1e-6 or abs(r["lr"]-2*max(0., gap)) > 1e-9:
-                raise ValueError("Nesting error")
-            if max(abs(C @ r["restricted"]["theta"]-NULL)) > 1e-9:
-                raise ValueError("Incorrect joint null")
-        groups[task["n"], task["h"]].append(r)
-        times.append(row["seconds"])
-    cells = [dict(n=n, h=h, **summarise(rows)) for (n, h), rows in sorted(groups.items())]
-    return dict(manifest=digest, records_sha256=checksum.hexdigest(), runtime=frozen["runtime"],
-                records=len(times), total_seconds=sum(times), median_seconds=float(np.median(times)),
-                draws=frozen["draws"], cells=cells)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    summary = report(args.root)
-    args.output.write_bytes(encoded(summary))
-    for cell in summary["cells"]:
-        print(cell["n"], cell["h"], cell["bootstrap"]["count"], cell["bootstrap"]["n"],
-              cell["paired"]["lr"]["count"], cell["inner"]["failed"])

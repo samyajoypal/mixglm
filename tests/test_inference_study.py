@@ -13,8 +13,7 @@ from experiments.revision.prepare_revision_inputs import encoded
 class InferenceStudy(unittest.TestCase):
     def test_plans_have_disjoint_seeds_and_paired_budget_prefixes(self):
         used = set()
-        for g, count, audit in (("focus", 9000, 450), ("extension", 18000, 900),
-                                ("selection", 1800, 0)):
+        for g, count, audit in (("focus", 9000, 450), ("extension", 18000, 900)):
             main = run.tasks(g)
             self.assertEqual(len(main), count)
             self.assertEqual(sum(r["audit"] for r in main), audit)
@@ -86,19 +85,22 @@ class InferenceStudy(unittest.TestCase):
 
     def test_checkpoint_reuse_and_mismatch(self):
         with tempfile.TemporaryDirectory() as d:
-            dest = Path(d)/"focus-pilot"
+            dest = Path(d)/"focus"
             dest.mkdir()
-            plan = run.manifest("focus", True)
+            plan = run.manifest("focus")
+            plan.update(tasks=plan["tasks"][:3], shards=1)
             (dest/"manifest.json").write_bytes(encoded(plan))
-            with patch.object(run, "fixed", return_value={"primary": {"issues": ["boundary"]}}) as fit:
+            with (patch.object(run, "manifest", return_value=plan),
+                  patch.object(report, "manifest", return_value=plan),
+                  patch.object(run, "fixed", return_value={"primary": {"issues": ["boundary"]}}) as fit):
                 with patch("builtins.print"):
-                    run.process(dest, "focus", True, 0)
-                    run.process(dest, "focus", True, 0)
+                    run.process(dest, "focus", 0)
+                    run.process(dest, "focus", 0)
                 self.assertEqual(fit.call_count, len(plan["tasks"]))
-                self.assertEqual(report.report(Path(d), "focus", True)["records"], len(plan["tasks"]))
+                self.assertEqual(report.report(Path(d), "focus")["records"], len(plan["tasks"]))
                 file = next(dest.glob("part*/*.json"))
                 r = json.loads(file.read_text())
                 r["manifest"] = "wrong"
                 file.write_bytes(encoded(r))
                 with self.assertRaises(ValueError):
-                    run.process(dest, "focus", True, 0)
+                    run.process(dest, "focus", 0)

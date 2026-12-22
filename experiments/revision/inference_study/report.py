@@ -69,37 +69,10 @@ def summarise_tests(results, n, h):
                 lr_additional_issues=dict(Counter(r["lr_issue"] for r in fits if "lr_issue" in r)))
 
 
-def summarise_selection(results):
-    metrics = ("exact", "sensitivity", "fdp", "tp", "fp", "empty_component")
-    schemes = {}
-    paired = []
-    for name in ("ordinary", "scaled"):
-        paths = [(r, r["schemes"][name]) for r in results if "schemes" in r]
-        complete = [(r, s) for r, s in paths if s["complete"]]
-        winners = [r["refits"][s["winner"]] for r, s in complete]
-        schemes[name] = dict(complete=len(complete), available_paths=len(paths),
-            upper_not_empty=sum(not s["end_empty"] for _, s in paths),
-            upper_only=sum(s["upper_only"] for _, s in complete),
-            near_bound=sum(f["near_bound"] for f in winners),
-            intercept_only=sum(s["winner"] == r["intercept_only"] for r, s in complete),
-            full=sum(s["winner"] == r["full"] for r, s in complete),
-            exact_over_planned=sum(f["metrics"]["exact"] for f in winners)/len(results),
-            component_active=[mean([w["metrics"]["active"][k] for w in winners]) for k in (0, 1)],
-            metrics={m: comparison([w["metrics"][m] for w in winners]) for m in metrics})
-    for r in results:
-        if "schemes" in r and all(s["complete"] for s in r["schemes"].values()):
-            paired.append([r["refits"][r["schemes"][m]["winner"]]["metrics"]
-                           for m in ("ordinary", "scaled")])
-    return dict(planned=len(results), schemes=schemes,
-                issues=dict(Counter(r["issue"] for r in results if "issue" in r)),
-                paired_scaled_minus_ordinary={
-                    m: comparison([float(s[m])-float(o[m]) for o, s in paired]) for m in metrics})
-
-
-def report(root, group, pilot=False):
-    dest = root / (group + ("-pilot" if pilot else ""))
+def report(root, group):
+    dest = root / group
     frozen = (dest/"manifest.json").read_bytes()
-    plan = manifest(group, pilot)
+    plan = manifest(group)
     if frozen != encoded(plan):
         raise ValueError("Source, plan or runtime differs from frozen run")
     digest = hashlib.sha256(frozen).hexdigest()
@@ -121,10 +94,9 @@ def report(root, group, pilot=False):
             grouped[task["dgm"], task["n"], task["h"]].append(row["result"])
     cells = []
     for (dgm, n, h), records in sorted(grouped.items()):
-        summary = (summarise_selection(records) if group == "selection"
-                   else summarise_tests(records, n, h))
+        summary = summarise_tests(records, n, h)
         cells.append(dict(dgm=dgm, n=n, h=h, **summary))
-    return dict(group=group, pilot=pilot, digest=digest, records=len(times),
+    return dict(group=group, pilot=False, digest=digest, records=len(times),
                 total_worker_seconds=sum(times), median_seconds=float(np.median(times)), cells=cells)
 
 
@@ -133,8 +105,7 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("group", choices=GROUPS)
     p.add_argument("output", type=Path)
-    p.add_argument("--pilot", action="store_true")
     a = p.parse_args()
-    result = report(a.root, a.group, a.pilot)
+    result = report(a.root, a.group)
     a.output.write_bytes(encoded(result))
     print(result["group"], result["records"], result["digest"])

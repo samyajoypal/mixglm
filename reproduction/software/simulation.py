@@ -24,15 +24,15 @@ def dataset(name, seed, n):
     return f.generate(name, n, 0, seed)
 
 
-def prepare(base, pilot):
+def prepare(base):
     rows = []
-    for i in range(2 if pilot else 50):
+    for i in range(50):
         for j, name in enumerate(f.NAMES):
             label = f"{name}-{i:03d}"
-            key = "mixglm-software-pilot" if pilot else "mixglm-software-1"
+            key = "mixglm-software-1"
             task = dict(name=name, seed=seed_for(key, label, "train"),
                         test_seed=seed_for(key, label, "test"),
-                        r_seed=(50001 if pilot else 60001)+i*3+j, script=sha256(R.read_bytes()))
+                        r_seed=60001+i*3+j, script=sha256(R.read_bytes()))
             x, y, *_ = dataset(name, task["seed"], N)
             folder = base / label
             write_once(folder/"task.json", encoded(task))
@@ -149,15 +149,14 @@ def summarise(rows):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--pilot",action="store_true")
     p.add_argument("--workers",type=int,default=5)
     args = p.parse_args()
-    base = Path("scratch/software_pairs") / ("pilot" if args.pilot else "study")
+    base = Path("scratch/software_pairs/study")
     os.umask(0o077)
     for var in ["OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"]:
         os.environ[var] = "1"
     with threadpool_limits(1), ProcessPoolExecutor(max_workers=args.workers) as pool:
-        folders = prepare(base,args.pilot)
+        folders = prepare(base)
         todo = [folder for folder in folders if not (folder/"R.json").exists()]
         list(pool.map(r_batch, [todo[j::args.workers] for j in range(args.workers)]))
         rows = list(pool.map(compare,folders))

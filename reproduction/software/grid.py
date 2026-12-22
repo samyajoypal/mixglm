@@ -125,14 +125,12 @@ def batch(labels):
 if __name__=="__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pilot",action="store_true")
     parser.add_argument("--workers",type=int,default=10)
     args = parser.parse_args()
-    plan = [(i,j,args.pilot) for j in range(1 if args.pilot else 10)
-            for i,_ in enumerate(cells()) if not args.pilot or i in (0,15,20,36,40,58)]
+    plan = [(i,j,False) for j in range(10) for i,_ in enumerate(cells())]
     np.random.default_rng(12801).shuffle(plan)
     with ProcessPoolExecutor(args.workers) as pool:
         list(pool.map(batch,[plan[i:i+7] for i in range(0,len(plan),7)]))
-    rows = [json.loads((ROOT/("pilot" if p else "study")/f"{i:02d}-{j:02d}"/"result.json").read_bytes())
-            for i,j,p in sorted(plan)]
-    write_once(ROOT/("pilot" if args.pilot else "study")/"summary.json",encoded(rows))
+    rows = [json.loads((ROOT/"study"/f"{i:02d}-{j:02d}"/"result.json").read_bytes())
+            for i,j,_ in sorted(plan)]
+    write_once(ROOT/"study"/"summary.json",encoded(rows))

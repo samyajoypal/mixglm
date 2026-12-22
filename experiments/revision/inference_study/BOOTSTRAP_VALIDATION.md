@@ -1,10 +1,8 @@
 # Independent validation of the joint Gaussian and Student t tests
 
-The [fixed design](PROTOCOL.md) and [bootstrap fitting rules](BOOTSTRAP.md)
-define the generator and estimator. This validation changes only the
-sample sizes, replication counts, random streams and number of bootstrap
-draws relative to the bootstrap pilot. The pilot is not pooled with the
-validation. No pilot estimates initialise the fits.
+The [fixed design](PROTOCOL.md) specifies the distributions, regressors,
+weights and slope displacement. The data and bootstrap random streams
+are independent of the scalar study and the preliminary samples.
 
 At each of n = 200, 500 and 1,000 generate 1,000 samples at h = 0 and
 500 at each of h = -8, -4, 4 and 8. The joint null fixes the first two
@@ -12,6 +10,34 @@ Gaussian minus Student t slope differences at (1.45, -1.45). Both
 generating differences shift by h/(2 sqrt(n)); the tested vector remains
 fixed. The two families and covariates are prespecified. Neither variable
 selection nor a penalty enters estimation.
+
+## Fitting rules
+
+Compute the restricted and unrestricted maxima on each original sample
+and on every bootstrap draw by the same deterministic search. Split pooled
+regression residuals according to their product with the specified slope
+contrast in the design. Project the resulting two regressions and their
+reverse onto the null, with equal initial weights, unit scales and eight
+degrees of freedom. Optimise both, retain the higher restricted likelihood,
+and include this solution as a feasible unrestricted start. Also try its
+reverse with eight degrees of freedom and the original residual split.
+No fit uses the true orientation, the parent estimates as starting values
+or the latent labels.
+
+Use the original numerical bounds, optimising q=2/nu instead of log(nu-2).
+Check nested likelihoods to 1e-6 and cross-check each optimum against
+analytical Louis likelihood and curvature. Require a projected per-case
+score at most 1e-6, the mixing-weight check, positive tangent information
+with condition number at most 1e12, and a squared information-scaled
+score at most 1e-4. Reject collapsed scales and small or active weights.
+The LR itself does not invert a full covariance. Retain a constrained
+degrees-of-freedom endpoint for the bounded LR only if it passes the
+one-sided gradient check and free-face checks. Flag these fits explicitly.
+Do not treat them as regular interior fits or compute a Wald test at
+an unrestricted boundary. A stationary point is not proof of global
+optimality.
+
+## Decisions
 
 For each available pair of original fits, simulate 499 independent
 response vectors from the fitted joint null, conditional on X. Refit

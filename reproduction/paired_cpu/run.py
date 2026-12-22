@@ -114,14 +114,10 @@ def measure(worker, folder, cpu):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--pilot",action="store_true")
-    parser.add_argument("--without-count",action="store_true",help="local smoke test only")
     opt = parser.parse_args()
-    if opt.without_count and not opt.pilot:
-        parser.error("flexCountReg is mandatory for the full study")
     os.umask(0o077)
     os.environ["WITH_FLEX"] = "1"
-    os.environ["WITH_FCR"] = "0" if opt.without_count else "1"
+    os.environ["WITH_FCR"] = "1"
     g.ROOT = opt.output
     g.ROOT.mkdir(parents=True,exist_ok=False)
     machine = pin()
@@ -134,26 +130,25 @@ def main():
                            str(g.ROOT/"R.json")],text=True,stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE) as worker:
         try:
-            # Warm each applicable optimiser; never pool pilot timings.
-            pilots = [measure(worker,g.prepare(i,0,True),cpu) for i in (47,7,27)]
-            for row in pilots:
+            # These three warm-up fits are excluded from the timed comparisons.
+            warmups = [measure(worker,g.prepare(i,0,True),cpu) for i in (47,7,27)]
+            for row in warmups:
                 print(row,flush=True)
                 required = (*report.PROGRAMS,"flex")
                 if row["name"]=="poisson_nb2" and os.environ["WITH_FCR"]=="1":
                     required += ("count",)
                 for key in required:
                     if "cpu" not in row.get(key,{}):
-                        raise RuntimeError(f"Pilot failed: {key}: {row}")
+                        raise RuntimeError(f"Warm-up failed: {key}: {row}")
             r = report.read(g.ROOT/"R.json")
             if r["cpu"]!=str(cpu) or r["node"]!=machine["node"]:
                 raise RuntimeError("Host or CPU mismatch")
-            if not opt.pilot:
-                for task in plan:
-                    folder = g.prepare(*task)
-                    row = measure(worker,folder,cpu)
-                    g.write_once(folder/"result.json",g.encoded(row))
-                    rows.append(row)
-                    print("Finished",len(rows),row["id"],flush=True)
+            for task in plan:
+                folder = g.prepare(*task)
+                row = measure(worker,folder,cpu)
+                g.write_once(folder/"result.json",g.encoded(row))
+                rows.append(row)
+                print("Finished",len(rows),row["id"],flush=True)
         finally:
             worker.stdin.close()
     if worker.returncode:

@@ -6,13 +6,16 @@ import numpy as np
 from experiments.revision.inference_study import selection as sel
 from experiments.revision.inference_study.balanced_design import sample
 from experiments.revision.inference_study.fixed import fit_starts, PRIMARY
-from experiments.revision.inference_study.pilot_baseline import state
 from experiments.revision.inference_study.profile_search import choose, costs, mask_key, RULES, search
 from experiments.revision.inference_study.support_search import augment
 from mixglm.em.responsibilities import compute_responsibilities
 
 
 NUMERICAL = (FloatingPointError, OverflowError, np.linalg.LinAlgError, RuntimeError)
+
+
+def state(fit):
+    return dict(pi=fit.pi.tolist(), betas=np.asarray(fit.betas).tolist(), extras=fit.extras)
 
 
 def clock():

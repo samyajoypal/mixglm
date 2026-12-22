@@ -3,19 +3,16 @@
 set -euo pipefail
 umask 077
 export PYTHONPATH=.:src OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
-group="${1:?focus, extension or selection}"
+group="${1:?focus or extension}"
 action="${2:-prepare}"
 case "$group" in
-    focus|extension|selection) ;;
+    focus|extension) ;;
     *) exit 2 ;;
 esac
 mkdir -p logs
 runner=(venv/bin/python -B -m experiments.revision.inference_study.run)
 worker=experiments/revision/inference_study/worker.sbatch
 case "$action" in
-    pilot)
-        "${runner[@]}" freeze records "$group" --pilot
-        sbatch --job-name="mg-$group-pilot" "$worker" "$group" --pilot ;;
     prepare) "${runner[@]}" freeze records "$group" ;;
     submit)
         "${runner[@]}" freeze records "$group"

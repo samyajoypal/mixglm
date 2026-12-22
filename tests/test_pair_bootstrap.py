@@ -9,8 +9,7 @@ from scipy.special import expit
 from scipy.stats import gamma, lognorm, nbinom, poisson
 
 from experiments.revision.inference_study import pair_study as study
-from experiments.revision.inference_study.bootstrap_pilot import plan as pilot_plan
-from experiments.revision.inference_study.bootstrap_validation import plan as validation_plan
+from experiments.revision.inference_study.bootstrap_validation import plan as validation_plan, reserved_seeds
 from experiments.revision.inference_study.fixed import generate
 from experiments.revision.inference_study.pair_bootstrap import Pair, TARGET, experiment
 from experiments.revision.inference_study.run import GROUPS, tasks
@@ -94,28 +93,27 @@ class PairBootstrap(unittest.TestCase):
 
     def test_seeds_disjoint_and_balanced(self):
         seen = {t["seed"] for g in GROUPS for pilot in (True, False) for t in tasks(g, pilot)}
-        for data in (pilot_plan(), validation_plan()):
-            seen.update(t[k] for t in data["tasks"] for k in ("seed", "boot_seed"))
+        seen.update(reserved_seeds())
+        seen.update(t[k] for t in validation_plan()["tasks"] for k in ("seed", "boot_seed"))
         for name in TARGET:
-            for pilot in (True, False):
-                plan = study.plan(name, pilot)
-                rows = plan["tasks"]
-                self.assertEqual(len(rows), 90 if pilot else 9000)
-                self.assertEqual(plan["draws"], 99 if pilot else 499)
-                self.assertEqual(len({t["id"] for t in rows}), len(rows))
-                for t in rows:
-                    for k in ("seed", "boot_seed"):
-                        self.assertNotIn(t[k], seen)
-                        seen.add(t[k])
-                for i in range(plan["shards"]):
-                    part = rows[i::plan["shards"]]
-                    self.assertEqual(study.Counter(r["n"] for r in part),
-                                     {n: 5 if pilot else 20 for n in (200, 500, 1000)})
+            plan = study.plan(name)
+            rows = plan["tasks"]
+            self.assertEqual(len(rows), 9000)
+            self.assertEqual(plan["draws"], 499)
+            self.assertEqual(len({t["id"] for t in rows}), len(rows))
+            for t in study.samples(name, True) + rows:
+                for k in ("seed", "boot_seed"):
+                    self.assertNotIn(t[k], seen)
+                    seen.add(t[k])
+            for i in range(plan["shards"]):
+                part = rows[i::plan["shards"]]
+                self.assertEqual(study.Counter(r["n"] for r in part),
+                                 {n: 20 for n in (200, 500, 1000)})
 
     def test_end_to_end_and_restart(self):
         for name in TARGET:
             t = dict(id="test", dgm=name, n=200, h=4, seed=424512, boot_seed=64431)
-            frozen = dict(tasks=[t], draws=3, shards=1, dgm=name, pilot=True, runtime={})
+            frozen = dict(tasks=[t], draws=3, shards=1, dgm=name, pilot=False, runtime={})
             with TemporaryDirectory() as tmp, patch("builtins.print"):
                 root = Path(tmp)
                 with self.assertRaises(ValueError):
