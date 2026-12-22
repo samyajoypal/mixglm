@@ -73,8 +73,12 @@ scratch/uci/
 /REVISION_ROADMAP*.md
 /SIMULATION_*.md
 /experiments/paper_figures/
-/experiments/real_data/*
-!/experiments/real_data/screen_real_data.py
+/experiments/real_data/
+/experiments/revision/local_pilots/
+/experiments/revision/application_inspired_design.py
+/experiments/revision/diagnose_design_sidecar_*.py
+/experiments/revision/prepare_calibrated_rand.py
+/experiments/revision/prepare_canonical_rand.py
 /experiments/simulations/*
 !/experiments/simulations/validate_louis_derivatives.py
 /records/

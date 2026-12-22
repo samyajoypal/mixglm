@@ -1,9 +1,8 @@
 from pathlib import Path
-import json
 
 import numpy as np
 
-from experiments.revision.application_inspired_design import population
+from experiments.revision.applications.rand_data import SOURCE, DIGEST, population
 
 
 WORK = Path("scratch/rand_matched_20261218")
@@ -11,9 +10,7 @@ HERE = WORK
 
 
 def inputs():
-    manifest = json.loads(Path("reproducibility/20261117/records/production/manifest.json").read_text())
-    X, y, _, meta = population("scratch/revision_raw_20261026/randhealth.csv",
-                               manifest["sources"]["rand"]["sha256"])
+    X, y, _, meta = population(SOURCE, DIGEST)
     assert len(y) == 5912 and meta["missing_counts"] == [0, 0, 0, 4]
     return X, y, meta
 

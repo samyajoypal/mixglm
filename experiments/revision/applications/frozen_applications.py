@@ -1,5 +1,4 @@
-"""Freeze the pilot choices and run the five-way grouped RAND comparison."""
-import argparse
+"""Record model specifications and data partitions for RAND and NHANES."""
 from itertools import combinations_with_replacement
 import json
 from pathlib import Path
@@ -7,8 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from experiments.revision.local_pilots import continuous as c, wide, report
-from experiments.revision.local_pilots.common import encoded, seed_for, sha256, write_once
+from experiments.revision.applications import continuous as c, rand_data as baseline, report
+from mixglm.utils.standardize import Standardizer
+from experiments.revision.applications.common import encoded, seed_for, sha256, write_once
 
 HERE = Path(__file__).parent
 VERSION = "applications-frozen-1"
@@ -20,18 +20,15 @@ def library(names):
     return [t for k in (1, 2) for t in combinations_with_replacement(names, k)]
 
 
-def rand_task(root):
-    return next(t for t in wide.jobs(root) if t["dataset"] == "rand"
-                and t["spec"]["experiment"] == "fullfit" and tuple(t["families"]) == PAIRS["rand"])
+# The same seed was used for every full-sample RAND fit.
+RAND_SEED = 17316822673447726473
 
 
 def rand_data(root, fold):
     if fold not in range(6):
         raise ValueError(fold)
-    spec = rand_task(root)["spec"]
-    a, _ = wide.empirical(spec)
-    raw = pd.read_csv(spec["raw_path"]).iloc[a["row_indices_train"]].reset_index(drop=True)
-    y = a["y_train"]
+    _, y, rows, _ = baseline.population(baseline.SOURCE, baseline.DIGEST)
+    raw = pd.read_csv(baseline.SOURCE).iloc[rows].reset_index(drop=True)
     np.testing.assert_array_equal(raw.notmdvis, y)
     if len(raw) != 5912 or not raw.zper.is_unique:
         raise ValueError("RAND participant inventory changed")
@@ -43,14 +40,12 @@ def rand_data(root, fold):
     train, test = np.flatnonzero(assignment != fold), np.flatnonzero(assignment == fold)
     if np.intersect1d(cells[train], cells[test]).size:
         raise ValueError("Overlapping proxy cells")
-    fields = list(dict.fromkeys(col.split("=")[0] for col in wide.RAND))
+    fields = list(dict.fromkeys(col.split("=")[0] for col in baseline.COLUMNS))
     x, xt, cols, _ = c.app.prep.train_encode(raw[fields], train, test, ("site",))
-    names = ["Intercept", *wide.RAND]
+    names = ["Intercept", *baseline.COLUMNS]
     ids = [list(cols).index(name) for name in names]
     x, xt = x[:, ids], xt[:, ids]
-    if fold == 5:
-        np.testing.assert_array_equal(x, wide.rand(spec)[0])
-    scaler = wide.Standardizer().fit(x)
+    scaler = Standardizer().fit(x)
     x = scaler.transform(x)
     if np.linalg.matrix_rank(x) != len(names):
         raise ValueError("Rank-deficient RAND design")
@@ -76,7 +71,7 @@ def survey(root):
     return z[~dev], y[~dev], groups[~dev], scaler, meta["columns"], fold
 
 
-def pilot_paths(root):
+def development_paths(root):
     for suffix in ("", "_expanded", "_starts", "_expanded_starts"):
         directory = root/(c.SCREEN+suffix)
         for t, r in report.records(directory):
@@ -91,34 +86,34 @@ def pilot_paths(root):
 
 def rand_jobs(root):
     for f in (5, 0, 1, 2, 3, 4):
-        seed = rand_task(root)["seed"] if f == 5 else seed_for(VERSION, "rand", f)
+        seed = RAND_SEED if f == 5 else seed_for(VERSION, "rand", f)
         for pair in library(PAIRS["rand"]):
             yield dict(id=f"rand-{f}-"+"-".join(pair), root=str(root), fold=f, seed=seed,
                        families=list(pair), starts=32)
 
 
 def freeze(root):
-    pilot = dict(pilot_paths(root))
-    if set(pilot) != set(library(c.EXPANDED)):
+    development = dict(development_paths(root))
+    if set(development) != set(library(c.EXPANDED)):
         raise ValueError("Incomplete NHANES leaderboard")
     r = rand_data(root, 5)
     s = survey(root)
     files = [HERE/"APPLICATIONS.md", HERE/"IDENTIFICATION.md", Path(__file__),
-             Path(rand_task(root)["spec"]["raw_path"]), *pilot.values(),
-             *(root/f for f in c.data.FILES["nhanes"]), Path(c.app.MANIFEST),
+             baseline.SOURCE, *development.values(),
+             *(root/f for f in c.data.FILES["nhanes"]),
              *sorted(Path("src/mixglm").rglob("*.py"))]
-    for module in (c, c.data, wide, report, c.app, c.profile, c.ps, c.app.fixed, c.app.pair.sel,
+    for module in (c, c.data, baseline, report, c.app, c.profile, c.ps, c.app.fixed, c.app.pair.sel,
                    c.app.prep):
         files.append(Path(module.__file__))
     config = dict(version=VERSION, targets=PAIRS, comparators=COMPARATORS,
                   rand_jobs=list(rand_jobs(root)),
-                  nhanes_fits={"+".join(k): str(p) for k, p in pilot.items()},
-                  inference_seeds=dict(rand=rand_task(root)["seed"], nhanes=seed_for(VERSION, "inference")),
+                  nhanes_fits={"+".join(k): str(p) for k, p in development.items()},
+                  inference_seeds=dict(rand=RAND_SEED, nhanes=seed_for(VERSION, "inference")),
                   columns=dict(rand=r[4], nhanes=s[4]),
                   splits={n: sha256(encoded(d[-1].tolist())) for n, d in (("rand",r), ("nhanes",s))},
                   files={str(f): sha256(f.read_bytes()) for f in files})
     write_once(root/VERSION/"freeze.json", encoded(config))
-    print("Frozen:", len(pilot), "survey candidates;", len(config["rand_jobs"]), "RAND tasks")
+    print("Frozen:", len(development), "survey candidates;", len(config["rand_jobs"]), "RAND tasks")
 
 
 def check(root):
@@ -166,17 +161,3 @@ def fit_rand(job):
     key = search["decisions"]["ebic"]
     out["ebic"] = record(states[key], key, search["ll"][key])
     return out
-
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path)
-    p.add_argument("stage", choices=("freeze", "rand"))
-    p.add_argument("--workers", type=int, default=7)
-    args = p.parse_args()
-    base = args.folder/VERSION
-    if args.stage == "freeze":
-        freeze(args.folder)
-    else:
-        cfg = check(args.folder)
-        c.run(base/"rand", cfg["rand_jobs"], fit_rand, args.workers, [base/"freeze.json", __file__])

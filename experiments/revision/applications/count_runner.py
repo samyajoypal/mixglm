@@ -1,13 +1,8 @@
-"""Run or resume frozen RAND tasks using the count-specific exchange.
-
-The initial driver dispatched the mixed pair to a continuous-only scale
-conversion. Its 24 other tasks need no change. Record the correction in
-the six affected results and a separate immutable provenance file.
-"""
+"""Run the grouped RAND fits with the Poisson--NB2 exchange rule."""
 import argparse
 from pathlib import Path
 
-from experiments.revision.local_pilots import frozen_applications as f
+from experiments.revision.applications import frozen_applications as f
 
 
 def count_exchange(comps, state, mask):

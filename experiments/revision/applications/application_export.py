@@ -6,10 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.revision.local_pilots import application_diagnostics as diag
-from experiments.revision.local_pilots import application_inference as inference
-from experiments.revision.local_pilots import application_validation as v
-from experiments.revision.local_pilots import frozen_applications as f, count_runner
+from experiments.revision.applications import application_diagnostics as diag
+from experiments.revision.applications import application_inference as inference
+from experiments.revision.applications import application_validation as v
+from experiments.revision.applications import frozen_applications as f, count_runner
 
 
 def export(root):

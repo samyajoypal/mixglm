@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import softmax
 
-from experiments.revision.local_pilots import application_validation as v, frozen_applications as f
+from experiments.revision.applications import application_validation as v, frozen_applications as f
 from mixglm.inference.hypotheses import linear_wald
 from mixglm.inference.vectorized import vectorized_louis, _derivatives
 
@@ -112,9 +112,9 @@ def run(root, name):
             state, ll = f.c.app.pair.state(fit), fit.loglik
     else:
         x, y, _, scaler, names, groups, split = f.rand_data(root, 5)
-        pilot = next(r for t, r in f.report.records(base/"rand")
+        full_sample = next(r for t, r in f.report.records(base/"rand")
                      if t["fold"] == 5 and tuple(t["families"]) == f.PAIRS[name])
-        starts, fit = pilot["starts"], pilot.get("full")
+        starts, fit = full_sample["starts"], full_sample.get("full")
         if fit is not None:
             _, state = v.restore(fit, names, scaler)
             ll = fit["ll"]

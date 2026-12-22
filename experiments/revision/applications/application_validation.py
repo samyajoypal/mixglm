@@ -7,8 +7,8 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import poisson, nbinom
 
-from experiments.revision.local_pilots import frozen_applications as f, continuous_report as cr
-from experiments.revision.local_pilots.common import plain, encoded, sha256, write_once
+from experiments.revision.applications import frozen_applications as f, continuous_report as cr
+from experiments.revision.applications.common import plain, encoded, sha256, write_once
 
 
 def record(output, value):

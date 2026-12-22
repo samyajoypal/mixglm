@@ -7,8 +7,8 @@ import numpy as np
 from scipy.special import expit
 from scipy.stats import fisk, invweibull, nbinom, poisson
 
-from experiments.revision.local_pilots import application_inference as inference
-from experiments.revision.local_pilots import frozen_applications as f, application_validation as v
+from experiments.revision.applications import application_inference as inference
+from experiments.revision.applications import frozen_applications as f, application_validation as v
 
 
 def log_terms(name, theta, idx, x, y):

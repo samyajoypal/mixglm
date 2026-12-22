@@ -1,14 +1,13 @@
-# Application protocol, 19 December 2026
+# RAND and NHANES analyses
 
-This is a local analysis freeze after exploratory screening, not a prospective
-registration. Do not change the applications, endpoints or support rules in
-response to the validation scores. The earlier studies used all RAND baseline
-records. No independent RAND baseline sample remains.
+The two applications illustrate component-specific variable selection,
+prediction and inference. RAND uses internal cross-validation. NHANES uses
+separate development and reserved samples from the same survey.
 
 ## Prediction
 
 * RAND: first observed year per participant, annual non-physician visits
-  (notmdvis). Retain wide.RAND, including its site indicators. Compare
+  (notmdvis). Use the 24 predictors in rand_data.COLUMNS, including its site indicators. Compare
   Poisson, negative binomial with quadratic variance (NB2) and all three
   unordered pairs. The target is Poisson + NB2 and the primary comparator
   is NB2 + NB2. Refit on all 5,912 participants for BIC and use a new
@@ -19,15 +18,14 @@ records. No independent RAND baseline sample remains.
 * NHANES: adults aged at least 20 with recorded glycohaemoglobin (HbA1c).
   Use the 20 predictors, transformations and locked partition in continuous_data.
   The target is log-logistic + inverse Weibull, the comparator two log-logistic
-  regressions. Use the existing 3,997-person development fits, not refits on
-  validation outcomes. Report all four single regressions and ten pairs from
+  regressions. Fit all candidates on the 3,997 development observations. Report all four single regressions and ten pairs from
   continuous.EXPANDED on the 1,021 previously reserved people in six masked
   sampling units. Impute with development medians. These are sample-level
   predictions, not population estimates. The split holds out sampling units
   within the same survey, not an external survey.
 * Use 32 starts for pairs, one for single regressions, retaining the best
   converged dense solution. Use the same Louis profile procedure and extended
-  BIC (EBIC) support selection as in the pilot. Compare unpenalised refits
+  BIC (EBIC) support selection for all candidates. Compare unpenalised refits
   by ordinary BIC and mean out-of-sample log probability mass or density.
   The primary predictive comparison is selected target minus selected
   comparator on identical rows. Also report unrestricted fits, mixture-mean
@@ -40,7 +38,8 @@ records. No independent RAND baseline sample remains.
 
 The inferential models are unpenalised with both components using all
 predictors. They are separate from the sparse prediction models. For RAND
-use the original baseline sample, and label all inference exploratory.
+use all baseline observations. Inference is exploratory since the same
+observations informed model choice.
 For NHANES refit only in the reserved subset after scoring, with the frozen
 development imputation and scaling, 32 starts and no model selection.
 Do not pool this subset with development data. Use the same reserved

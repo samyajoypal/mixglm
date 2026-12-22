@@ -1,4 +1,4 @@
-"""Utilities for local pilots, isolated from the frozen three-pair studies."""
+"""Shared utilities for the RAND and NHANES analyses."""
 from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
@@ -29,7 +29,7 @@ def run_one(job):
     if path.exists():
         row = json.loads(path.read_bytes())
         if row["task"] != task or row["manifest"] != digest:
-            raise ValueError(f"Inconsistent pilot checkpoint: {path}")
+            raise ValueError(f"Inconsistent application checkpoint: {path}")
         return
     start = time.perf_counter()
     result = fn(task)
@@ -39,7 +39,7 @@ def run_one(job):
 
 def run(folder, tasks, fn, workers, files):
     if not tasks or len(set(t["id"] for t in tasks)) != len(tasks) or workers < 1:
-        raise ValueError("Invalid pilot schedule")
+        raise ValueError("Invalid application schedule")
     sources = {str(f): sha256(Path(f).read_bytes()) for f in [__file__, *files]}
     manifest = encoded(dict(tasks=tasks, sources=sources))
     write_once(folder/"manifest.json", manifest)
@@ -51,5 +51,6 @@ def run(folder, tasks, fn, workers, files):
 
 
 def task(kind, label, **fields):
+    # The seed namespace is fixed by the original fitting runs.
     return dict(id=label, kind=kind, seed=seed_for("bounded-and-applications-pilot-v1", kind, label),
                 **fields)

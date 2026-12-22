@@ -104,13 +104,12 @@ BMX.xpt, BPX.xpt, BIOPRO.xpt and CBC.xpt. Run from a fresh checkout.
 python reproduction/applications.py check
 ```
 
-This checks both inputs and reconstructs the one RAND task definition
-needed by the original reader. To **refit**, run the following in sequence.
-The survey stage restricts the original screening schedule to NHANES and
-freezes the comparison before evaluating the reserved units.
+This checks both inputs and reconstructs the application designs. To **refit**,
+run the following in sequence. The survey stage fits the 14 NHANES candidates
+on the development sample before evaluating the reserved sampling units.
 
 ```sh
-app=experiments.revision.local_pilots
+app=experiments.revision.applications
 root=scratch/revision_local_20261219
 python reproduction/applications.py survey --workers 4
 python -m "$app.count_runner" "$root" --workers 4
@@ -122,7 +121,7 @@ python -m "$app.application_diagnostics" "$root"
 python -m "$app.application_export" "$root" scratch/application_results.json
 ```
 
-The [application protocol](experiments/revision/local_pilots/APPLICATIONS.md)
+The [application protocol](experiments/revision/applications/APPLICATIONS.md)
 distinguishes internal RAND validation from the NHANES reserved sample.
 The [matched RAND comparison](reproduction/rand) uses a separate,
 four-predictor design. With R, gamlss.mx 6.0-4, jsonlite and numDeriv installed:
@@ -141,7 +140,5 @@ python "$r/benchmark.py"
 python "$r/check_joint.py"
 ```
 
-These commands write to `scratch/rand_matched_20261218/`, not to the
-published summaries. The earlier public analysis is preserved in
-[Git history](https://github.com/samyajoypal/mixglm/tree/5af0e37c74d5caa57acd1ed96f01119cc54f2be7);
-its models and results are not inputs to this study.
+These commands write to `scratch/rand_matched_20261218/` without modifying
+the aggregate summaries.

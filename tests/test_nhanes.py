@@ -6,14 +6,25 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from experiments.revision.local_pilots import continuous as c, continuous_report as report
+from experiments.revision.applications import continuous as c, continuous_report as report
 
 
-class ContinuousPilots(unittest.TestCase):
+class SurveyTests(unittest.TestCase):
+    def test_application_schedule_fits_only_the_required_models(self):
+        from reproduction.applications import survey_tasks
+
+        jobs = [job for _, batch in survey_tasks() for job in batch]
+        self.assertEqual(len(jobs), 4 * 14)
+        self.assertEqual({j["name"] for j in jobs}, {"nhanes"})
+        self.assertEqual(len({j["id"] for j in jobs}), len(jobs))
+        for job in jobs:
+            if len(job["families"]) == 2:
+                self.assertEqual(job["starts"], 32)
+
     def test_schedule_and_paired_seeds(self):
         primary = list(c.jobs(Path("."), 8))
         extra = list(c.jobs(Path("."), 8, expanded=True))
-        self.assertEqual((len(primary), len(extra)), (100, 36))
+        self.assertEqual((len(primary), len(extra)), (20, 36))
         for i in range(4):
             tasks = [j for j in primary+extra if j["name"] == "nhanes" and j["fold"] == i]
             self.assertEqual(len({j["fit_seed"] for j in tasks}), 1)
@@ -25,7 +36,7 @@ class ContinuousPilots(unittest.TestCase):
         split = np.array([1, 1, 1, 2, 2, 0, -1])
         values = np.arange(len(x))
         with patch.object(c.data, "source", return_value=(x, values, values, split)):
-            _, y, held, scaler, _ = c.data.prepare(Path("."), "nhefs", 0)
+            _, y, held, scaler, _ = c.data.prepare(Path("."), "nhanes", 0)
         c.data.prepare.cache_clear()
         np.testing.assert_array_equal(y, values[:5])
         np.testing.assert_array_equal(held[1], [5])

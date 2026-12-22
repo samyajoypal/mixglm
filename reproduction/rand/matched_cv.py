@@ -11,13 +11,13 @@ import pandas as pd
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
 
-from experiments.revision.application_inspired_design import FEATURES, population
-from experiments.revision.local_pilots.frozen_applications import VERSION, seed_for
+from experiments.revision.applications.rand_data import FEATURES, population
+from experiments.revision.applications.frozen_applications import VERSION, seed_for
 from experiments.revision.prepare_revision_inputs import encoded, sha256, write_once
-from fit import assess, fit_pem
-from inputs import WORK
-from model import RandModel
 from reproduction.applications import RAND
+from reproduction.rand.fit import assess, fit_pem
+from reproduction.rand.inputs import WORK
+from reproduction.rand.model import RandModel
 
 BASE = WORK / "matched_cv"
 R_SCRIPT = Path(__file__).with_name("time_cv.R")

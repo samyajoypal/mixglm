@@ -3,10 +3,10 @@ import unittest
 import numpy as np
 from scipy.special import softmax
 
-from experiments.revision.local_pilots import application_diagnostics as diag
-from experiments.revision.local_pilots import application_inference as inference
-from experiments.revision.local_pilots import application_validation as v
-from experiments.revision.local_pilots import count_runner, frozen_applications as f
+from experiments.revision.applications import application_diagnostics as diag
+from experiments.revision.applications import application_inference as inference
+from experiments.revision.applications import application_validation as v
+from experiments.revision.applications import count_runner, frozen_applications as f
 
 
 class ApplicationTests(unittest.TestCase):

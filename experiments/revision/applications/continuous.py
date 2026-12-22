@@ -1,9 +1,4 @@
-"""Local comparison with the same Louis profile search for every candidate.
-
-Select support by EBIC; compare the resulting ordinary BIC and three-fold
-log density. Report ordinary BIC support selection as a sensitivity check.
-"""
-import argparse
+"""Profile selection and development-sample comparisons for NHANES."""
 from itertools import combinations_with_replacement
 from pathlib import Path
 
@@ -11,8 +6,8 @@ import numpy as np
 from scipy.special import digamma, polygamma
 from scipy.optimize import brentq
 
-from experiments.revision.local_pilots import applications as app, continuous_data as data, profile
-from experiments.revision.local_pilots.common import components, run, task, seed_for
+from experiments.revision.applications import applications as app, continuous_data as data, profile
+from experiments.revision.applications.common import components, run, task, seed_for
 
 ps = profile.ps
 EXPANDED = (*data.POSITIVE, "loglogistic", "inverse_weibull")
@@ -20,19 +15,18 @@ SCREEN = "continuous_v2"
 
 
 def jobs(root, starts, expanded=False):
+    name = "nhanes"
+    a, b = data.POSITIVE
+    candidates = [(a, b), (a, a), (b, b), (a,), (b,)]
+    if expanded:
+        candidates = [m for k in (1, 2) for m in combinations_with_replacement(EXPANDED, k)
+                      if m not in candidates]
     for fold in (3, 0, 1, 2):
-        for name, (a, b) in data.PAIRS.items():
-            candidates = [(a, b), (a, a), (b, b), (a,), (b,)]
-            if expanded:
-                if name != "nhanes":
-                    continue
-                candidates = [m for k in (1, 2) for m in combinations_with_replacement(EXPANDED, k)
-                              if m not in candidates]
-            for families in candidates:
-                label = "-".join((name, str(fold), *families))
-                yield task("continuous", label, root=str(root), name=name, fold=fold,
-                           families=list(families), starts=starts,
-                           fit_seed=seed_for("continuous-screen-v1", name, fold))
+        for families in candidates:
+            label = "-".join((name, str(fold), *families))
+            yield task("continuous", label, root=str(root), name=name, fold=fold,
+                       families=list(families), starts=starts,
+                       fit_seed=seed_for("continuous-screen-v1", name, fold))
 
 
 def log_moments(name, extra):
@@ -52,7 +46,7 @@ def log_moments(name, extra):
 
 def exchanges(comps, state, mask):
     names = tuple(c.family.name for c in comps)
-    if names in (data.POSITIVE, data.REAL):
+    if names == data.POSITIVE:
         yield from profile.exchanges(comps, state, mask)
         return
     # Match log-scale moments when moving a regression into another family.
@@ -176,18 +170,3 @@ def experiment(job):
     for rule, key in result["decisions"].items():
         out[rule] = describe(states[key], key, result["ll"][key])
     return out
-
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path)
-    p.add_argument("--workers", type=int, default=6)
-    p.add_argument("--starts", type=int, default=8)
-    p.add_argument("--expanded", action="store_true")
-    args = p.parse_args()
-    raw = [args.folder/f for files in data.FILES.values() for f in files]
-    code = [__file__, data.__file__, app.__file__, profile.__file__, ps.__file__,
-            app.fixed.__file__, app.pair.sel.__file__, app.prep.__file__]
-    folder = SCREEN+("_expanded" if args.expanded else "")
-    run(args.folder/folder, list(jobs(args.folder, args.starts, args.expanded)), experiment, args.workers,
-        [*raw, *code, *sorted(Path("src/mixglm").rglob("*.py"))])

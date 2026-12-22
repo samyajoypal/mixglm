@@ -4,10 +4,10 @@ from math import exp
 import numpy as np
 from scipy.special import expit
 
-from experiments.revision.diagnose_design_sidecar_20261026 import separation_lp
+from experiments.revision.applications.rand_data import separation_lp
 from mixglm.em.pem import fit_pem, first_order_diagnostics
-from inputs import HERE, WORK, inputs
-from model import RandModel
+from reproduction.rand.inputs import HERE, WORK, inputs
+from reproduction.rand.model import RandModel
 
 
 def assess(m, theta, native):

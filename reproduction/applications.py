@@ -2,27 +2,11 @@
 import argparse
 from pathlib import Path
 
-from experiments.revision.local_pilots import frozen_applications as f
+from experiments.revision.applications import frozen_applications as f
 
 
 ROOT = Path("scratch/revision_local_20261219")
-RAND = "d493c2dec910f99ba632b359cfd4a1a1d578d3a1014befa8f4ef5c9b51dcd7fc"
-
-
-def prepare_rand():
-    # The original task reader gets the seed and input checksum from this file.
-    # Reconstruct just the one required task, never replace an existing manifest.
-    path = f.c.app.MANIFEST
-    task = dict(dgm="rand", id="fullfit-rand-nall-r0000",
-                data_seed=6953178354715856675, experiment="fullfit")
-    source = dict(path="inputs/randhealth.csv", sha256=RAND)
-    if not path.exists():
-        f.write_once(path, f.encoded(dict(sources=dict(rand=source),
-                                        tasks=dict(production=[task]))))
-    spec = f.rand_task(ROOT)["spec"]
-    if (spec["data_seed"] != task["data_seed"] or spec["raw_sha256"] != RAND
-            or f.sha256(Path(spec["raw_path"]).read_bytes()) != RAND):
-        raise ValueError("Unexpected RAND release or task")
+RAND = f.baseline.DIGEST
 
 
 def survey_tasks():
@@ -31,7 +15,7 @@ def survey_tasks():
         for expanded in (False, True):
             folder = c.SCREEN + ("_expanded" if expanded else "") + ("_starts" if starts == 32 else "")
             jobs = [t for t in c.jobs(ROOT, starts, expanded)
-                    if t["name"] == "nhanes" and (starts == 8 or len(t["families"]) == 2)]
+                    if len(t["families"]) == (1 if starts == 8 else 2)]
             yield ROOT / folder, jobs
 
 
@@ -40,8 +24,8 @@ def main():
     parser.add_argument("action", choices=["rand-input", "check", "survey"])
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    prepare_rand()
     if args.action == "rand-input":
+        f.baseline.population(f.baseline.SOURCE, RAND)
         return
     x, y, *_ = f.rand_data(ROOT, 5)
     xr, yr, *_ = f.survey(ROOT)
